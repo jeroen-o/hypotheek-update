@@ -209,7 +209,7 @@ In deze nieuwsbrief zetten we drie onderwerpen voor je op een rij. Wil je weten 
         <legend>Teasers</legend>
         <div id="teasers" style="display:flex; flex-direction:column; gap:12px"></div>
         <div class="knoppen"><button type="button" class="licht klein" id="teaserToevoegen">+ Teaser toevoegen</button></div>
-        <p class="hint">De standaardeditie heeft er drie. Afbeeldingen 212×141.</p>
+        <p class="hint">De standaardeditie heeft er drie. Afbeeldingen 212×141. Zolang je een relatief pad als <code>foto's/img2.jpg</code> gebruikt, toont de preview een voorbeeldfoto; de export houdt jouw pad.</p>
       </fieldset>
 
       <fieldset>
@@ -474,14 +474,29 @@ In deze nieuwsbrief zetten we drie onderwerpen voor je op een rij. Wil je weten 
     };
   }
 
+  /* In de preview staan relatieve fotopaden nog nergens; toon dan een voorbeeldfoto,
+     zodat je de opmaak ziet. De export houdt het pad dat je hebt ingevuld. */
+  var VOORBEELD = "https://jeroen-o.github.io/hypotheek-update/edities/117_fun/foto's/";
+
+  function previewBron(src) {
+    src = String(src || "");
+    if (!src) { return ""; }
+    if (/^(https?:)?\/\//i.test(src) || /^(data|cid):/i.test(src)) { return src; }
+    var m = src.match(/img([1-4])\.(jpe?g|png|webp)$/i);
+    if (m) { return VOORBEELD + "img" + m[1] + ".jpg"; }
+    return VOORBEELD + "img1.jpg";
+  }
+
   function imgTag(src, breedte, prev, label) {
     var stijl = 'width:' + (breedte === 700 ? '100%' : breedte + 'px') + '; max-width:' + breedte + 'px; height:auto; display:block;';
     var alt = label || '';
+    var bron = src;
     if (prev) {
+      bron = previewBron(src);
       stijl += ' background:#e6e8ec; min-height:56px; font-family:Arial,Helvetica,sans-serif; font-size:11px; color:#6b7280;';
-      alt = src ? src : 'geen afbeelding';
+      if (!bron) { alt = 'geen afbeelding'; }
     }
-    return '<img src="' + escAttr(src) + '" width="' + breedte + '" alt="' + escAttr(alt) + '" style="' + stijl + '" />';
+    return '<img src="' + escAttr(bron) + '" width="' + breedte + '" alt="' + escAttr(alt) + '" style="' + stijl + '" />';
   }
 
   /* ---------- deelregel ---------- */
