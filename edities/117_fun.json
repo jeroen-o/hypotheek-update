@@ -11,7 +11,7 @@
     "telefoon": "033 - 123 45 67",
     "email": "info@voorbeeldadvies.nl",
     "website": "https://www.voorbeeldadvies.nl",
-    "logo": ""
+    "logo": "https://jeroen-o.github.io/hypotheek-update/assets/logo-voorbeeld-hypotheekadvies.png"
   },
   "intro": {
     "kop": "Januari 2027: vier dingen die je dit jaar kunt regelen",
@@ -47,7 +47,12 @@
       "afbeelding": "foto's/img4.jpg"
     }
   ],
-  "delen": { "whatsapp": true, "linkedin": true, "facebook": true, "email": false },
+  "delen": {
+    "whatsapp": true,
+    "linkedin": true,
+    "facebook": true,
+    "email": false
+  },
   "cta": {
     "voor": "Meer weten over uw persoonlijke situatie?",
     "linktekst": "Neem dan contact met ons op",
