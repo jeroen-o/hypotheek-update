@@ -235,6 +235,29 @@ body.embed .voetje { display: block; }
     document.getElementById("main").innerHTML = html;
   }
 
+  var ICOON = "../assets/deel/";
+
+  function deelbalkHtml(kop, url) {
+    var u = encodeURIComponent(url), k = encodeURIComponent(kop);
+    var kanalen = [
+      ["WhatsApp", "whatsapp", "https://wa.me/?text=" + encodeURIComponent(kop + " " + url)],
+      ["LinkedIn", "linkedin", "https://www.linkedin.com/sharing/share-offsite/?url=" + u],
+      ["Facebook", "facebook", "https://www.facebook.com/sharer/sharer.php?u=" + u],
+      ["E-mail", "email", "mailto:?subject=" + k + "&body=" + u]
+    ];
+    var knoppen = kanalen.map(function (x) {
+      return '<a href="' + x[2] + '" target="_blank" rel="noopener">' +
+        '<img src="' + ICOON + x[1] + '@2x.png" alt="" width="16" height="16">' + x[0] + "</a>";
+    }).join("");
+    return '<div class="deelbalk"><div class="deelknoppen">' +
+      '<span class="label">Deel deze pagina</span>' + knoppen +
+      '<button type="button" id="kopieerLink" data-url="' + escAttr(url) + '">' +
+      '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">' +
+      '<rect x="5.5" y="5.5" width="8" height="9" rx="1.5"/><path d="M10.5 3.5H3a.5.5 0 0 0-.5.5v8"/></svg>' +
+      "Kopieer link</button>" +
+      '<span class="gelukt" id="kopieerMelding"></span></div></div>';
+  }
+
   function blokHtml(b) {
     if (b.h) { return "<h2>" + esc(b.h) + "</h2>"; }
     if (b.ul) { return "<ul>" + b.ul.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</ul>"; }
@@ -254,14 +277,24 @@ body.embed .voetje { display: block; }
       '<p class="meta">' + esc(a.thema || "Nieuws") + " · " + esc(nlDatum(a.datum)) + "</p>" +
       '<p class="lead">' + esc(a.lead) + "</p>" +
       (a.body || []).map(blokHtml).join("") +
-      '<div class="deelbalk"><span>Delen:</span>' +
-      '<a href="https://wa.me/?text=' + encodeURIComponent(a.kop + " " + url) + '" target="_blank" rel="noopener">WhatsApp</a>' +
-      '<a href="https://www.linkedin.com/sharing/share-offsite/?url=' + u + '" target="_blank" rel="noopener">LinkedIn</a>' +
-      '<a href="https://www.facebook.com/sharer/sharer.php?u=' + u + '" target="_blank" rel="noopener">Facebook</a>' +
-      '<a href="mailto:?subject=' + k + "&body=" + u + '">E-mail</a>' +
-      "</div></div></article>";
+      deelbalkHtml(a.kop, url) +
+      "</div></article>";
 
     document.getElementById("terug").addEventListener("click", function () { location.hash = ""; });
+
+    var kopieer = document.getElementById("kopieerLink");
+    if (kopieer) {
+      kopieer.addEventListener("click", function () {
+        var melding = document.getElementById("kopieerMelding");
+        try {
+          navigator.clipboard.writeText(kopieer.getAttribute("data-url")).then(
+            function () { melding.textContent = "Link gekopieerd"; },
+            function () { melding.textContent = "Kopiëren lukte niet"; }
+          );
+        } catch (e) { melding.textContent = "Kopiëren lukte niet"; }
+        setTimeout(function () { melding.textContent = ""; }, 3000);
+      });
+    }
     window.scrollTo(0, 0);
   }
 

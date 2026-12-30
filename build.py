@@ -133,10 +133,10 @@ def img(src, breedte, label="") -> str:
 ICOON = "https://jeroen-o.github.io/hypotheek-update/assets/deel/"
 
 # Zet op True zodra assets/deel/ de officiële kanaaliconen bevat (48x48 png).
-GEBRUIK_ICONEN = False
+GEBRUIK_ICONEN = True
 
 KANALEN = {
-    "whatsapp": {"naam": "WhatsApp", "vul": "#25D366", "tekst": "#ffffff", "rand": "#25D366"},
+    "whatsapp": {"naam": "WhatsApp", "vul": "", "tekst": "#2c384e", "rand": "#d4d9e1"},
     "linkedin": {"naam": "LinkedIn", "vul": "", "tekst": "#2c384e", "rand": "#d4d9e1"},
     "facebook": {"naam": "Facebook", "vul": "", "tekst": "#2c384e", "rand": "#d4d9e1"},
     "email": {"naam": "E-mail", "vul": "", "tekst": "#2c384e", "rand": "#d4d9e1"},
@@ -146,9 +146,9 @@ KANALEN = {
 def deel_knop(sleutel, href) -> str:
     kan = KANALEN[sleutel]
     vul = kan["vul"] or "#ffffff"
-    icoon = (f'<img src="{ICOON}{sleutel}.png" width="15" height="15" alt="" '
-             'style="width:15px; height:15px; display:inline-block; border:0; '
-             'vertical-align:middle; margin-right:6px;" />') if GEBRUIK_ICONEN else ""
+    icoon = (f'<img src="{ICOON}{sleutel}@2x.png" width="16" height="16" alt="" '
+             'style="width:16px; height:16px; display:inline-block; border:0; '
+             'vertical-align:-3px; margin-right:7px;" />') if GEBRUIK_ICONEN else ""
     return (f'<td style="padding:0 8px 0 0;">'
             '<table cellpadding="0" cellspacing="0" border="0"><tr>'
             f'<td align="center" bgcolor="{vul}" style="background-color:{vul}; '

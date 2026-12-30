@@ -276,6 +276,10 @@ Weet jij wat je straks aan pensioen krijgt?</textarea>
     ];
   }
 
+  var ICOON = "assets/deel/";
+  var ICOONVAN = { LinkedIn: "linkedin", Facebook: "facebook", Instagram: "instagram",
+                   WhatsApp: "whatsapp", "E-mail": "email" };
+
   function tekenTeksten() {
     var g = gegevens();
     var houder = $("teksten");
@@ -284,8 +288,12 @@ Weet jij wat je straks aan pensioen krijgt?</textarea>
       var kaart = document.createElement("div");
       kaart.className = "tekstkaart";
       var id = "tk" + i;
+      var ic = ICOONVAN[t[0]]
+        ? '<img src="' + ICOON + ICOONVAN[t[0]] + '@2x.png" alt="" width="18" height="18" ' +
+          'style="width:18px; height:18px; vertical-align:-4px; margin-right:7px; display:inline-block;">'
+        : "";
       kaart.innerHTML =
-        '<div class="titel"><span>' + t[0] + '</span>' +
+        '<div class="titel"><span>' + ic + t[0] + '</span>' +
         '<button type="button" class="licht klein" data-kopieer="' + id + '">Tekst kopiëren</button></div>' +
         '<textarea id="' + id + '" rows="5" spellcheck="false"></textarea>' +
         (t[2] ? '<p class="deel">Direct delen: <a href="' + t[2] + '" target="_blank" rel="noopener">' + t[0] + ' openen</a></p>'
