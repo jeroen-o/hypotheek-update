@@ -1,186 +1,367 @@
 #!/usr/bin/env python3
 """
-Bouwt een Hypotheken Update-editie (index.html) uit een JSON-contentbestand.
+Bouwt een Hypotheken Update-editie uit een JSON-contentbestand.
 
-Gebruik:
-    python3 build.py edities/116_nty.json          # bouwt dist/hypnwkr/116_nty/index.html
-    python3 build.py --all                         # bouwt alle edities in edities/
-    python3 build.py edities/116_nty.json --open   # toont het pad na bouwen
+    python3 build.py edities/117_fun.json      # webversie
+    python3 build.py --all                     # alle edities
+    python3 build.py edities/117_fun.json --mailchimp
 
-Geen externe dependencies: alleen de Python-standaardbibliotheek.
+Resultaat: dist/hypnwkr/<nr>_<code>/index.html (+ foto's).
+Dezelfde opbouw als de browsertool op jeroen-o.github.io/hypotheek-update/.
+Alleen de standaardbibliotheek, geen dependencies.
 """
 
 import argparse
 import html
 import json
-import re
 import shutil
 import sys
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent
-TPL_DIR = ROOT / "templates"
 EDITIES_DIR = ROOT / "edities"
 DIST_DIR = ROOT / "dist" / "hypnwkr"
+BASIS = "https://hypotheken-update.nl/hypnwkr/"
+PAGES = "https://jeroen-o.github.io/hypotheek-update/"
 
-DEFAULTS = {
-    "header_src": "https://hypotheken-update.nl/hypnwkr/header-hypotheken-nieuwsbrief.jpg",
-    "afmeld_link": "#",
-    "disclaimer": (
-        "Wij hebben de Hypotheken Update met veel zorg samengesteld. Wij houden ons echter "
-        "niet aansprakelijk voor schade die is ontstaan als gevolg van onjuistheid of "
-        "onvolledigheid van de verstrekte informatie en sluiten iedere aansprakelijkheid "
-        "daarvoor uit."
-    ),
-    "cta": {
-        "voor": "Meer weten over uw persoonlijke situatie?",
-        "linktekst": "Neem dan contact met ons op",
-        "mail": "",
-        "na": ", zodat wij u van een advies op maat kunnen voorzien.",
-    },
-}
+STIJL = """body { margin:0; padding:0; -webkit-text-size-adjust:100%; }
+  img { border:0; outline:none; text-decoration:none; display:block; }
+  table { border-collapse:collapse !important; }
+  a { text-decoration:none; }
+  h1 { margin:0 0 14px 0; font-family:Helvetica,Arial,sans-serif; font-size:28px; line-height:36px; font-weight:normal; color:#2c384e; text-transform:uppercase; }
+  h2 { margin:0 0 12px 0; font-family:Helvetica,Arial,sans-serif; font-size:22px; line-height:29px; font-weight:normal; color:#2c384e; text-transform:uppercase; }
+  p { margin:0 0 14px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; line-height:21px; color:#333333; }
+  @media only screen and (max-width:700px) {
+    .container { width:100% !important; }
+    .stack { display:block !important; width:100% !important; max-width:100% !important; }
+    .stack img { width:100% !important; height:auto !important; }
+    .pad { padding-left:18px !important; padding-right:18px !important; }
+    h1 { font-size:23px !important; line-height:30px !important; }
+    h2 { font-size:19px !important; line-height:25px !important; }
+  }"""
 
-
-def esc(value: str) -> str:
-    """HTML-escape, maar laat bewust toegestane inline-tags staan."""
-    out = html.escape(str(value), quote=False)
-    for tag in ("strong", "em", "b", "i", "br /", "br"):
-        out = out.replace(f"&lt;{tag}&gt;", f"<{tag}>")
-        out = out.replace(f"&lt;/{tag}&gt;", f"</{tag}>")
-    return out
+TOEGESTAAN = ("strong", "em", "b", "i")
 
 
-def fill(template: str, mapping: dict) -> str:
-    def repl(match):
-        key = match.group(1)
-        if key not in mapping:
-            raise KeyError(f"Onbekende placeholder in template: {{{{{key}}}}}")
-        return str(mapping[key])
-
-    return re.sub(r"\{\{([A-Z_]+)\}\}", repl, template)
+def esc(value) -> str:
+    out = html.escape(str(value if value is not None else ""), quote=False)
+    for tag in TOEGESTAAN:
+        out = out.replace(f"&lt;{tag}&gt;", f"<{tag}>").replace(f"&lt;/{tag}&gt;", f"</{tag}>")
+    return out.replace("&lt;br /&gt;", "<br />").replace("&lt;br&gt;", "<br />")
 
 
-def alineas_html(alineas) -> str:
-    if isinstance(alineas, str):
-        alineas = [a.strip() for a in alineas.split("\n\n") if a.strip()]
-    return "\n          ".join(f"<p>{esc(a)}</p>" for a in alineas)
+def attr(value) -> str:
+    return html.escape(str(value if value is not None else ""), quote=True)
 
 
-def build_teasers(teasers, teaser_tpl: str) -> str:
-    blocks = []
-    for t in teasers:
-        blocks.append(
-            fill(
-                teaser_tpl,
-                {
-                    "IMG": esc(t["afbeelding"]),
-                    "KOP": esc(t["kop"]),
-                    "TEKST": esc(t["tekst"]),
-                    "LINK": esc(t["link"]),
-                },
-            )
-        )
-    return "\n".join(blocks)
+def abs_url(src, data) -> str:
+    src = str(src or "")
+    if not src or src.startswith(("http://", "https://", "//", "data:", "cid:")):
+        return src
+    if src.startswith("../"):
+        return BASIS + src[3:]
+    return f"{BASIS}{data.get('editie', '000')}_{data.get('code', 'xxx')}/{src}"
 
 
-def validate(data: dict, path: Path) -> list:
-    """Geeft een lijst met waarschuwingen terug; harde fouten raisen."""
-    warn = []
-    for key in ("editie", "code", "intro", "hoofdartikel", "teasers"):
-        if key not in data:
-            raise SystemExit(f"FOUT in {path.name}: verplicht veld '{key}' ontbreekt.")
+def img(src, breedte, label="") -> str:
+    maat = "100%" if breedte == 700 else f"{breedte}px"
+    stijl = f"width:{maat}; max-width:{breedte}px; height:auto; display:block;"
+    return f'<img src="{attr(src)}" width="{breedte}" alt="{attr(label)}" style="{stijl}" />'
+
+
+def deel_regel(artikel, data) -> str:
+    aan = data.get("delen") or {}
+    if not any(aan.get(k) for k in ("whatsapp", "linkedin", "facebook", "email")):
+        return ""
+    url = str(artikel.get("link", ""))
+    kop = str(artikel.get("kop", ""))
+    u, k = quote(url, safe=""), quote(kop, safe="")
+    kplus = quote(f"{kop} {url}", safe="")
+
+    links = []
+    if aan.get("whatsapp"):
+        links.append(("WhatsApp", f"https://wa.me/?text={kplus}"))
+    if aan.get("linkedin"):
+        links.append(("LinkedIn", f"https://www.linkedin.com/sharing/share-offsite/?url={u}"))
+    if aan.get("facebook"):
+        links.append(("Facebook", f"https://www.facebook.com/sharer/sharer.php?u={u}"))
+    if aan.get("email"):
+        links.append(("E-mail", f"mailto:?subject={k}&amp;body={u}"))
+
+    tekst = ' <span style="color:#b7bdc7;">&middot;</span> '.join(
+        f'<a href="{x[1]}" style="color:#2ba6cb;">{x[0]}</a>' for x in links
+    )
+    return ('<p style="margin:8px 0 0 0; font-family:Arial,Helvetica,sans-serif; '
+            f'font-size:12px; line-height:18px; color:#8d8d8d;">Delen: {tekst}</p>')
+
+
+def kantoor_balk(data, mc) -> str:
+    k = data.get("kantoor") or {}
+    if not k.get("naam") and not k.get("logo"):
+        return ""
+    if k.get("logo"):
+        links = (f'<img src="{attr(k["logo"])}" alt="{attr(k.get("naam", ""))}" '
+                 'style="max-width:180px; height:auto; display:block;" />')
+    else:
+        links = ('<p style="margin:0; font-family:Arial,Helvetica,sans-serif; font-size:18px; '
+                 f'line-height:24px; color:#003664;"><strong>{esc(k["naam"])}</strong></p>')
+    rechts = "<br />".join(esc(x) for x in (k.get("telefoon"), k.get("email")) if x)
+    bewerk = ' mc:edit="kantoor"' if mc else ""
+    return f"""    <tr><td class="pad"{bewerk} style="padding:18px 30px 14px 30px; border-bottom:1px solid #e6e8ec;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td class="stack" valign="middle">{links}</td>
+          <td class="stack" valign="middle" align="right">
+            <p style="margin:0; font-family:Arial,Helvetica,sans-serif; font-size:12px; line-height:18px; color:#5b6677; text-align:right;">{rechts}</p>
+          </td>
+        </tr>
+      </table>
+    </td></tr>
+"""
+
+
+def kantoor_footer(data) -> str:
+    k = data.get("kantoor") or {}
+    regels = []
+    if k.get("naam"):
+        regels.append(f"<strong>{esc(k['naam'])}</strong>")
+    if k.get("adres"):
+        regels.append(esc(k["adres"]))
+    plaats = f"{k.get('postcode', '')} {k.get('plaats', '')}".strip()
+    if plaats:
+        regels.append(esc(plaats))
+    if k.get("telefoon"):
+        regels.append(esc(k["telefoon"]))
+    if k.get("email"):
+        regels.append(f'<a href="mailto:{attr(k["email"])}" style="color:#2ba6cb;">{esc(k["email"])}</a>')
+    if k.get("website"):
+        kort = str(k["website"]).replace("https://", "").replace("http://", "")
+        regels.append(f'<a href="{attr(k["website"])}" style="color:#2ba6cb;">{esc(kort)}</a>')
+    if not regels:
+        return ""
+    return ('<p style="font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:17px; '
+            f'color:#5b6677; margin:0 0 12px 0;">{"<br />".join(regels)}</p>')
+
+
+def teaser_html(t, data, mc, nr) -> str:
+    bron = abs_url(t.get("afbeelding"), data) if mc else t.get("afbeelding")
+    bewerk = f' mc:edit="teaser{nr}"' if mc else ""
+    return f"""    <tr><td class="pad"{bewerk} style="padding:20px 30px 0 30px;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td class="stack" valign="top" width="212" style="width:212px; padding:0 20px 0 0;">
+            {img(bron, 212)}
+          </td>
+          <td class="stack" valign="top">
+            <p style="margin:0 0 10px 0; font-family:Arial,Helvetica,sans-serif; font-size:20px; line-height:26px; color:#333333;"><strong>{esc(t.get('kop'))}</strong></p>
+            <p style="margin:0 0 8px 0;">{esc(t.get('tekst'))}</p>
+            <p style="margin:0;"><a href="{attr(t.get('link'))}" style="color:#3aaee0;"><strong>Lees verder &gt;&gt;</strong></a></p>
+            {deel_regel(t, data)}
+          </td>
+        </tr>
+      </table>
+    </td></tr>"""
+
+
+def body(data, mc) -> str:
+    k = data.get("kantoor") or {}
+    cta = data.get("cta") or {}
+    intro = "\n".join(f"          <p>{esc(a)}</p>" for a in data["intro"]["alineas"])
+    header = abs_url(data.get("header_src"), data) if mc else data.get("header_src")
+    hoofd = data["hoofdartikel"]
+    hoofd_img = abs_url(hoofd.get("afbeelding"), data) if mc else hoofd.get("afbeelding")
+    teasers = "\n".join(teaser_html(t, data, mc, i + 1) for i, t in enumerate(data["teasers"]))
+    afmeld = "*|UNSUB|*" if mc else attr(data.get("afmeld_link"))
+
+    def bewerk(naam):
+        return f' mc:edit="{naam}"' if mc else ""
+
+    return f"""<table class="body" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f9f9f9;">
+<tr><td align="center" style="padding:0;">
+
+  <table class="container" width="700" cellpadding="0" cellspacing="0" border="0" style="width:700px; max-width:700px; background-color:#ffffff;">
+
+    <tr><td align="center" style="padding:0; line-height:0;">
+      {img(header, 700, "Hypotheken Update")}
+    </td></tr>
+
+{kantoor_balk(data, mc)}
+    <tr><td style="padding:0;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#faecc1;">
+        <tr><td class="pad"{bewerk('intro')} style="padding:28px 30px 16px 30px;">
+          <h1>{esc(data['intro']['kop'])}</h1>
+{intro}
+        </td></tr>
+      </table>
+    </td></tr>
+
+    <tr><td class="pad"{bewerk('hoofdartikel')} style="padding:30px 30px 10px 30px;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td class="stack" valign="top" width="370" style="width:370px; padding:0 20px 0 0;">
+            <h2>{esc(hoofd.get('kop'))}</h2>
+            <p>{esc(hoofd.get('tekst'))}</p>
+            <table cellpadding="0" cellspacing="0" border="0" style="margin-top:14px;">
+              <tr><td align="center" bgcolor="#ddb743" style="background-color:#ddb743; padding:11px 26px;">
+                <a href="{attr(hoofd.get('link'))}" style="font-family:Helvetica,Arial,sans-serif; font-size:16px; color:#2c384e; display:inline-block;">Lees verder</a>
+              </td></tr>
+            </table>
+            {deel_regel(hoofd, data)}
+          </td>
+          <td class="stack" valign="top" width="200" style="width:200px;">
+            {img(hoofd_img, 200)}
+          </td>
+        </tr>
+      </table>
+    </td></tr>
+
+{teasers}
+
+    <tr><td class="pad"{bewerk('afsluiting')} style="padding:24px 30px 6px 30px; border-top:1px solid #ddb743;">
+      <p style="margin:0;">{esc(cta.get('voor'))} <a href="mailto:{attr(k.get('email'))}" style="color:#2ba6cb;">{esc(cta.get('linktekst'))}</a>{esc(cta.get('na'))}</p>
+    </td></tr>
+
+    <tr><td class="pad"{bewerk('footer')} style="padding:26px 30px 24px 30px;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td class="stack" valign="top" width="55%" style="width:55%;">
+            {kantoor_footer(data)}
+            <p style="font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:16px; color:#8d8d8d; margin:0;">
+              <span style="text-decoration:underline;">Disclaimer</span><br />
+              {esc(data.get('disclaimer'))}
+            </p>
+          </td>
+          <td class="stack" valign="top" width="45%" align="right" style="width:45%;">
+            <p style="font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:16px; color:#8d8d8d; margin:0; text-align:right;">
+              Ingeschreven in het register Financieel Dienstverlener (AFM)<br /><br />
+              Aangesloten bij KiFiD
+            </p>
+          </td>
+        </tr>
+      </table>
+    </td></tr>
+
+  </table>
+
+  <table class="container" width="700" cellpadding="0" cellspacing="0" border="0" style="width:700px; max-width:700px;">
+    <tr><td align="center" style="padding:18px 20px 30px 20px;">
+      <p style="margin:0; font-family:Arial,Helvetica,sans-serif; font-size:12px; color:#00588c; text-align:center;">
+        <a href="{afmeld}" style="color:#2ba6cb;">Afmelden voor de nieuwskrant</a>
+      </p>
+    </td></tr>
+  </table>
+
+</td></tr>
+</table>"""
+
+
+def volledige_html(data, mc=False) -> str:
+    titel = "*|MC:SUBJECT|*" if mc else esc(data.get("titel", ""))
+    html_open = ('<html xmlns="http://www.w3.org/1999/xhtml" xmlns:mc="http://www.mailchimp.com/ns/mc.xsd">'
+                 if mc else '<html xmlns="http://www.w3.org/1999/xhtml">')
+    og = ""
+    if not mc:
+        omschrijving = (data["intro"]["alineas"][0][:200] if data["intro"]["alineas"] else "")
+        og = f"""<link rel="icon" href="{PAGES}favicon.ico" sizes="any" />
+<link rel="icon" href="{PAGES}assets/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="{PAGES}assets/apple-touch-icon.png" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Hypotheken Update" />
+<meta property="og:title" content="{attr(data.get('intro', {}).get('kop', ''))}" />
+<meta property="og:description" content="{attr(omschrijving)}" />
+<meta property="og:image" content="{abs_url(data.get('header_src'), data)}" />
+<meta name="twitter:card" content="summary_large_image" />
+"""
+    return f"""<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+{html_open}
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{titel}</title>
+{og}<style type="text/css">
+  {STIJL}
+</style>
+</head>
+<body style="margin:0; padding:0; background-color:#f9f9f9;">
+
+{body(data, mc)}
+
+</body>
+</html>
+"""
+
+
+GARANTIEWOORDEN = ("gegarandeerd", "garantie op", "altijd voordeliger", "zeker weten", "risicoloos",
+                   "gratis advies", "100%", "beste rente", "goedkoopste", "zonder risico")
+
+
+def controleer(data, pad: Path):
+    waarschuwingen = []
+    for sleutel in ("editie", "code", "intro", "hoofdartikel", "teasers"):
+        if sleutel not in data:
+            raise SystemExit(f"FOUT in {pad.name}: verplicht veld '{sleutel}' ontbreekt.")
 
     if len(data["teasers"]) != 3:
-        warn.append(f"{len(data['teasers'])} teasers in plaats van de gebruikelijke 3.")
+        waarschuwingen.append(f"{len(data['teasers'])} teasers in plaats van de gebruikelijke 3.")
 
     for item in [data["hoofdartikel"], *data["teasers"]]:
-        if not str(item.get("link", "")).strip():
-            warn.append(f"Artikel '{item.get('kop', '?')}' heeft geen link.")
+        link = str(item.get("link", ""))
+        if not link.strip() or link.rstrip("0").endswith("?p="):
+            waarschuwingen.append(f"Artikel '{item.get('kop', '?')}' heeft nog geen echte link.")
 
-    # Compliance-signalering: absolute toezeggingen in klantcommunicatie.
-    garantiewoorden = (
-        "gegarandeerd", "garantie op", "altijd voordeliger", "zeker weten",
-        "risicoloos", "gratis advies", "100%", "beste rente", "goedkoopste",
-    )
-    tekstbron = json.dumps(data, ensure_ascii=False).lower()
-    gevonden = [w for w in garantiewoorden if w in tekstbron]
+    k = data.get("kantoor") or {}
+    if not k.get("naam"):
+        waarschuwingen.append("Geen kantoornaam ingevuld; de nieuwsbrief oogt dan niet als die van het kantoor.")
+    if k.get("logo") and not str(k["logo"]).startswith(("http://", "https://")):
+        waarschuwingen.append("Kantoorlogo is geen volledige URL; die laadt niet in e-mail.")
+    if not str(data.get("afmeld_link", "")).strip():
+        waarschuwingen.append("Geen afmeldlink; die is verplicht bij commerciële e-mail.")
+
+    tekst = json.dumps(data, ensure_ascii=False).lower()
+    gevonden = [w for w in GARANTIEWOORDEN if w in tekst]
     if gevonden:
-        warn.append(
-            "AFM/compliance: mogelijke garantie- of superlatiefwoorden aangetroffen: "
-            + ", ".join(gevonden)
-        )
-    return warn
+        waarschuwingen.append("AFM-signalering: " + ", ".join(gevonden))
+    return waarschuwingen
 
 
-def build(path: Path, verbose: bool = True) -> Path:
-    data = json.loads(path.read_text(encoding="utf-8"))
-    warnings = validate(data, path)
-
-    editie = str(data["editie"])
-    code = str(data["code"])
-    slug = f"{editie}_{code}"
-
-    cta = {**DEFAULTS["cta"], **data.get("cta", {})}
-
-    editie_tpl = (TPL_DIR / "editie.html").read_text(encoding="utf-8")
-    teaser_tpl = (TPL_DIR / "teaser.html").read_text(encoding="utf-8")
-
-    hoofd = data["hoofdartikel"]
-
-    pagina = fill(
-        editie_tpl,
-        {
-            "TITEL": esc(data.get("titel", f"Hypotheek update {editie}")),
-            "HEADER_SRC": esc(data.get("header_src", DEFAULTS["header_src"])),
-            "INTRO_KOP": esc(data["intro"]["kop"]),
-            "INTRO_ALINEAS": alineas_html(data["intro"]["alineas"]),
-            "HOOFD_KOP": esc(hoofd["kop"]),
-            "HOOFD_TEKST": esc(hoofd["tekst"]),
-            "HOOFD_LINK": esc(hoofd["link"]),
-            "HOOFD_IMG": esc(hoofd["afbeelding"]),
-            "TEASERS": build_teasers(data["teasers"], teaser_tpl),
-            "CTA_VOOR": esc(cta["voor"]),
-            "CTA_MAIL": esc(cta["mail"]),
-            "CTA_LINKTEKST": esc(cta["linktekst"]),
-            "CTA_NA": esc(cta["na"]),
-            "DISCLAIMER": esc(data.get("disclaimer", DEFAULTS["disclaimer"])),
-            "AFMELD_LINK": esc(data.get("afmeld_link", DEFAULTS["afmeld_link"])),
-        },
-    )
+def build(pad: Path, mailchimp=False, verbose=True) -> Path:
+    data = json.loads(pad.read_text(encoding="utf-8"))
+    waarschuwingen = controleer(data, pad)
+    slug = f"{data['editie']}_{data['code']}"
 
     doel = DIST_DIR / slug
     doel.mkdir(parents=True, exist_ok=True)
-    (doel / "index.html").write_text(pagina, encoding="utf-8")
+    naam = "mailchimp.html" if mailchimp else "index.html"
+    (doel / naam).write_text(volledige_html(data, mailchimp), encoding="utf-8")
 
-    # Foto's meekopiëren als ze naast het JSON-bestand staan.
-    bron_fotos = path.parent / slug / "foto's"
+    bron_fotos = pad.parent / slug / "foto's"
     if bron_fotos.is_dir():
         shutil.copytree(bron_fotos, doel / "foto's", dirs_exist_ok=True)
 
     if verbose:
-        print(f"[ok] {slug} -> {doel / 'index.html'}")
-        for w in warnings:
+        print(f"[ok] {slug} -> {doel / naam}")
+        for w in waarschuwingen:
             print(f"     ! {w}")
-    return doel / "index.html"
+    return doel / naam
 
 
 def main():
     ap = argparse.ArgumentParser(description="Bouw een Hypotheken Update-editie.")
     ap.add_argument("bestand", nargs="?", help="pad naar het JSON-contentbestand")
     ap.add_argument("--all", action="store_true", help="bouw alle edities in edities/")
+    ap.add_argument("--mailchimp", action="store_true", help="bouw ook de Mailchimp-template")
     args = ap.parse_args()
 
-    if args.all:
-        bestanden = sorted(EDITIES_DIR.glob("*.json"))
-        if not bestanden:
-            sys.exit("Geen JSON-bestanden gevonden in edities/.")
-        for b in bestanden:
-            build(b)
-    elif args.bestand:
-        build(Path(args.bestand))
-    else:
+    bestanden = sorted(EDITIES_DIR.glob("*.json")) if args.all else ([Path(args.bestand)] if args.bestand else [])
+    if not bestanden:
         ap.print_help()
         sys.exit(1)
+
+    for b in bestanden:
+        build(b)
+        if args.mailchimp:
+            build(b, mailchimp=True, verbose=False)
 
 
 if __name__ == "__main__":

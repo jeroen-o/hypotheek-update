@@ -1,0 +1,58 @@
+{
+  "editie": 117,
+  "code": "fun",
+  "titel": "Hypotheek update 117",
+  "header_src": "https://hypotheken-update.nl/hypnwkr/header-hypotheken-nieuwsbrief.jpg",
+  "kantoor": {
+    "naam": "Voorbeeld Hypotheekadvies",
+    "adres": "Marktstraat 12",
+    "postcode": "3861 AB",
+    "plaats": "Nijkerk",
+    "telefoon": "033 - 123 45 67",
+    "email": "info@voorbeeldadvies.nl",
+    "website": "https://www.voorbeeldadvies.nl",
+    "logo": ""
+  },
+  "intro": {
+    "kop": "Januari 2027: vier dingen die je dit jaar kunt regelen",
+    "alineas": [
+      "Een nieuw jaar begint met nieuwe regels. Koop je een woning met energielabel E, F of G, dan zit er vanaf 1 januari 2027 standaard € 20.000 voor verduurzaming in een hypotheek met NHG. Goed om te weten wat dat voor jouw plannen betekent.",
+      "Verder gaat het deze editie over de fundering van je woning, een onderwerp waar banken en taxateurs steeds scherper naar kijken. En over twee gesprekken die mensen liever uitstellen: wat je afspreekt als jullie relatie eindigt, en wat er gebeurt als je de overwaarde van je huis wilt verzilveren.",
+      "Herken je er iets in? Plan gerust een gesprek met ons in, we denken graag met je mee."
+    ]
+  },
+  "hoofdartikel": {
+    "kop": "Kwaliteit van de fundering van de woning wordt steeds belangrijker",
+    "tekst": "Koop of verkoop je binnenkort een woning? Dan krijg je steeds vaker te maken met vragen over de fundering. Ook als je al jaren in je huis woont, kan dat gevolgen hebben.",
+    "link": "https://hypotheken-update.nl/?p=0000",
+    "afbeelding": "foto's/img1.jpg"
+  },
+  "teasers": [
+    {
+      "kop": "Regeling einde relatie krijgt nog steeds te weinig aandacht",
+      "tekst": "Koop je samen een huis, dan denk je liever niet na over wat er gebeurt als jullie relatie eindigt. Toch bespreek je die vraag beter vooraf dan achteraf.",
+      "link": "https://hypotheken-update.nl/?p=0000",
+      "afbeelding": "foto's/img2.jpg"
+    },
+    {
+      "kop": "Verduurzamen meefinancieren wordt standaard bij een slecht energielabel",
+      "tekst": "Koop je een huis met energielabel E, F of G? Vanaf 1 januari 2027 zit er in een hypotheek met NHG standaard € 20.000 voor energiebesparende maatregelen.",
+      "link": "https://hypotheken-update.nl/?p=0000",
+      "afbeelding": "foto's/img3.jpg"
+    },
+    {
+      "kop": "Denk twee keer na over het gebruik van de overwaarde van je woning",
+      "tekst": "Steeds meer bedrijven bieden aan om de overwaarde van je woning te verzilveren. Er is alle reden om daar voorzichtig mee te zijn.",
+      "link": "https://hypotheken-update.nl/?p=0000",
+      "afbeelding": "foto's/img4.jpg"
+    }
+  ],
+  "delen": { "whatsapp": true, "linkedin": true, "facebook": true, "email": false },
+  "cta": {
+    "voor": "Meer weten over uw persoonlijke situatie?",
+    "linktekst": "Neem dan contact met ons op",
+    "na": ", zodat wij u van een advies op maat kunnen voorzien."
+  },
+  "afmeld_link": "https://hypotheken-update.nl/afmelden",
+  "disclaimer": "Wij hebben de Hypotheken Update met veel zorg samengesteld. Wij houden ons echter niet aansprakelijk voor schade die is ontstaan als gevolg van onjuistheid of onvolledigheid van de verstrekte informatie en sluiten iedere aansprakelijkheid daarvoor uit."
+}
