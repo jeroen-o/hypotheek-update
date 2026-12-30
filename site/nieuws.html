@@ -17,120 +17,61 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap">
+<link rel="stylesheet" href="site.css">
 <style>
-/* Layout: brede nieuwssite — uitgelicht artikel boven, daaronder een raster van gelijke kaarten */
-:root {
-  --navy: #003664;
-  --navy-diep: #002b4e;
-  --goud: #ddb743;
-  --goud-zacht: #faecc1;
-  --inkt: #2c384e;
-  --tekst: #333333;
-  --zacht: #6b7482;
-  --lijn: #dfe3e9;
-  --vlak: #f4f5f7;
-  --wit: #ffffff;
-  color-scheme: light;
-}
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--vlak); color: var(--tekst);
-  font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.6; }
-img { max-width: 100%; display: block; }
-a { color: #2ba6cb; }
-
-.band { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.binnen { max-width: 1100px; margin: 0 auto; }
-
-/* kop */
-header.site { background: var(--navy); color: #fff; }
-header.site .vlag { padding-block: 26px 0; text-align: center; }
-header.site img.logo { margin: 0 auto; width: 100%; max-width: 700px; height: auto; }
-nav.hoofd { background: var(--navy-diep); }
-nav.hoofd .binnen { display: flex; flex-wrap: wrap; gap: 2px; }
-nav.hoofd a { font-size: 14px; font-weight: 600; color: #b9c4d6; text-decoration: none;
-  padding: 12px 18px; border-bottom: 3px solid transparent; }
-nav.hoofd a[aria-current="page"] { color: #fff; border-bottom-color: var(--goud); }
-nav.hoofd a:hover { color: #fff; }
-
-header.site .claim { background: var(--navy-diep); color: var(--goud); text-align: center;
-  font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding-block: 11px; }
-
-/* introstrook */
-.intro { background: var(--goud-zacht); }
-.intro .binnen { padding-block: 26px; }
-.intro h1 { font-size: 26px; line-height: 1.25; font-weight: 300; text-transform: uppercase;
-  color: var(--inkt); margin: 0 0 10px; text-wrap: balance; }
-.intro p { margin: 0; max-width: 62ch; color: #4a5565; }
-
-/* zoeken */
+/* aanvullend: zoekbalk, uitgelicht artikel en artikelweergave */
 .filter { background: var(--wit); border-bottom: 1px solid var(--lijn); }
-.filter .binnen { padding-block: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-.filter input { flex: 1 1 240px; min-width: 0; font: inherit; font-size: 15px; padding: 9px 12px;
-  border: 1px solid var(--lijn); border-radius: 3px; background: var(--vlak); color: var(--tekst); }
-.filter .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { font-size: 13px; font-weight: 600; padding: 6px 12px; border: 1px solid var(--lijn);
+.filter .binnen { padding-block: 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.filter input { flex: 1 1 240px; min-width: 0; font: inherit; font-size: 15px; padding: 10px 13px;
+  border: 1px solid var(--lijn); border-radius: 2px; background: var(--vlak); color: var(--tekst); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 13px; font-weight: 600; padding: 7px 14px; border: 1px solid var(--lijn);
   background: var(--wit); color: var(--zacht); border-radius: 999px; cursor: pointer; }
 .chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
 
-/* uitgelicht */
-main { display: block; }
 .uitgelicht { background: var(--wit); border-bottom: 1px solid var(--lijn); }
-.uitgelicht .binnen { padding-block: 28px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; align-items: center; }
-@media (max-width: 760px) { .uitgelicht .binnen { grid-template-columns: minmax(0, 1fr); gap: 18px; } }
+.uitgelicht .binnen { padding-block: 40px; display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 36px; align-items: center; }
+@media (max-width: 820px) { .uitgelicht .binnen { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-block: 28px; } }
+.uitgelicht h2 { font-size: clamp(25px, 3.6vw, 34px); line-height: 1.18; font-weight: 700;
+  color: var(--inkt); margin: 0 0 14px; }
+.uitgelicht p.lead { margin: 0 0 18px; color: #46525f; max-width: 54ch; }
 .uitgelicht img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
-.uitgelicht h2 { font-size: 30px; line-height: 1.2; font-weight: 300; text-transform: uppercase;
-  color: var(--inkt); margin: 0 0 12px; text-wrap: balance; }
-.uitgelicht p { margin: 0 0 18px; }
+.uitgelicht .meta { font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--goud); font-weight: 700; margin: 0 0 10px; }
 
-/* raster */
-.raster { padding-block: 30px 40px; }
-.raster h2.sectie { font-size: 13px; letter-spacing: .09em; text-transform: uppercase; color: var(--zacht);
-  margin: 0 0 16px; font-weight: 700; }
-.kaarten { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; align-items: stretch; }
-.kaart { background: var(--wit); border: 1px solid var(--lijn); display: flex; flex-direction: column; }
-.kaart img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
-.kaart .inhoud { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1 1 auto; }
-.kaart .meta { font-size: 12px; color: var(--zacht); letter-spacing: .04em; text-transform: uppercase; }
-.kaart h3 { font-size: 19px; line-height: 1.3; font-weight: 700; color: var(--inkt); margin: 0; text-wrap: balance; }
-.kaart p { margin: 0; font-size: 15px; color: #4a5565; flex: 1 1 auto; }
-.lees { align-self: flex-start; font-weight: 700; font-size: 14px; color: #3aaee0; background: none;
-  border: 0; padding: 0; cursor: pointer; }
-.lees:hover { text-decoration: underline; }
+.raster { background: var(--vlak); }
+.raster .binnen { padding-block: 36px 44px; }
+.raster h2.sectie { font-size: 13px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--zacht); margin: 0 0 20px; font-weight: 700; }
+.leeg { background: var(--wit); border: 1px dashed var(--lijn); padding: 30px; text-align: center; color: var(--zacht); }
 
-.leeg { background: var(--wit); border: 1px dashed var(--lijn); padding: 28px; text-align: center; color: var(--zacht); }
-
-/* artikel */
 .artikel { background: var(--wit); }
-.artikel .binnen { max-width: 760px; padding-block: 30px 44px; }
-.terug { background: none; border: 0; font: inherit; font-weight: 700; font-size: 14px; color: #3aaee0;
-  cursor: pointer; padding: 0; margin-bottom: 18px; }
-.artikel img.hero { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: 20px; }
-.artikel h1 { font-size: 30px; line-height: 1.2; font-weight: 300; text-transform: uppercase;
-  color: var(--inkt); margin: 0 0 8px; text-wrap: balance; }
-.artikel .meta { font-size: 13px; color: var(--zacht); margin: 0 0 20px; }
-.artikel .lead { font-size: 18px; font-weight: 600; color: var(--inkt); margin: 0 0 22px; }
-.artikel h2 { font-size: 20px; font-weight: 700; color: var(--inkt); margin: 26px 0 8px; }
-.artikel p { margin: 0 0 15px; }
-.artikel ul { margin: 0 0 15px; padding-left: 22px; }
-.artikel li { margin-bottom: 6px; }
-.deelbalk { border-top: 1px solid var(--lijn); margin-top: 26px; padding-top: 16px;
-  display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; font-size: 14px; color: var(--zacht); }
-.deelbalk a { font-weight: 600; }
-
-footer.site { background: var(--navy); color: #b9c4d6; font-size: 13px; }
-footer.site .binnen { padding-block: 26px 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
-footer.site strong { color: #fff; display: block; margin-bottom: 6px; font-size: 14px; }
-footer.site a { color: var(--goud); }
-footer.site .klein { font-size: 11.5px; line-height: 1.6; color: #9aabc4; }
+.artikel .binnen { max-width: 760px; padding-block: 32px 48px; }
+.terug { background: none; border: 0; font: inherit; font-weight: 700; font-size: 14px; color: #1f6f99;
+  cursor: pointer; padding: 0; margin-bottom: 20px; }
+.terug:hover { text-decoration: underline; }
+.artikel img.hero { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: 24px; }
+.artikel h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.18; font-weight: 700; color: var(--inkt); margin: 0 0 10px; }
+.artikel .meta { font-size: 12.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--zacht); margin: 0 0 22px; }
+.artikel .lead { font-size: 18.5px; line-height: 1.55; font-weight: 600; color: var(--inkt); margin: 0 0 24px; }
+.artikel h2 { font-size: 21px; font-weight: 700; color: var(--inkt); margin: 30px 0 10px; }
+.artikel p { margin: 0 0 16px; }
+.artikel ul { margin: 0 0 16px; padding-left: 22px; }
+.artikel li { margin-bottom: 7px; }
+.deelbalk { border-top: 1px solid var(--lijn); margin-top: 30px; padding-top: 18px;
+  display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; font-size: 14px; color: var(--zacht); }
+.deelbalk a { font-weight: 700; }
 </style>
 </head>
 <body>
 
-<header class="site">
-  <div class="vlag band"><div class="binnen"><a href="./"><img class="logo" src="../assets/header-hypotheken-update@2x.png" alt="Hypotheken Update" width="700" height="137"></a></div></div>
+<header class="vlag">
+  <div class="binnen"><a class="merk" href="./">Hypotheken<span>.UPDATE</span></a></div>
+  <div class="claim"><div class="binnen">Blijf op de hoogte van de ontwikkelingen in de hypotheekmarkt</div></div>
 </header>
 
-<nav class="hoofd band">
+<nav class="hoofd">
   <div class="binnen">
     <a href="./">Home</a>
     <a href="nieuws.html" aria-current="page">Nieuws</a>
@@ -138,14 +79,7 @@ footer.site .klein { font-size: 11.5px; line-height: 1.6; color: #9aabc4; }
   </div>
 </nav>
 
-<section class="intro band" id="introstrook">
-  <div class="binnen">
-    <h1>Hypotheeknieuws voor jouw situatie</h1>
-    <p>Rente, verduurzamen, samen kopen, overwaarde en schenken. Elke twee weken leggen we uit wat er verandert en wat dat betekent voor je maandlast, zonder vakjargon.</p>
-  </div>
-</section>
-
-<section class="filter band" id="filterbalk">
+<section class="filter" id="filterbalk">
   <div class="binnen">
     <input type="search" id="zoek" placeholder="Zoek in het nieuws" aria-label="Zoek in het nieuws">
     <div class="chips" id="chips"></div>
@@ -154,21 +88,25 @@ footer.site .klein { font-size: 11.5px; line-height: 1.6; color: #9aabc4; }
 
 <main id="main"></main>
 
-<footer class="site band">
-  <div class="binnen">
+<footer class="voet">
+  <div class="binnen voet-rooster">
     <div>
       <strong>Hypotheken Update</strong>
-      Nieuwsdienst voor hypotheekadviseurs en hun klanten. Via de nieuwsbrief houd je je relaties op de hoogte van het laatste hypotheeknieuws.
+      <p>Nieuwsdienst voor hypotheekadviseurs en hun klanten. Elke editie vier artikelen over wonen, hypotheek en geld, geschreven voor particulieren.</p>
     </div>
     <div>
       <strong>Voor adviseurs</strong>
-      <a href="../">Nieuwsbrief samenstellen</a><br>
-      <a href="../artikel.html">Artikel schrijven</a><br>
-      <a href="../marketing.html">Marketingpakket</a>
+      <ul>
+        <li><a href="../">Nieuwsbrief samenstellen</a></li>
+        <li><a href="../artikel.html">Artikel schrijven</a></li>
+        <li><a href="../bibliotheek.html">Artikelbibliotheek</a></li>
+        <li><a href="../edities.html">Voorbeeldedities</a></li>
+        <li><a href="../marketing.html">Marketingpakket</a></li>
+      </ul>
     </div>
-    <div class="klein">
+    <div>
       <strong>Disclaimer</strong>
-      Het nieuws van de Hypotheken Update wordt met uiterste zorgvuldigheid opgesteld. Desondanks kunnen onjuistheden voorkomen in de teksten. De nieuwsdienst en de aangesloten hypotheekadviseurs zijn op geen enkele wijze aansprakelijk voor schade als gevolg van onjuistheden in de tekst.
+      <p class="fijn">Het nieuws van de Hypotheken Update wordt met uiterste zorgvuldigheid opgesteld. Desondanks kunnen onjuistheden voorkomen in de teksten. De nieuwsdienst en de aangesloten hypotheekadviseurs zijn op geen enkele wijze aansprakelijk voor schade als gevolg van onjuistheden in de tekst.</p>
     </div>
   </div>
 </footer>
@@ -185,14 +123,15 @@ footer.site .klein { font-size: 11.5px; line-height: 1.6; color: #9aabc4; }
     return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
   function escAttr(v) { return esc(v).replace(/"/g, "&quot;"); }
-
   function nlDatum(iso) {
     var m = ["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"];
     var p = String(iso || "").split("-");
     return p.length === 3 ? Number(p[2]) + " " + m[Number(p[1]) - 1] + " " + p[0] : "";
   }
-
-  /* ---------- filters ---------- */
+  function kort(t, n) {
+    t = String(t || "");
+    return t.length > n ? t.slice(0, n).replace(/\s+\S*$/, "") + "…" : t;
+  }
 
   function themas() {
     var uniek = [];
@@ -223,57 +162,51 @@ footer.site .klein { font-size: 11.5px; line-height: 1.6; color: #9aabc4; }
     return artikelen.filter(function (a) {
       if (staat.thema && a.thema !== staat.thema) { return false; }
       if (!q) { return true; }
-      var hooi = (a.kop + " " + a.lead + " " + (a.thema || "")).toLowerCase();
-      return hooi.indexOf(q) !== -1;
+      return (a.kop + " " + a.lead + " " + (a.thema || "")).toLowerCase().indexOf(q) !== -1;
     });
   }
 
-  /* ---------- overzicht ---------- */
-
   function kaartHtml(a) {
-    return '<article class="kaart">' +
-      '<img src="' + escAttr(a.foto) + '" alt="" loading="lazy" width="360" height="240">' +
-      '<div class="inhoud">' +
-      '<p class="meta">' + esc(a.thema || "Nieuws") + " · " + esc(nlDatum(a.datum)) + "</p>" +
-      "<h3>" + esc(a.kop) + "</h3>" +
-      "<p>" + esc(a.lead) + "</p>" +
-      '<button class="lees" data-open="' + escAttr(a.id) + '">Lees verder &gt;&gt;</button>' +
-      "</div></article>";
+    return '<a class="kaart" href="#' + escAttr(a.id) + '">' +
+      '<span class="beeld"><img src="' + escAttr(a.foto) + '" alt="" loading="lazy" width="360" height="240"></span>' +
+      '<span class="inhoud">' +
+      '<span class="meta">' + esc(a.thema || "Nieuws") + " · " + esc(nlDatum(a.datum)) + "</span>" +
+      '<span class="titel">' + esc(a.kop) + "</span>" +
+      '<span class="samenvatting">' + esc(kort(a.lead, 125)) + "</span>" +
+      '<span class="lees">Lees verder &gt;&gt;</span>' +
+      "</span></a>";
   }
 
   function overzicht() {
-    var lijst = gefilterd();
-    document.getElementById("introstrook").hidden = false;
     document.getElementById("filterbalk").hidden = false;
+    var lijst = gefilterd();
 
     if (!lijst.length) {
       document.getElementById("main").innerHTML =
-        '<section class="raster band"><div class="binnen"><div class="leeg">Geen artikelen gevonden. Pas je zoekopdracht aan of kies een ander thema.</div></div></section>';
+        '<section class="raster"><div class="binnen"><div class="leeg">Geen artikelen gevonden. Pas je zoekopdracht aan of kies een ander thema.</div></div></section>';
       return;
     }
 
     var top = lijst[0], rest = lijst.slice(1);
     var html =
-      '<section class="uitgelicht band"><div class="binnen">' +
+      '<section class="uitgelicht"><div class="binnen">' +
       "<div>" +
-      '<p class="meta" style="font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:#6b7482; margin:0 0 8px">' +
-      esc(top.thema || "Nieuws") + " · " + esc(nlDatum(top.datum)) + "</p>" +
-      "<h2>" + esc(top.kop) + "</h2><p>" + esc(top.lead) + "</p>" +
-      '<button class="lees" data-open="' + escAttr(top.id) + '">Lees verder &gt;&gt;</button>' +
+      '<p class="meta">' + esc(top.thema || "Nieuws") + " · " + esc(nlDatum(top.datum)) + "</p>" +
+      "<h2>" + esc(top.kop) + "</h2>" +
+      '<p class="lead">' + esc(top.lead) + "</p>" +
+      '<a class="knop-tekst" href="#' + escAttr(top.id) + '">Lees verder &gt;&gt;</a>' +
       "</div>" +
       '<img src="' + escAttr(top.foto) + '" alt="" width="360" height="240">' +
       "</div></section>";
 
     if (rest.length) {
-      html += '<section class="raster band"><div class="binnen">' +
+      html += '<section class="raster"><div class="binnen">' +
         '<h2 class="sectie">Meer nieuws</h2>' +
         '<div class="kaarten">' + rest.map(kaartHtml).join("") + "</div></div></section>";
     }
 
     document.getElementById("main").innerHTML = html;
   }
-
-  /* ---------- artikel ---------- */
 
   function blokHtml(b) {
     if (b.h) { return "<h2>" + esc(b.h) + "</h2>"; }
@@ -282,14 +215,12 @@ footer.site .klein { font-size: 11.5px; line-height: 1.6; color: #9aabc4; }
   }
 
   function artikel(a) {
-    document.getElementById("introstrook").hidden = true;
     document.getElementById("filterbalk").hidden = true;
-
     var url = location.href.split("#")[0] + "#" + a.id;
     var u = encodeURIComponent(url), k = encodeURIComponent(a.kop);
 
     document.getElementById("main").innerHTML =
-      '<article class="artikel band"><div class="binnen">' +
+      '<article class="artikel"><div class="binnen">' +
       '<button class="terug" id="terug">&lt;&lt; Terug naar het nieuws</button>' +
       '<img class="hero" src="' + escAttr(a.foto) + '" alt="" width="360" height="240">' +
       "<h1>" + esc(a.kop) + "</h1>" +
@@ -303,24 +234,15 @@ footer.site .klein { font-size: 11.5px; line-height: 1.6; color: #9aabc4; }
       '<a href="mailto:?subject=' + k + "&body=" + u + '">E-mail</a>' +
       "</div></div></article>";
 
-    document.getElementById("terug").addEventListener("click", function () {
-      location.hash = "";
-    });
+    document.getElementById("terug").addEventListener("click", function () { location.hash = ""; });
     window.scrollTo(0, 0);
   }
-
-  /* ---------- routering ---------- */
 
   function toon() {
     var id = (location.hash || "").replace(/^#/, "");
     var gevonden = artikelen.filter(function (a) { return a.id === id; })[0];
     if (gevonden) { artikel(gevonden); } else { overzicht(); }
   }
-
-  document.addEventListener("click", function (e) {
-    var id = e.target.getAttribute && e.target.getAttribute("data-open");
-    if (id) { location.hash = id; }
-  });
 
   document.getElementById("zoek").addEventListener("input", function (e) {
     staat.zoek = e.target.value;

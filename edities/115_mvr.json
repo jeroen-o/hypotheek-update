@@ -1,0 +1,62 @@
+{
+  "editie": 115,
+  "code": "mvr",
+  "titel": "Hypotheek update 115",
+  "header_src": "https://jeroen-o.github.io/hypotheek-update/assets/header-hypotheken-update@2x.png",
+  "kantoor": {
+    "naam": "Voorbeeld Hypotheekadvies",
+    "adres": "Marktstraat 12",
+    "postcode": "3861 AB",
+    "plaats": "Nijkerk",
+    "telefoon": "033 - 123 45 67",
+    "email": "info@voorbeeldadvies.nl",
+    "website": "https://www.voorbeeldadvies.nl",
+    "logo": "https://jeroen-o.github.io/hypotheek-update/assets/logo-voorbeeld-hypotheekadvies.png"
+  },
+  "intro": {
+    "kop": "Hypotheeknieuws voor jou: financieel vooruitkijken loont",
+    "alineas": [
+      "Vooruitkijken scheelt geld. Dat geldt voor je rente, voor het moment waarop je overwaarde opneemt en voor de vraag wat je straks aan pensioen overhoudt.",
+      "In deze editie zetten we vier onderwerpen op een rij die vaker spelen dan je zou denken. Herken je er iets in? Bel ons gerust, we rekenen het met je door."
+    ]
+  },
+  "hoofdartikel": {
+    "kop": "Wanneer verandert de rente van jouw hypotheek?",
+    "tekst": "Bij het kopen van een woning komt veel kijken. Een van de dingen die je vastlegt, is hoe lang je rente gelijk blijft.",
+    "link": "https://hypotheken-update.nl/?p=0000",
+    "afbeelding": "foto's/img1.jpg"
+  },
+  "teasers": [
+    {
+      "kop": "Klopt de hypotheekakte bij de notaris niet of is er iets anders aan de hand?",
+      "tekst": "Je droomwoning is gevonden en de financiering is rond. Dan blijkt er bij de notaris iets niet te kloppen.",
+      "link": "https://hypotheken-update.nl/?p=0000",
+      "afbeelding": "foto's/img2.jpg"
+    },
+    {
+      "kop": "Goed advies is belangrijk bij het vrijmaken van overwaarde",
+      "tekst": "Veel woningeigenaren hebben een flinke overwaarde opgebouwd. De manier waarop je die opneemt, maakt veel uit.",
+      "link": "https://hypotheken-update.nl/?p=0000",
+      "afbeelding": "foto's/img3.jpg"
+    },
+    {
+      "kop": "Inkomen na pensionering wordt belangrijker",
+      "tekst": "Banken kijken steeds kritischer naar je toekomstige pensioeninkomen. Dat kan nu al gevolgen hebben voor wat je kunt lenen.",
+      "link": "https://hypotheken-update.nl/?p=0000",
+      "afbeelding": "foto's/img4.jpg"
+    }
+  ],
+  "delen": {
+    "whatsapp": true,
+    "linkedin": true,
+    "facebook": true,
+    "email": false
+  },
+  "cta": {
+    "voor": "Meer weten over uw persoonlijke situatie?",
+    "linktekst": "Neem dan contact met ons op",
+    "na": ", zodat wij u van een advies op maat kunnen voorzien."
+  },
+  "afmeld_link": "https://hypotheken-update.nl/afmelden",
+  "disclaimer": "Wij hebben de Hypotheken Update met veel zorg samengesteld. Wij houden ons echter niet aansprakelijk voor schade die is ontstaan als gevolg van onjuistheid of onvolledigheid van de verstrekte informatie en sluiten iedere aansprakelijkheid daarvoor uit."
+}

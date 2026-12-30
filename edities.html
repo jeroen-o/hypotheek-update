@@ -1,0 +1,141 @@
+<title>Voorbeeldedities</title>
+<meta name="claude:search" content="Overzicht van voorbeeldedities van de nieuwsbrief Hypotheken Update, edities 114 tot en met 117, allemaal opnieuw opgemaakt in de nieuwe huisstijl. Per editie een levende miniatuur in een iframe, de introkop, de vier artikelkoppen en knoppen om de editie te openen of de Mailchimp-versie te bekijken. Ook wel: archief nieuwsbrieven, voorbeelden, edities bekijken.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="https://jeroen-o.github.io/hypotheek-update/favicon.ico" sizes="any">
+<link rel="icon" href="https://jeroen-o.github.io/hypotheek-update/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://jeroen-o.github.io/hypotheek-update/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hypotheken Update">
+<meta property="og:title" content="Voorbeeldedities — Hypotheken Update">
+<meta property="og:description" content="Vier edities van de nieuwsbrief, opgemaakt in de nieuwe huisstijl.">
+<meta property="og:image" content="https://jeroen-o.github.io/hypotheek-update/assets/og-hypotheken-update.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+/* Layout: raster van editiekaarten met gelijke rijhoogtes; elke kaart toont een levende miniatuur */
+:root {
+  --bg: #eef0f3; --panel: #ffffff; --ink: #1d2533; --ink-soft: #5b6677; --line: #d4d9e1;
+  --navy: #003664; --goud: #ddb743; --blauw: #2ba6cb; --ok: #1f7a4d;
+  --display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --body: 'Source Sans 3', 'Segoe UI', Helvetica, Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161a21; --panel: #1e242e; --ink: #e7eaf0; --ink-soft: #9aa5b5; --line: #333c4a;
+    --blauw: #58c0e0; --ok: #5fcf96; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161a21; --panel: #1e242e; --ink: #e7eaf0; --ink-soft: #9aa5b5; --line: #333c4a;
+  --blauw: #58c0e0; --ok: #5fcf96; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55; }
+
+.kop { background: #003664; color: #fff; padding-block: 16px 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.kop-binnen { max-width: 1240px; margin: 0 auto; }
+.kop h1 { font-family: var(--display); font-weight: 600; font-size: 20px; margin: 0 0 4px; }
+.kop h1 b { color: var(--goud); font-weight: 700; }
+.kop p { margin: 0 0 12px; color: #b9c4d6; font-size: 13.5px; }
+nav { display: flex; flex-wrap: wrap; gap: 2px; }
+nav a { font-family: var(--display); font-size: 13px; font-weight: 600; color: #b9c4d6; text-decoration: none;
+  padding: 8px 14px; border-bottom: 3px solid transparent; }
+nav a[aria-current="page"] { color: #fff; border-bottom-color: var(--goud); }
+nav a:hover { color: #fff; }
+
+.blad { max-width: 1240px; margin: 0 auto; padding-block: 20px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 18px; }
+.inleiding { max-width: 72ch; color: var(--ink-soft); margin: 0; }
+
+.raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; align-items: stretch; }
+
+.editie { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; display: flex; flex-direction: column; overflow: hidden; }
+.mini { position: relative; height: 260px; background: #f9f9f9; border-bottom: 1px solid var(--line); overflow: hidden; }
+.mini iframe { position: absolute; top: 0; left: 50%; width: 740px; height: 1040px; border: 0;
+  transform: translateX(-50%) scale(0.42); transform-origin: top center; pointer-events: none; background: #f9f9f9; }
+.mini .sluier { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(249,249,249,0) 60%, rgba(249,249,249,0.95) 100%); }
+.mini .nr { position: absolute; top: 10px; left: 10px; z-index: 2; background: #003664; color: #fff;
+  font-family: var(--display); font-size: 12px; font-weight: 700; letter-spacing: .07em; padding: 5px 10px; }
+
+.editie .inhoud { padding: 16px; display: flex; flex-direction: column; gap: 10px; flex: 1 1 auto; }
+.editie h2 { font-family: var(--display); font-size: 17px; line-height: 1.3; margin: 0; text-wrap: balance; }
+.editie ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 3px; flex: 1 1 auto; }
+.editie li { font-size: 14px; color: var(--ink-soft); }
+.editie .knoppen { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 4px; }
+.editie a.knop { font-family: var(--display); font-size: 13px; font-weight: 600; text-decoration: none;
+  border: 1px solid var(--navy); background: var(--navy); color: #fff; padding: 7px 13px; border-radius: 3px; }
+.editie a.knop.licht { background: transparent; color: var(--ink); border-color: var(--line); }
+.editie a.knop:hover { filter: brightness(1.1); }
+</style>
+
+<header class="kop">
+  <div class="kop-binnen">
+    <h1>Hypotheken<b>.Update</b> — voorbeeldedities</h1>
+    <p>Vier edities, opnieuw opgemaakt in de nieuwe huisstijl</p>
+    <nav>
+      <a href="site/">Home</a>
+      <a href="./">Nieuwsbrief</a>
+      <a href="artikel.html">Artikel schrijven</a>
+      <a href="bibliotheek.html">Bibliotheek</a>
+      <a href="edities.html" aria-current="page">Voorbeelden</a>
+      <a href="huisstijl.html">Huisstijl</a>
+      <a href="marketing.html">Marketing</a>
+    </nav>
+  </div>
+</header>
+
+<div class="blad">
+  <p class="inleiding">De edities 114 tot en met 117 zoals ze eruitzien in de nieuwe opmaak: effen diepblauwe header, kantoorbalk met logo en contactgegevens, deelknoppen onder elk artikel en kleuren die meebewegen met het kantoorlogo. Elke kaart toont een levende miniatuur; klik op “Open editie” voor de volledige pagina.</p>
+  <div class="raster" id="raster"></div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var EDITIES = [
+    { nr: 117, code: "fun", intro: "Januari 2027: vier dingen die je dit jaar kunt regelen",
+      koppen: ["Kwaliteit van de fundering wordt steeds belangrijker",
+               "Regeling einde relatie krijgt te weinig aandacht",
+               "Verduurzamen meefinancieren bij een slecht energielabel",
+               "Denk twee keer na over het gebruik van je overwaarde"] },
+    { nr: 116, code: "nty", intro: "Klaar voor 2027? Dit verandert er voor jou op hypotheekgebied",
+      koppen: ["Je hypotheek is geregeld, maar niet voor altijd",
+               "Je kind helpen met een schenking voor een huis",
+               "Huis kopen rond de jaarwisseling? Let op de NHG-grens",
+               "Weet jij wat je straks aan pensioen krijgt?"] },
+    { nr: 115, code: "mvr", intro: "Hypotheeknieuws voor jou: financieel vooruitkijken loont",
+      koppen: ["Wanneer verandert de rente van jouw hypotheek?",
+               "Klopt de hypotheekakte bij de notaris niet?",
+               "Goed advies is belangrijk bij het vrijmaken van overwaarde",
+               "Inkomen na pensionering wordt belangrijker"] },
+    { nr: 114, code: "kpi", intro: "Een financiële blik op jouw woonplannen",
+      koppen: ["Huis overnemen voor of na 31 december?",
+               "Woning kopen of verkopen: fundering wordt belangrijker",
+               "Wat verstaat de bank onder inkomen?",
+               "Zenuwachtig door de rente? Praat met ons"] }
+  ];
+
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  document.getElementById("raster").innerHTML = EDITIES.map(function (e) {
+    var map = "dist/hypnwkr/" + e.nr + "_" + e.code + "/";
+    return '<article class="editie">' +
+      '<div class="mini"><span class="nr">Editie ' + e.nr + "</span>" +
+      '<iframe src="' + map + 'index.html" title="Voorbeeld van editie ' + e.nr + '" loading="lazy" scrolling="no" tabindex="-1"></iframe>' +
+      '<span class="sluier"></span></div>' +
+      '<div class="inhoud">' +
+      "<h2>" + esc(e.intro) + "</h2>" +
+      "<ul>" + e.koppen.map(function (k) { return "<li>" + esc(k) + "</li>"; }).join("") + "</ul>" +
+      '<div class="knoppen">' +
+      '<a class="knop" href="' + map + 'index.html" target="_blank" rel="noopener">Open editie</a>' +
+      '<a class="knop licht" href="' + map + 'mailchimp.html" target="_blank" rel="noopener">Mailchimp-versie</a>' +
+      "</div></div></article>";
+  }).join("");
+})();
+</script>

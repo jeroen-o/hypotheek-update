@@ -1,0 +1,63 @@
+{
+  "editie": 114,
+  "code": "kpi",
+  "titel": "Hypotheek update 114",
+  "header_src": "https://jeroen-o.github.io/hypotheek-update/assets/header-hypotheken-update@2x.png",
+  "kantoor": {
+    "naam": "Voorbeeld Hypotheekadvies",
+    "adres": "Marktstraat 12",
+    "postcode": "3861 AB",
+    "plaats": "Nijkerk",
+    "telefoon": "033 - 123 45 67",
+    "email": "info@voorbeeldadvies.nl",
+    "website": "https://www.voorbeeldadvies.nl",
+    "logo": "https://jeroen-o.github.io/hypotheek-update/assets/logo-voorbeeld-hypotheekadvies.png"
+  },
+  "intro": {
+    "kop": "Een financiële blik op jouw woonplannen",
+    "alineas": [
+      "Kleine keuzes op de woning- en hypotheekmarkt kunnen grote financiële gevolgen hebben. De datum van overdracht bijvoorbeeld, of het funderingslabel in het taxatierapport.",
+      "Deze editie gaat over de verschillen tussen banken in wat zij als inkomen zien, over wat een veranderende rente met je maximale hypotheek doet, en over het moment van overdracht.",
+      "Koop je, verhuis je of blijf je zitten: deze veranderingen kunnen je raken. Neem gerust contact op als je wilt weten wat ze voor jou betekenen."
+    ]
+  },
+  "hoofdartikel": {
+    "kop": "Huis overnemen voor of na 31 december? Het kan je geld schelen",
+    "tekst": "Het voordeel van de Nationale Hypotheek Garantie hangt af van het aankoopbedrag en van het moment van overdracht.",
+    "link": "https://hypotheken-update.nl/?p=0000",
+    "afbeelding": "foto's/img1.jpg"
+  },
+  "teasers": [
+    {
+      "kop": "Woning kopen of verkopen: fundering wordt steeds belangrijker",
+      "tekst": "Elk taxatierapport bevat tegenwoordig een funderingslabel. Dat label kan de waarde van een woning raken.",
+      "link": "https://hypotheken-update.nl/?p=0000",
+      "afbeelding": "foto's/img2.jpg"
+    },
+    {
+      "kop": "Wat verstaat de bank onder inkomen?",
+      "tekst": "Je maximale hypotheek hangt af van je inkomen en de waarde van de woning. Wat als inkomen telt, verschilt per bank.",
+      "link": "https://hypotheken-update.nl/?p=0000",
+      "afbeelding": "foto's/img3.jpg"
+    },
+    {
+      "kop": "Zenuwachtig door de rente? Praat met ons",
+      "tekst": "Stijgt de rente, dan daalt meestal de maximale hypotheek. Wat dat voor jouw plannen betekent, rekenen we uit.",
+      "link": "https://hypotheken-update.nl/?p=0000",
+      "afbeelding": "foto's/img4.jpg"
+    }
+  ],
+  "delen": {
+    "whatsapp": true,
+    "linkedin": true,
+    "facebook": true,
+    "email": false
+  },
+  "cta": {
+    "voor": "Meer weten over uw persoonlijke situatie?",
+    "linktekst": "Neem dan contact met ons op",
+    "na": ", zodat wij u van een advies op maat kunnen voorzien."
+  },
+  "afmeld_link": "https://hypotheken-update.nl/afmelden",
+  "disclaimer": "Wij hebben de Hypotheken Update met veel zorg samengesteld. Wij houden ons echter niet aansprakelijk voor schade die is ontstaan als gevolg van onjuistheid of onvolledigheid van de verstrekte informatie en sluiten iedere aansprakelijkheid daarvoor uit."
+}
