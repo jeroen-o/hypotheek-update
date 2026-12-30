@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nieuws — Hypotheken Update</title>
+<meta name="description" content="Hypotheeknieuws voor consumenten: rente, verduurzamen, samen kopen, overwaarde en schenken. Begrijpelijk uitgelegd door je eigen adviseur.">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hypotheken Update">
+<meta property="og:title" content="Nieuws — Hypotheken Update">
+<meta property="og:description" content="Hypotheeknieuws voor consumenten, begrijpelijk uitgelegd.">
+<meta property="og:image" content="https://jeroen-o.github.io/hypotheek-update/assets/og-hypotheken-update.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap">
+<style>
+/* Layout: brede nieuwssite — uitgelicht artikel boven, daaronder een raster van gelijke kaarten */
+:root {
+  --navy: #003664;
+  --navy-diep: #002b4e;
+  --goud: #ddb743;
+  --goud-zacht: #faecc1;
+  --inkt: #2c384e;
+  --tekst: #333333;
+  --zacht: #6b7482;
+  --lijn: #dfe3e9;
+  --vlak: #f4f5f7;
+  --wit: #ffffff;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--vlak); color: var(--tekst);
+  font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.6; }
+img { max-width: 100%; display: block; }
+a { color: #2ba6cb; }
+
+.band { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.binnen { max-width: 1100px; margin: 0 auto; }
+
+/* kop */
+header.site { background: var(--navy); color: #fff; }
+header.site .vlag { padding-block: 26px 0; text-align: center; }
+header.site img.logo { margin: 0 auto; width: 100%; max-width: 700px; height: auto; }
+header.site .claim { background: var(--navy-diep); color: var(--goud); text-align: center;
+  font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding-block: 11px; }
+
+/* introstrook */
+.intro { background: var(--goud-zacht); }
+.intro .binnen { padding-block: 26px; }
+.intro h1 { font-size: 26px; line-height: 1.25; font-weight: 300; text-transform: uppercase;
+  color: var(--inkt); margin: 0 0 10px; text-wrap: balance; }
+.intro p { margin: 0; max-width: 62ch; color: #4a5565; }
+
+/* zoeken */
+.filter { background: var(--wit); border-bottom: 1px solid var(--lijn); }
+.filter .binnen { padding-block: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.filter input { flex: 1 1 240px; min-width: 0; font: inherit; font-size: 15px; padding: 9px 12px;
+  border: 1px solid var(--lijn); border-radius: 3px; background: var(--vlak); color: var(--tekst); }
+.filter .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 13px; font-weight: 600; padding: 6px 12px; border: 1px solid var(--lijn);
+  background: var(--wit); color: var(--zacht); border-radius: 999px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+/* uitgelicht */
+main { display: block; }
+.uitgelicht { background: var(--wit); border-bottom: 1px solid var(--lijn); }
+.uitgelicht .binnen { padding-block: 28px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+@media (max-width: 760px) { .uitgelicht .binnen { grid-template-columns: minmax(0, 1fr); gap: 18px; } }
+.uitgelicht img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.uitgelicht h2 { font-size: 30px; line-height: 1.2; font-weight: 300; text-transform: uppercase;
+  color: var(--inkt); margin: 0 0 12px; text-wrap: balance; }
+.uitgelicht p { margin: 0 0 18px; }
+
+/* raster */
+.raster { padding-block: 30px 40px; }
+.raster h2.sectie { font-size: 13px; letter-spacing: .09em; text-transform: uppercase; color: var(--zacht);
+  margin: 0 0 16px; font-weight: 700; }
+.kaarten { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; align-items: stretch; }
+.kaart { background: var(--wit); border: 1px solid var(--lijn); display: flex; flex-direction: column; }
+.kaart img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.kaart .inhoud { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1 1 auto; }
+.kaart .meta { font-size: 12px; color: var(--zacht); letter-spacing: .04em; text-transform: uppercase; }
+.kaart h3 { font-size: 19px; line-height: 1.3; font-weight: 700; color: var(--inkt); margin: 0; text-wrap: balance; }
+.kaart p { margin: 0; font-size: 15px; color: #4a5565; flex: 1 1 auto; }
+.lees { align-self: flex-start; font-weight: 700; font-size: 14px; color: #3aaee0; background: none;
+  border: 0; padding: 0; cursor: pointer; }
+.lees:hover { text-decoration: underline; }
+
+.leeg { background: var(--wit); border: 1px dashed var(--lijn); padding: 28px; text-align: center; color: var(--zacht); }
+
+/* artikel */
+.artikel { background: var(--wit); }
+.artikel .binnen { max-width: 760px; padding-block: 30px 44px; }
+.terug { background: none; border: 0; font: inherit; font-weight: 700; font-size: 14px; color: #3aaee0;
+  cursor: pointer; padding: 0; margin-bottom: 18px; }
+.artikel img.hero { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: 20px; }
+.artikel h1 { font-size: 30px; line-height: 1.2; font-weight: 300; text-transform: uppercase;
+  color: var(--inkt); margin: 0 0 8px; text-wrap: balance; }
+.artikel .meta { font-size: 13px; color: var(--zacht); margin: 0 0 20px; }
+.artikel .lead { font-size: 18px; font-weight: 600; color: var(--inkt); margin: 0 0 22px; }
+.artikel h2 { font-size: 20px; font-weight: 700; color: var(--inkt); margin: 26px 0 8px; }
+.artikel p { margin: 0 0 15px; }
+.artikel ul { margin: 0 0 15px; padding-left: 22px; }
+.artikel li { margin-bottom: 6px; }
+.deelbalk { border-top: 1px solid var(--lijn); margin-top: 26px; padding-top: 16px;
+  display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; font-size: 14px; color: var(--zacht); }
+.deelbalk a { font-weight: 600; }
+
+footer.site { background: var(--navy); color: #b9c4d6; font-size: 13px; }
+footer.site .binnen { padding-block: 26px 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+footer.site strong { color: #fff; display: block; margin-bottom: 6px; font-size: 14px; }
+footer.site a { color: var(--goud); }
+footer.site .klein { font-size: 11.5px; line-height: 1.6; color: #9aabc4; }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="vlag band"><div class="binnen"><a href="./"><img class="logo" src="../assets/header-hypotheken-update@2x.png" alt="Hypotheken Update" width="700" height="137"></a></div></div>
+</header>
+
+<section class="intro band" id="introstrook">
+  <div class="binnen">
+    <h1>Hypotheeknieuws voor jouw situatie</h1>
+    <p>Rente, verduurzamen, samen kopen, overwaarde en schenken. Elke twee weken leggen we uit wat er verandert en wat dat betekent voor je maandlast, zonder vakjargon.</p>
+  </div>
+</section>
+
+<section class="filter band" id="filterbalk">
+  <div class="binnen">
+    <input type="search" id="zoek" placeholder="Zoek in het nieuws" aria-label="Zoek in het nieuws">
+    <div class="chips" id="chips"></div>
+  </div>
+</section>
+
+<main id="main"></main>
+
+<footer class="site band">
+  <div class="binnen">
+    <div>
+      <strong>Hypotheken Update</strong>
+      Nieuwsdienst voor hypotheekadviseurs en hun klanten. Via de nieuwsbrief houd je je relaties op de hoogte van het laatste hypotheeknieuws.
+    </div>
+    <div>
+      <strong>Voor adviseurs</strong>
+      <a href="../">Nieuwsbrief samenstellen</a><br>
+      <a href="../artikel.html">Artikel schrijven</a><br>
+      <a href="../marketing.html">Marketingpakket</a>
+    </div>
+    <div class="klein">
+      <strong>Disclaimer</strong>
+      Het nieuws van de Hypotheken Update wordt met uiterste zorgvuldigheid opgesteld. Desondanks kunnen onjuistheden voorkomen in de teksten. De nieuwsdienst en de aangesloten hypotheekadviseurs zijn op geen enkele wijze aansprakelijk voor schade als gevolg van onjuistheden in de tekst.
+    </div>
+  </div>
+</footer>
+
+<script src="nieuws-data.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var artikelen = window.NIEUWS || [];
+  var staat = { zoek: "", thema: "" };
+
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  function escAttr(v) { return esc(v).replace(/"/g, "&quot;"); }
+
+  function nlDatum(iso) {
+    var m = ["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"];
+    var p = String(iso || "").split("-");
+    return p.length === 3 ? Number(p[2]) + " " + m[Number(p[1]) - 1] + " " + p[0] : "";
+  }
+
+  /* ---------- filters ---------- */
+
+  function themas() {
+    var uniek = [];
+    artikelen.forEach(function (a) { if (a.thema && uniek.indexOf(a.thema) === -1) { uniek.push(a.thema); } });
+    return uniek;
+  }
+
+  function tekenChips() {
+    var h = document.getElementById("chips");
+    h.textContent = "";
+    themas().forEach(function (t) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.textContent = t;
+      b.setAttribute("aria-pressed", staat.thema === t ? "true" : "false");
+      b.addEventListener("click", function () {
+        staat.thema = (staat.thema === t) ? "" : t;
+        tekenChips();
+        toon();
+      });
+      h.appendChild(b);
+    });
+  }
+
+  function gefilterd() {
+    var q = staat.zoek.toLowerCase().trim();
+    return artikelen.filter(function (a) {
+      if (staat.thema && a.thema !== staat.thema) { return false; }
+      if (!q) { return true; }
+      var hooi = (a.kop + " " + a.lead + " " + (a.thema || "")).toLowerCase();
+      return hooi.indexOf(q) !== -1;
+    });
+  }
+
+  /* ---------- overzicht ---------- */
+
+  function kaartHtml(a) {
+    return '<article class="kaart">' +
+      '<img src="' + escAttr(a.foto) + '" alt="" loading="lazy" width="360" height="240">' +
+      '<div class="inhoud">' +
+      '<p class="meta">' + esc(a.thema || "Nieuws") + " · " + esc(nlDatum(a.datum)) + "</p>" +
+      "<h3>" + esc(a.kop) + "</h3>" +
+      "<p>" + esc(a.lead) + "</p>" +
+      '<button class="lees" data-open="' + escAttr(a.id) + '">Lees verder &gt;&gt;</button>' +
+      "</div></article>";
+  }
+
+  function overzicht() {
+    var lijst = gefilterd();
+    document.getElementById("introstrook").hidden = false;
+    document.getElementById("filterbalk").hidden = false;
+
+    if (!lijst.length) {
+      document.getElementById("main").innerHTML =
+        '<section class="raster band"><div class="binnen"><div class="leeg">Geen artikelen gevonden. Pas je zoekopdracht aan of kies een ander thema.</div></div></section>';
+      return;
+    }
+
+    var top = lijst[0], rest = lijst.slice(1);
+    var html =
+      '<section class="uitgelicht band"><div class="binnen">' +
+      "<div>" +
+      '<p class="meta" style="font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:#6b7482; margin:0 0 8px">' +
+      esc(top.thema || "Nieuws") + " · " + esc(nlDatum(top.datum)) + "</p>" +
+      "<h2>" + esc(top.kop) + "</h2><p>" + esc(top.lead) + "</p>" +
+      '<button class="lees" data-open="' + escAttr(top.id) + '">Lees verder &gt;&gt;</button>' +
+      "</div>" +
+      '<img src="' + escAttr(top.foto) + '" alt="" width="360" height="240">' +
+      "</div></section>";
+
+    if (rest.length) {
+      html += '<section class="raster band"><div class="binnen">' +
+        '<h2 class="sectie">Meer nieuws</h2>' +
+        '<div class="kaarten">' + rest.map(kaartHtml).join("") + "</div></div></section>";
+    }
+
+    document.getElementById("main").innerHTML = html;
+  }
+
+  /* ---------- artikel ---------- */
+
+  function blokHtml(b) {
+    if (b.h) { return "<h2>" + esc(b.h) + "</h2>"; }
+    if (b.ul) { return "<ul>" + b.ul.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</ul>"; }
+    return "<p>" + esc(b.p) + "</p>";
+  }
+
+  function artikel(a) {
+    document.getElementById("introstrook").hidden = true;
+    document.getElementById("filterbalk").hidden = true;
+
+    var url = location.href.split("#")[0] + "#" + a.id;
+    var u = encodeURIComponent(url), k = encodeURIComponent(a.kop);
+
+    document.getElementById("main").innerHTML =
+      '<article class="artikel band"><div class="binnen">' +
+      '<button class="terug" id="terug">&lt;&lt; Terug naar het nieuws</button>' +
+      '<img class="hero" src="' + escAttr(a.foto) + '" alt="" width="360" height="240">' +
+      "<h1>" + esc(a.kop) + "</h1>" +
+      '<p class="meta">' + esc(a.thema || "Nieuws") + " · " + esc(nlDatum(a.datum)) + "</p>" +
+      '<p class="lead">' + esc(a.lead) + "</p>" +
+      (a.body || []).map(blokHtml).join("") +
+      '<div class="deelbalk"><span>Delen:</span>' +
+      '<a href="https://wa.me/?text=' + encodeURIComponent(a.kop + " " + url) + '" target="_blank" rel="noopener">WhatsApp</a>' +
+      '<a href="https://www.linkedin.com/sharing/share-offsite/?url=' + u + '" target="_blank" rel="noopener">LinkedIn</a>' +
+      '<a href="https://www.facebook.com/sharer/sharer.php?u=' + u + '" target="_blank" rel="noopener">Facebook</a>' +
+      '<a href="mailto:?subject=' + k + "&body=" + u + '">E-mail</a>' +
+      "</div></div></article>";
+
+    document.getElementById("terug").addEventListener("click", function () {
+      location.hash = "";
+    });
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- routering ---------- */
+
+  function toon() {
+    var id = (location.hash || "").replace(/^#/, "");
+    var gevonden = artikelen.filter(function (a) { return a.id === id; })[0];
+    if (gevonden) { artikel(gevonden); } else { overzicht(); }
+  }
+
+  document.addEventListener("click", function (e) {
+    var id = e.target.getAttribute && e.target.getAttribute("data-open");
+    if (id) { location.hash = id; }
+  });
+
+  document.getElementById("zoek").addEventListener("input", function (e) {
+    staat.zoek = e.target.value;
+    toon();
+  });
+
+  window.addEventListener("hashchange", toon);
+  tekenChips();
+  toon();
+})();
+</script>
+</body>
+</html>

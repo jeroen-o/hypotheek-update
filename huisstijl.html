@@ -1,0 +1,302 @@
+<title>Huisstijl</title>
+<meta name="claude:search" content="Huisstijlpagina van Hypotheken Update: het logo in al zijn bestandsformaten, de favicon, het kleurenpalet volgens de 60-30-10 verdeling met hexwaarden en rollen, een live contrastmatrix met WCAG-oordeel per combinatie, en de typografie. Ook wel: stijlgids, brandbook, merkpagina, kleuren en logo.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="https://jeroen-o.github.io/hypotheek-update/favicon.ico" sizes="any">
+<link rel="icon" href="https://jeroen-o.github.io/hypotheek-update/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://jeroen-o.github.io/hypotheek-update/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hypotheken Update">
+<meta property="og:title" content="Huisstijl — Hypotheken Update">
+<meta property="og:description" content="Logo, favicon, kleurenpalet en contrastwaarden van Hypotheken Update.">
+<meta property="og:image" content="https://jeroen-o.github.io/hypotheek-update/assets/og-hypotheken-update.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Open+Sans:wght@300;400;600;700&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+/* Layout: brede kolom met secties; stalen en contrastmatrix als rasters met gelijke rijhoogtes */
+:root {
+  --bg: #eef0f3; --panel: #ffffff; --ink: #1d2533; --ink-soft: #5b6677; --line: #d4d9e1;
+  --navy: #003664; --navy-diep: #002b4e; --goud: #ddb743;
+  --ok: #1f7a4d; --waarschuwing: #9a5b00; --waarschuwing-bg: #fdf2dc; --fout: #a32b2b; --fout-bg: #fbe9e9;
+  --display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --body: 'Source Sans 3', 'Segoe UI', Helvetica, Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161a21; --panel: #1e242e; --ink: #e7eaf0; --ink-soft: #9aa5b5; --line: #333c4a;
+    --ok: #5fcf96; --waarschuwing: #e8b55e; --waarschuwing-bg: #342b17; --fout: #e88b8b; --fout-bg: #38201f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161a21; --panel: #1e242e; --ink: #e7eaf0; --ink-soft: #9aa5b5; --line: #333c4a;
+  --ok: #5fcf96; --waarschuwing: #e8b55e; --waarschuwing-bg: #342b17; --fout: #e88b8b; --fout-bg: #38201f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55; }
+
+.kop { background: #003664; color: #fff; padding-block: 16px 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.kop-binnen { max-width: 1100px; margin: 0 auto; }
+.kop h1 { font-family: var(--display); font-weight: 600; font-size: 20px; margin: 0 0 4px; }
+.kop h1 b { color: var(--goud); font-weight: 700; }
+.kop p { margin: 0 0 12px; color: #b9c4d6; font-size: 13.5px; }
+nav { display: flex; flex-wrap: wrap; gap: 2px; }
+nav a { font-family: var(--display); font-size: 13px; font-weight: 600; color: #b9c4d6; text-decoration: none;
+  padding: 8px 14px; border-bottom: 3px solid transparent; }
+nav a[aria-current="page"] { color: #fff; border-bottom-color: var(--goud); }
+nav a:hover { color: #fff; }
+
+.blad { max-width: 1100px; margin: 0 auto; padding-block: 20px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 20px; }
+
+.paneel { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; }
+.paneel > h2 { font-family: var(--display); font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+  margin: 0; padding: 12px 16px; color: var(--ink-soft); border-bottom: 1px solid var(--line); }
+.paneel-body { padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+.paneel-body > p { margin: 0; max-width: 72ch; color: var(--ink-soft); }
+
+/* logo */
+.logovlak { background: #0a2c4d; padding: 20px; display: flex; justify-content: center; }
+.logovlak img { width: 100%; max-width: 700px; height: auto; }
+.bestanden { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; align-items: stretch; }
+.bestand { border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+.bestand a { font-family: var(--display); font-size: 13.5px; font-weight: 600; color: var(--ink); text-decoration: none; word-break: break-all; }
+.bestand a:hover { text-decoration: underline; }
+.bestand span { font-size: 12px; color: var(--ink-soft); }
+
+/* favicon */
+.icoonrij { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; align-items: stretch; }
+.icoon { border: 1px solid var(--line); border-radius: 3px; padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.icoon img { display: block; image-rendering: auto; }
+.icoon span { font-size: 12px; color: var(--ink-soft); }
+
+/* kleuren */
+.stalen { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; align-items: stretch; }
+.staal { border: 1px solid var(--line); border-radius: 3px; overflow: hidden; display: flex; flex-direction: column; }
+.staal .vlak { height: 78px; }
+.staal .tekst { padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; }
+.staal strong { font-family: var(--display); font-size: 13.5px; }
+.staal code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; color: var(--ink-soft); }
+.staal span { font-size: 12px; color: var(--ink-soft); }
+.staal button { margin-top: auto; align-self: flex-start; font-family: var(--display); font-size: 11.5px; font-weight: 600;
+  background: none; border: 1px solid var(--line); color: var(--ink-soft); border-radius: 3px; padding: 3px 8px; cursor: pointer; }
+
+/* verdeling */
+.verdeling { display: flex; height: 44px; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
+.verdeling div { display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
+
+/* contrast */
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { font-family: var(--display); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); font-weight: 700; }
+td.cijfer { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.proef { display: inline-block; padding: 3px 9px; border-radius: 3px; font-weight: 600; }
+.oordeel { font-weight: 700; font-size: 12.5px; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.oordeel.aaa { color: var(--ok); border: 1px solid var(--ok); }
+.oordeel.aa { color: var(--ok); border: 1px solid var(--ok); }
+.oordeel.groot { color: var(--waarschuwing); background: var(--waarschuwing-bg); }
+.oordeel.laag { color: var(--fout); background: var(--fout-bg); }
+.tabelwrap { overflow-x: auto; }
+
+.melding { font-size: 13.5px; padding: 10px 12px; border-radius: 3px; border-left: 3px solid var(--waarschuwing);
+  background: var(--waarschuwing-bg); color: var(--waarschuwing); }
+.status { font-size: 13px; color: var(--ok); min-height: 18px; }
+
+.type { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; align-items: stretch; }
+.typeblok { border: 1px solid var(--line); border-radius: 3px; padding: 14px 16px; }
+.typeblok .naam { font-family: var(--display); font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 8px; }
+.typeblok .proefkop { font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; font-size: 26px; line-height: 1.2; color: #003664; margin: 0 0 4px; }
+.typeblok .prooflopend { font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 21px; color: #333; margin: 0; }
+.typeblok p.uitleg { margin: 10px 0 0; font-size: 13px; color: var(--ink-soft); }
+</style>
+
+<header class="kop">
+  <div class="kop-binnen">
+    <h1>Hypotheken<b>.Update</b> — huisstijl</h1>
+    <p>Logo, favicon, kleuren en contrast op één pagina</p>
+    <nav>
+      <a href="./">Nieuwsbrief</a>
+      <a href="artikel.html">Artikel schrijven</a>
+      <a href="bibliotheek.html">Bibliotheek</a>
+      <a href="huisstijl.html" aria-current="page">Huisstijl</a>
+      <a href="site/">Nieuwssite</a>
+      <a href="marketing.html">Marketing</a>
+    </nav>
+  </div>
+</header>
+
+<div class="blad">
+
+  <div class="paneel">
+    <h2>Logo</h2>
+    <div class="paneel-body">
+      <div class="logovlak"><img src="assets/header-hypotheken-update@2x.png" alt="Hypotheken Update" width="700" height="137"></div>
+      <p>Het woordmerk staat altijd op het gestreepte diepblauwe vlak, met de claimbalk eronder. De letters zijn als vectorpaden opgeslagen, dus het logo rendert overal gelijk, ook zonder het oorspronkelijke lettertype. Gebruik de SVG waar het kan en de 2× PNG in e-mail, waar SVG niet werkt.</p>
+      <div class="bestanden">
+        <div class="bestand"><a href="assets/header-hypotheken-update.svg" download>header-hypotheken-update.svg</a><span>Vector · web, print, drukwerk</span></div>
+        <div class="bestand"><a href="assets/header-hypotheken-update@2x.png" download>header…@2x.png</a><span>1400 × 274 · e-mail en retina</span></div>
+        <div class="bestand"><a href="assets/header-hypotheken-update.png" download>header…update.png</a><span>700 × 137 · standaardbreedte</span></div>
+        <div class="bestand"><a href="assets/header-hypotheken-update@4x.png" download>header…@4x.png</a><span>2800 × 548 · groot formaat</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="paneel">
+    <h2>Favicon</h2>
+    <div class="paneel-body">
+      <p>Het beeldmerk is de gouden U op hetzelfde gestreepte blauw. Op 16 pixels verdwijnt het streeppatroon optisch; dat is de bedoeling, de herkenning zit in de kleurcombinatie en de letter.</p>
+      <div class="icoonrij">
+        <div class="icoon"><img src="assets/favicon.svg" width="96" height="96" alt="Favicon 96 pixels"><span>SVG · schaalt mee</span></div>
+        <div class="icoon"><img src="assets/apple-touch-icon.png" width="60" height="60" alt="Favicon 60 pixels"><span>180 px · Apple touch</span></div>
+        <div class="icoon"><img src="assets/favicon-32.png" width="32" height="32" alt="Favicon 32 pixels"><span>32 px · browsertab</span></div>
+        <div class="icoon"><img src="assets/favicon-32.png" width="16" height="16" alt="Favicon 16 pixels"><span>16 px · favorieten</span></div>
+      </div>
+      <div class="bestanden">
+        <div class="bestand"><a href="assets/favicon.svg" download>favicon.svg</a><span>Vector</span></div>
+        <div class="bestand"><a href="favicon.ico" download>favicon.ico</a><span>16, 32 en 48 px</span></div>
+        <div class="bestand"><a href="assets/apple-touch-icon.png" download>apple-touch-icon.png</a><span>180 × 180</span></div>
+        <div class="bestand"><a href="assets/og-hypotheken-update.png" download>og-hypotheken-update.png</a><span>1200 × 630 · delen</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="paneel">
+    <h2>Kleuren</h2>
+    <div class="paneel-body">
+      <p>Vijf kleuren, verdeeld volgens 60-30-10: het lichte vlak draagt de pagina, blauw geeft structuur en vertrouwen, goud is er alleen waar je de blik wilt hebben. Wordt goud overal gebruikt, dan wijst het nergens meer naar.</p>
+      <div class="verdeling" id="verdeling"></div>
+      <div class="stalen" id="stalen"></div>
+      <div class="status" id="status"></div>
+    </div>
+  </div>
+
+  <div class="paneel">
+    <h2>Contrast</h2>
+    <div class="paneel-body">
+      <p>Elke combinatie die in de nieuwsbrief en op de site voorkomt, gemeten volgens WCAG 2.1. Lopende tekst heeft minstens 4,5:1 nodig, tekst vanaf 24 px of 19 px vet minstens 3:1.</p>
+      <div class="tabelwrap"><table id="matrix">
+        <thead><tr><th>Combinatie</th><th>Proef</th><th>Ratio</th><th>Oordeel</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <div class="melding" id="opmerking"></div>
+    </div>
+  </div>
+
+  <div class="paneel">
+    <h2>Typografie</h2>
+    <div class="paneel-body">
+      <div class="type">
+        <div class="typeblok">
+          <div class="naam">Logo en koppen</div>
+          <p class="proefkop">Hypotheken.UPDATE</p>
+          <p class="uitleg">Open Sans Bold in het woordmerk, als vectorpad vastgelegd. Koppen in de nieuwsbrief staan in Helvetica of Arial, 28 px voor de intro en 22 px boven het hoofdartikel, in kapitalen.</p>
+        </div>
+        <div class="typeblok">
+          <div class="naam">Lopende tekst</div>
+          <p class="prooflopend">Je rente staat meestal niet de hele looptijd vast, maar voor een afgesproken periode. Bijvoorbeeld vijf, tien of twintig jaar.</p>
+          <p class="uitleg">Arial 14 px met een regelhoogte van 21 px. Systeemlettertypen, want e-mailprogramma's laden geen webfonts. Op de site Open Sans, met Helvetica en Arial als terugval.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var PALET = [
+    { naam: "Diepblauw", hex: "#003664", rol: "Dominant · vlakken, header, voettekst", aandeel: 38, tekst: "#ffffff" },
+    { naam: "Donkerblauw", hex: "#002b4e", rol: "Secundair · claimbalk, navigatie", aandeel: 14, tekst: "#ffffff" },
+    { naam: "Streepblauw", hex: "#0a406c", rol: "Secundair · het streeppatroon in het logo", aandeel: 8, tekst: "#ffffff" },
+    { naam: "Goud", hex: "#ddb743", rol: "Accent · knoppen, lijnen, de punt in het woordmerk", aandeel: 10, tekst: "#2c384e" },
+    { naam: "Goud zacht", hex: "#faecc1", rol: "Accentvlak · het introblok van de nieuwsbrief", aandeel: 10, tekst: "#2c384e" },
+    { naam: "Koptekst", hex: "#2c384e", rol: "Tekst · koppen en kantoornaam", aandeel: 10, tekst: "#ffffff" },
+    { naam: "Bodytekst", hex: "#333333", rol: "Tekst · alinea's", aandeel: 10, tekst: "#ffffff" }
+  ];
+
+  function $(id) { return document.getElementById(id); }
+
+  function rgb(h) {
+    h = String(h).replace("#", "");
+    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+  }
+  function luminantie(c) {
+    var v = c.map(function (x) { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); });
+    return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+  }
+  function contrast(a, b) {
+    var la = luminantie(rgb(a)), lb = luminantie(rgb(b));
+    return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+  }
+
+  function melden(t) {
+    $("status").textContent = t;
+    setTimeout(function () { $("status").textContent = ""; }, 3000);
+  }
+
+  /* verdeling 60-30-10 */
+  var verdeling = [
+    { hex: "#f9f9f9", label: "60% licht", tekst: "#333" },
+    { hex: "#003664", label: "30% blauw", tekst: "#fff" },
+    { hex: "#ddb743", label: "10% goud", tekst: "#2c384e" }
+  ];
+  $("verdeling").innerHTML = verdeling.map(function (v, i) {
+    var breedte = [60, 30, 10][i];
+    return '<div style="flex:0 0 ' + breedte + '%; background:' + v.hex + '; color:' + v.tekst + '">' + v.label + "</div>";
+  }).join("");
+
+  /* stalen */
+  $("stalen").innerHTML = PALET.map(function (k) {
+    return '<div class="staal">' +
+      '<div class="vlak" style="background:' + k.hex + '"></div>' +
+      '<div class="tekst"><strong>' + k.naam + "</strong>" +
+      "<code>" + k.hex + "</code><span>" + k.rol + "</span>" +
+      '<button type="button" data-hex="' + k.hex + '">Kopieer</button></div></div>';
+  }).join("");
+
+  document.addEventListener("click", function (e) {
+    var hex = e.target.getAttribute && e.target.getAttribute("data-hex");
+    if (!hex) { return; }
+    try {
+      navigator.clipboard.writeText(hex).then(function () { melden(hex + " gekopieerd."); }, function () { melden("Kopiëren lukte niet: " + hex); });
+    } catch (err) { melden("Kopiëren lukte niet: " + hex); }
+  });
+
+  /* contrastmatrix */
+  var combinaties = [
+    ["Wit op diepblauw", "#ffffff", "#003664", "tekst"],
+    ["Goud op diepblauw", "#ddb743", "#003664", "tekst"],
+    ["Goud op donkerblauw", "#ddb743", "#002b4e", "tekst"],
+    ["Koptekst op wit", "#2c384e", "#ffffff", "tekst"],
+    ["Koptekst op het introblok", "#2c384e", "#faecc1", "tekst"],
+    ["Bodytekst op wit", "#333333", "#ffffff", "tekst"],
+    ["Knoptekst op goud", "#2c384e", "#ddb743", "tekst"],
+    ["Wit op goud", "#ffffff", "#ddb743", "tekst"],
+    ["Oud linkblauw op wit", "#2ba6cb", "#ffffff", "tekst"],
+    ["Oud “lees verder” op wit", "#3aaee0", "#ffffff", "tekst"]
+  ];
+
+  var tbody = $("matrix").querySelector("tbody");
+  tbody.innerHTML = combinaties.map(function (c) {
+    var v = contrast(c[1], c[2]);
+    var klasse, label;
+    if (v >= 7) { klasse = "aaa"; label = "AAA"; }
+    else if (v >= 4.5) { klasse = "aa"; label = "AA"; }
+    else if (v >= 3) { klasse = "groot"; label = "alleen groot"; }
+    else { klasse = "laag"; label = "te laag"; }
+    return "<tr><td>" + c[0] + "</td>" +
+      '<td><span class="proef" style="color:' + c[1] + "; background:" + c[2] + '">Proeftekst</span></td>' +
+      '<td class="cijfer">' + v.toFixed(2) + ":1</td>" +
+      '<td><span class="oordeel ' + klasse + '">' + label + "</span></td></tr>";
+  }).join("");
+
+  $("opmerking").textContent =
+    "De twee lichtblauwe linkkleuren uit de oorspronkelijke nieuwsbrief halen 2,83:1 en 2,53:1 op wit en zijn daarmee te licht voor lopende tekst. " +
+    "De generator vervangt ze daarom door de hoofdkleur van het kantoor, automatisch verdonkerd tot minstens 4,5:1.";
+})();
+</script>
