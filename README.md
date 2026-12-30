@@ -61,6 +61,30 @@ Foto's horen in `edities/<nr>_<code>/foto's/` als `img1.jpg` tot en met `img4.jp
 Of doe stap 1 tot en met 4 in de browser op `index.html` en kopieer daar het
 resultaat; de JSON die je daar exporteert past precies in `edities/`.
 
+## Op de site van een adviseur
+
+Het nieuwsoverzicht is in te sluiten met de kantoorgegevens in de URL:
+
+```
+site/nieuws.html?embed=1&kantoor=Naam&logo=https://…&tel=033-1234567&mail=info@…&web=https://…&kleur=%231d4e46&accent=%23c8872f
+```
+
+Met `embed=1` vervallen de sitekop en de navigatie, en verschijnt in plaats daarvan
+een balk met het logo en de contactgegevens van het kantoor. De generator maakt de
+insluitcode kant-en-klaar: iframe met het nieuwsoverzicht, iframe met één editie, of
+een knop die naar het nieuws linkt.
+
+## Deelknoppen
+
+De knoppen onder elk artikel zijn pillen met de kanaalnaam: WhatsApp gevuld in het
+groen van dat kanaal, de rest wit met een rand. Er zitten bewust geen merklogo's in —
+die mag ik niet namaken. Wil je de officiële iconen gebruiken, haal ze dan op bij de
+merken zelf (WhatsApp Brand Center, LinkedIn Brand Resources, Meta Brand Resources),
+zet ze als `whatsapp.png`, `linkedin.png`, `facebook.png` en `email.png` van 48x48 in
+`assets/deel/`, en zet `gebruikIconen` in `index.html` en `GEBRUIK_ICONEN` in
+`build.py` op `true`. Lees daarbij hun voorwaarden; die stellen eisen aan grootte,
+witruimte en vervorming.
+
 ## Huisstijl
 
 Diepblauw `#003664`, donkerblauw `#002b4e` en goud `#ddb743`, verdeeld volgens
