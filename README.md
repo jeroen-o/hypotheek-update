@@ -1,95 +1,80 @@
-# Hypotheek Update — editiegenerator
+# Hypotheken Update
 
-Bouwt een complete nieuwsbriefeditie (`index.html`) voor
-`hypotheken-update.nl/hypnwkr/<nr>_<code>/` uit één JSON-contentbestand.
-Pure Python-standaardbibliotheek, geen dependencies, geen externe API's.
+Werkplaats voor de consumentennieuwsbrief **Hypotheken Update**: artikelen schrijven,
+edities samenstellen, publiceren en promoten. Alles draait in de browser, zonder
+installatie, op <https://jeroen-o.github.io/hypotheek-update/>.
 
-## Werkwijze
+## Pagina's
+
+| Pagina | Waarvoor |
+|---|---|
+| `site/` | Publieke homepage en nieuwssite voor particulieren |
+| `index.html` | Nieuwsbrief samenstellen, personaliseren en exporteren |
+| `artikel.html` | Artikel schrijven met B1-check en AFM-signalering |
+| `bibliotheek.html` | Artikelen uit Word importeren of zelf toevoegen |
+| `edities.html` | Voorbeeldedities 114 tot en met 117 |
+| `huisstijl.html` | Logo, favicon, kleuren en contrastwaarden |
+| `marketing.html` | Deelteksten, carrousel, story, flyer en handtekeningbanner |
+
+## Edities bouwen vanaf de opdrachtregel
 
 ```bash
-python3 build.py edities/116_nty.json      # één editie
-python3 build.py --all                     # alle edities in edities/
+python3 build.py edities/117_fun.json              # één editie
+python3 build.py --all --mailchimp                 # alles, inclusief Mailchimp-template
 ```
 
-Resultaat: `dist/hypnwkr/<nr>_<code>/index.html` (plus `foto's/` als die
-naast het JSON-bestand staan).
+Resultaat: `dist/hypnwkr/<nr>_<code>/index.html` plus `mailchimp.html` en de foto's.
+Alleen de Python-standaardbibliotheek, geen dependencies. De opbouw en de
+kleurberekening zijn identiek aan die van de browsertool, dus preview en build
+leveren dezelfde pagina.
 
-## Mappenstructuur
-
-```
-index.html                de nieuwsbrieftool (GitHub Pages)
-templates/editie.html     volledige editiepagina met {{PLACEHOLDERS}}
-templates/teaser.html     herhaalblok voor de drie teasers
-edities/116_nty.json      content van editie 116
-edities/116_nty/foto's/   img1.jpg t/m img4.jpg (optioneel, wordt meegekopieerd)
-build.py                  generator
-dist/                     bouwresultaat (niet handmatig bewerken)
-```
-
-## Contentbestand
+### Contentbestand
 
 ```jsonc
 {
-  "editie": 116,
-  "code": "nty",                  // drieletterige editiecode uit de URL
-  "titel": "Hypotheek update 116",
+  "editie": 117, "code": "fun", "titel": "Hypotheek update 117",
+  "header_src": "https://jeroen-o.github.io/hypotheek-update/assets/header-hypotheken-update@2x.png",
+  "kantoor": { "naam": "...", "adres": "...", "postcode": "...", "plaats": "...",
+               "telefoon": "...", "email": "...", "website": "...", "logo": "https://..." },
+  "kleuren": { "primair": "#1d4e46", "accent": "#c8872f" },
   "intro": { "kop": "...", "alineas": ["...", "..."] },
   "hoofdartikel": { "kop": "...", "tekst": "...", "link": "...", "afbeelding": "foto's/img1.jpg" },
   "teasers": [ { "kop": "...", "tekst": "...", "link": "...", "afbeelding": "foto's/img2.jpg" } ],
-  "cta": { "voor": "...", "linktekst": "...", "mail": "...", "na": "..." },
-  "afmeld_link": "..."
+  "delen": { "whatsapp": true, "linkedin": true, "facebook": true, "email": false },
+  "cta": { "voor": "...", "linktekst": "...", "na": "..." },
+  "afmeld_link": "...", "disclaimer": "..."
 }
 ```
 
-In `kop`, `tekst` en `alineas` zijn alleen `<strong>`, `<em>`, `<b>`, `<i>`
-en `<br />` toegestaan; al het overige wordt ge-escaped.
+Foto's horen in `edities/<nr>_<code>/foto's/` als `img1.jpg` tot en met `img4.jpg`
+(hoofdartikel 200x133, teasers 212x141). In teksten zijn alleen `<strong>`, `<em>`,
+`<b>`, `<i>` en `<br />` toegestaan; de rest wordt ge-escaped.
 
 ## Nieuwe editie toevoegen
 
 1. Kopieer het laatste JSON-bestand naar `edities/<nr>_<code>.json`.
-2. Pas editienummer, code, titel, intro en de vier artikelen aan.
-3. Zet de foto's in `edities/<nr>_<code>/foto's/` als `img1.jpg` t/m `img4.jpg`
-   (hoofdartikel 200×133, teasers 212×141).
-4. `python3 build.py edities/<nr>_<code>.json`
+2. Vul editienummer, code, intro en de vier artikelen in.
+3. Zet de foto's klaar in `edities/<nr>_<code>/foto's/`.
+4. `python3 build.py edities/<nr>_<code>.json --mailchimp`
 5. Upload `dist/hypnwkr/<nr>_<code>/` naar de webserver.
 
-## Huisstijl (afgeleid van de live edities)
+Of doe stap 1 tot en met 4 in de browser op `index.html` en kopieer daar het
+resultaat; de JSON die je daar exporteert past precies in `edities/`.
 
-| Element | Waarde |
-|---|---|
-| Container | 700 px, wit op `#f9f9f9` |
-| Koppen H1/H2 | `#2c384e`, Helvetica/Arial, uppercase, 28 px / 22 px |
-| Introblok | achtergrond `#faecc1` |
-| Knop "Lees verder" | achtergrond `#ddb743`, tekst `#2c384e`, 16 px |
-| Teaserkop | `#333333`, Arial bold, 20 px |
-| Link "Lees verder >>" | `#3aaee0`, bold |
-| Overige links | `#2ba6cb` |
-| Bodytekst | `#333333`, Arial 14 px / 21 px |
-| Footer | `#8d8d8d`, Arial 11 px |
-| Header-afbeelding | `../header-hypotheken-nieuwsbrief.jpg`, 700×137 |
+## Huisstijl
+
+Diepblauw `#003664`, donkerblauw `#002b4e` en goud `#ddb743`, verdeeld volgens
+60-30-10. Logo en favicon staan als vectorpaden in `assets/`, zodat ze overal
+gelijk renderen. De volledige set met contrastwaarden staat op `huisstijl.html`.
+
+Per kantoor kunnen de kleuren meebewegen met het kantoorlogo. De generator leidt
+een hoofd- en accentkleur uit het logo af en verdonkert linkkleuren automatisch
+tot ze minstens 4,5:1 contrast halen op wit.
 
 ## Compliance
 
-`build.py` signaleert bij elke build mogelijke garantie- en superlatiefwoorden
-("gegarandeerd", "goedkoopste", "beste rente", "risicoloos", …) in de content.
-Dat is een hulpmiddel, geen goedkeuring: de redactionele AFM-toets blijft
-mensenwerk. De vaste disclaimer, de AFM-registratievermelding, de
-KiFiD-aansluiting en de afmeldlink staan in de template en moeten in elke
-editie blijven staan.
-
-## Nieuwsbrieftool (browser)
-
-De tool draait live op **https://jeroen-o.github.io/hypotheek-update/** en staat
-als `index.html` in de root van deze repo: één standalone HTML-bestand, geen
-installatie of build-step nodig. Je vult de editie in, ziet links
-het formulier en rechts een live preview, en kopieert daarna de volledige
-`index.html` of het JSON-contentbestand voor `build.py`.
-
-De tool controleert tijdens het typen op ontbrekende artikellinks, een
-ongeldig e-mailadres, een ontbrekende afmeldlink of disclaimer, te lange
-teaserteksten en mogelijke garantie- en superlatiefwoorden.
-
-De tool slaat niets op (geen localStorage): wat je invult is weg bij het
-sluiten van het tabblad. Bewaar een editie door het JSON te kopiëren en als
-`edities/<nr>_<code>.json` in deze repo te zetten. Met "JSON laden" haal je
-een bestaande editie weer terug in het formulier.
+Zowel de browsertool als `build.py` signaleert garantie- en superlatiefwoorden
+("gegarandeerd", "goedkoopste", "beste rente", "risicoloos") en ontbrekende
+artikellinks, afmeldlink of disclaimer. Dat is signalering, geen goedkeuring: de
+redactionele AFM-toets blijft mensenwerk. Disclaimer, AFM-registratievermelding,
+KiFiD-aansluiting en afmeldlink zitten vast in elke editie.
