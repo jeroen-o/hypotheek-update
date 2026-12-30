@@ -1,0 +1,691 @@
+<title>Marketingpakket</title>
+<meta name="claude:search" content="Marketingpagina bij de nieuwsbrief Hypotheken Update. Maakt per kantoor kant-en-klare deelteksten en links voor LinkedIn, Facebook, Instagram en e-mail, een LinkedIn-carrousel als PDF, een Instagram- en WhatsApp-story, een A5-flyer met QR-code en een banner voor de e-mailhandtekening. Alles wordt in de browser getekend op canvas in de huisstijl, met donkerblauw en goud. Ook wel: social kit, promotiemateriaal nieuwsbrief, QR-flyer.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="https://jeroen-o.github.io/hypotheek-update/favicon.ico" sizes="any">
+<link rel="icon" href="https://jeroen-o.github.io/hypotheek-update/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://jeroen-o.github.io/hypotheek-update/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hypotheken Update">
+<meta property="og:title" content="Marketingpakket — Hypotheken Update">
+<meta property="og:description" content="Deelteksten, LinkedIn-carrousel, story, flyer met QR-code en een banner voor je e-mailhandtekening.">
+<meta property="og:image" content="https://jeroen-o.github.io/hypotheek-update/assets/og-hypotheken-update.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+<style>
+/* Layout: invoer bovenaan, daaronder de middelen als brede kaarten met voorbeeld en knoppen */
+:root {
+  --bg: #eef0f3; --panel: #ffffff; --ink: #1d2533; --ink-soft: #5b6677; --line: #d4d9e1;
+  --navy: #003664; --goud: #ddb743; --blauw: #2ba6cb; --ok: #1f7a4d; --waarschuwing: #9a5b00; --waarschuwing-bg: #fdf2dc;
+  --display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --body: 'Source Sans 3', 'Segoe UI', Helvetica, Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161a21; --panel: #1e242e; --ink: #e7eaf0; --ink-soft: #9aa5b5; --line: #333c4a;
+    --navy: #8fa6cc; --blauw: #58c0e0; --ok: #5fcf96; --waarschuwing: #e8b55e; --waarschuwing-bg: #342b17;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161a21; --panel: #1e242e; --ink: #e7eaf0; --ink-soft: #9aa5b5; --line: #333c4a;
+  --navy: #8fa6cc; --blauw: #58c0e0; --ok: #5fcf96; --waarschuwing: #e8b55e; --waarschuwing-bg: #342b17;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+
+.kop { background: #003664; color: #fff; padding-block: 16px 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.kop-binnen { max-width: 1180px; margin: 0 auto; }
+.kop h1 { font-family: var(--display); font-weight: 600; font-size: 20px; margin: 0 0 4px; }
+.kop h1 b { color: var(--goud); font-weight: 700; }
+.kop p { margin: 0 0 12px; color: #b9c4d6; font-size: 13.5px; }
+nav { display: flex; flex-wrap: wrap; gap: 2px; }
+nav a { font-family: var(--display); font-size: 13px; font-weight: 600; color: #b9c4d6; text-decoration: none;
+  padding: 8px 14px; border-bottom: 3px solid transparent; }
+nav a[aria-current="page"] { color: #fff; border-bottom-color: var(--goud); }
+nav a:hover { color: #fff; }
+
+.blad { max-width: 1180px; margin: 0 auto; padding-block: 20px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 20px; }
+
+.paneel { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; }
+.paneel > h2 { font-family: var(--display); font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+  margin: 0; padding: 12px 16px; color: var(--ink-soft); border-bottom: 1px solid var(--line); }
+.paneel-body { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+
+label { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink-soft); margin-bottom: 4px; }
+input[type=text], input[type=email], input[type=tel], textarea, select {
+  width: 100%; font-family: var(--body); font-size: 14.5px; color: var(--ink);
+  background: var(--bg); border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px; }
+textarea { resize: vertical; line-height: 1.55; }
+input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 2px solid var(--blauw); outline-offset: 1px; }
+.rij { display: flex; flex-wrap: wrap; gap: 12px; }
+.rij > * { flex: 1 1 170px; min-width: 0; }
+.hint { font-size: 12px; color: var(--ink-soft); margin: -2px 0 0; }
+
+button { font-family: var(--display); font-size: 13.5px; font-weight: 600; cursor: pointer;
+  border: 1px solid var(--navy); background: var(--navy); color: #fff; padding: 8px 14px; border-radius: 3px; }
+button.licht { background: transparent; color: var(--ink); border-color: var(--line); }
+button.klein { font-size: 12px; padding: 5px 10px; }
+button:hover { filter: brightness(1.1); }
+.knoppen { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.status { font-size: 13px; color: var(--ok); min-height: 18px; }
+
+.middel { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 18px; padding: 16px; }
+@media (max-width: 760px) { .middel { grid-template-columns: minmax(0, 1fr); } }
+.middel .voorbeeld { background: #e9ebef; border: 1px solid var(--line); padding: 10px; display: flex; justify-content: center; align-items: flex-start; }
+.middel canvas { width: 100%; height: auto; display: block; max-width: 100%; }
+.middel .uitleg { display: flex; flex-direction: column; gap: 10px; }
+.middel h3 { font-family: var(--display); font-size: 16px; margin: 0; }
+.middel p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+
+.tekstkaart { border: 1px solid var(--line); border-left: 3px solid var(--goud); border-radius: 3px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.tekstkaart .titel { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.tekstkaart .titel span { font-family: var(--display); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+.tekstkaart textarea { min-height: 96px; font-size: 14px; }
+.tekstkaart .deel { font-size: 13px; }
+.tekstkaart .deel a { color: var(--blauw); }
+
+.melding { font-size: 13.5px; padding: 8px 11px; border-radius: 3px; border-left: 3px solid var(--waarschuwing);
+  background: var(--waarschuwing-bg); color: var(--waarschuwing); }
+code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; background: var(--bg); padding: 1px 4px; border-radius: 2px; }
+.snippet { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; min-height: 90px; }
+</style>
+
+<header class="kop">
+  <div class="kop-binnen">
+    <h1>Hypotheken<b>.Update</b> — marketingpakket</h1>
+    <p>Deelteksten, carrousel, story, flyer en handtekeningbanner voor één kantoor</p>
+    <nav>
+      <a href="./">Nieuwsbrief</a>
+      <a href="artikel.html">Artikel schrijven</a>
+      <a href="marketing.html" aria-current="page">Marketing</a>
+    </nav>
+  </div>
+</header>
+
+<div class="blad">
+
+  <div class="paneel">
+    <h2>Kantoor en editie</h2>
+    <div class="paneel-body">
+      <div class="rij">
+        <div style="flex:2 1 240px"><label for="kNaam">Kantoornaam</label><input type="text" id="kNaam" value="Voorbeeld Hypotheekadvies"></div>
+        <div><label for="kPlaats">Woonplaats</label><input type="text" id="kPlaats" value="Nijkerk"></div>
+        <div><label for="kTel">Telefoon</label><input type="tel" id="kTel" value="033 - 123 45 67"></div>
+      </div>
+      <div class="rij">
+        <div><label for="kMail">E-mail</label><input type="email" id="kMail" value="info@voorbeeldadvies.nl"></div>
+        <div style="flex:2 1 240px"><label for="kWeb">Website</label><input type="text" id="kWeb" value="https://www.voorbeeldadvies.nl"></div>
+      </div>
+      <div class="rij">
+        <div style="flex:0 1 130px"><label for="editie">Editie</label><input type="text" id="editie" value="117"></div>
+        <div style="flex:3 1 320px"><label for="url">Link naar de nieuwsbrief</label><input type="text" id="url" value="https://hypotheken-update.nl/hypnwkr/117_abc/index.html"></div>
+      </div>
+      <div><label for="thema">Thema van deze editie — één zin</label><input type="text" id="thema" value="Wat verandert er dit kwartaal voor jouw hypotheek?"></div>
+      <div>
+        <label for="artikelen">Artikelkoppen — één per regel</label>
+        <textarea id="artikelen" rows="4">Je hypotheek is geregeld, maar niet voor altijd
+Je kind helpen met een schenking voor een huis
+Let op de nieuwe NHG-grens
+Weet jij wat je straks aan pensioen krijgt?</textarea>
+      </div>
+      <details>
+        <summary style="cursor:pointer; font-family:var(--display); font-size:13px; font-weight:600; color:var(--ink-soft)">Nieuwsbrief-JSON plakken</summary>
+        <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px">
+          <textarea id="jsonVeld" class="snippet" spellcheck="false" placeholder="Plak hier de JSON uit de nieuwsbriefgenerator"></textarea>
+          <div class="knoppen"><button type="button" class="licht klein" id="jsonLaad">Overnemen</button></div>
+        </div>
+      </details>
+      <div class="status" id="status"></div>
+    </div>
+  </div>
+
+  <div class="paneel">
+    <h2>Deelteksten en links</h2>
+    <div class="paneel-body" id="teksten"></div>
+  </div>
+
+  <div class="paneel">
+    <h2>LinkedIn-carrousel</h2>
+    <div class="middel">
+      <div class="voorbeeld"><canvas id="cCarrousel" width="1080" height="1080"></canvas></div>
+      <div class="uitleg">
+        <h3>Zes vierkante slides als PDF</h3>
+        <p>LinkedIn toont een carrousel als PDF-document. Het voorbeeld hiernaast is de eerste slide; de PDF bevat een cover, één slide per artikel en een slotslide met je contactgegevens.</p>
+        <div class="knoppen">
+          <button type="button" data-pdf="carrousel">PDF downloaden</button>
+          <button type="button" class="licht" data-slide="vorige">Vorige slide</button>
+          <button type="button" class="licht" data-slide="volgende">Volgende slide</button>
+          <span class="hint" id="slideTeller"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="paneel">
+    <h2>Instagram- en WhatsApp-story</h2>
+    <div class="middel">
+      <div class="voorbeeld" style="max-width:220px"><canvas id="cStory" width="1080" height="1920"></canvas></div>
+      <div class="uitleg">
+        <h3>1080 × 1920 staand</h3>
+        <p>Werkt als Instagram-story, Facebook-story en WhatsApp-status. Zet de link in de story-sticker of in je WhatsApp-bijschrift; een afbeelding zelf is niet klikbaar.</p>
+        <div class="knoppen"><button type="button" data-png="cStory" data-naam="story">PNG downloaden</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="paneel">
+    <h2>Flyer met QR-code (A5)</h2>
+    <div class="middel">
+      <div class="voorbeeld" style="max-width:240px"><canvas id="cFlyer" width="1748" height="2480"></canvas></div>
+      <div class="uitleg">
+        <h3>A5 op 300 dpi</h3>
+        <p>Voor de balie, de wachtruimte of een open huis. De QR-code verwijst naar de link hierboven. Download als PDF voor de drukker of als PNG om zelf af te drukken.</p>
+        <div class="knoppen">
+          <button type="button" data-pdf="flyer">PDF downloaden</button>
+          <button type="button" class="licht" data-png="cFlyer" data-naam="flyer">PNG downloaden</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="paneel">
+    <h2>Banner voor je e-mailhandtekening</h2>
+    <div class="middel">
+      <div class="voorbeeld" style="max-width:100%"><canvas id="cBanner" width="1200" height="240"></canvas></div>
+      <div class="uitleg">
+        <h3>600 × 120 onder je handtekening</h3>
+        <p>Download de PNG, upload hem naar je eigen website of mailserver en plak daarna het HTML-fragment in je handtekening. Een afbeelding die alleen op je computer staat, komt bij de ontvanger niet door.</p>
+        <div class="knoppen"><button type="button" data-png="cBanner" data-naam="handtekening-banner">PNG downloaden</button></div>
+        <div>
+          <label for="bannerHtml">HTML voor je handtekening</label>
+          <textarea id="bannerHtml" class="snippet" spellcheck="false" readonly></textarea>
+          <p class="hint">Vervang <code>URL-VAN-DE-BANNER</code> door het adres waar je de PNG hebt geplaatst.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var NAVY = "#003664", NAVY_DONKER = "#002b4e", GOUD = "#ddb743", WIT = "#ffffff", ZACHT = "#b9c4d6";
+
+  function $(id) { return document.getElementById(id); }
+
+  function gegevens() {
+    return {
+      naam: $("kNaam").value.trim(), plaats: $("kPlaats").value.trim(), telefoon: $("kTel").value.trim(),
+      email: $("kMail").value.trim(), website: $("kWeb").value.trim(),
+      editie: $("editie").value.trim(), url: $("url").value.trim(), thema: $("thema").value.trim(),
+      artikelen: $("artikelen").value.split("\n").map(function (r) { return r.trim(); }).filter(Boolean)
+    };
+  }
+
+  function melden(t) {
+    $("status").textContent = t;
+    setTimeout(function () { $("status").textContent = ""; }, 4000);
+  }
+
+  function kort(u) { return String(u || "").replace(/^https?:\/\//, "").replace(/\/$/, ""); }
+
+  /* ---------- deelteksten ---------- */
+
+  function teksten(g) {
+    var lijst = g.artikelen.slice(0, 4).map(function (a) { return "• " + a; }).join("\n");
+    return [
+      ["LinkedIn",
+       g.thema + "\n\n" + "In de nieuwe Hypotheken Update zetten we het op een rij:\n" + lijst +
+       "\n\nBenieuwd wat dit voor jouw situatie betekent? Lees de nieuwsbrief en bel ons gerust.\n" + g.url +
+       "\n\n#hypotheek #wonen #" + (g.plaats || "financieeladvies").toLowerCase().replace(/\s+/g, ""),
+       "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(g.url)],
+      ["Facebook",
+       g.thema + "\n\nIn onze nieuwe nieuwsbrief:\n" + lijst +
+       "\n\nVragen over jouw hypotheek? Loop binnen of bel " + (g.telefoon || "ons") + ".\n" + g.url,
+       "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(g.url)],
+      ["Instagram",
+       g.thema + "\n\nNieuwe Hypotheken Update staat online:\n" + lijst +
+       "\n\nLink in bio of stuur ons een DM, dan denken we met je mee.\n\n#hypotheek #huiskopen #wonen #" +
+       (g.plaats || "advies").toLowerCase().replace(/\s+/g, ""),
+       ""],
+      ["WhatsApp",
+       g.thema + " In de nieuwe Hypotheken Update van " + (g.naam || "ons kantoor") + " lees je er meer over: " + g.url,
+       "https://wa.me/?text=" + encodeURIComponent(g.thema + " " + g.url)],
+      ["E-mail",
+       "Onderwerp: Hypotheken Update " + g.editie + " — " + g.thema + "\n\n" +
+       "Beste klant,\n\nDe nieuwe Hypotheken Update staat klaar. Daarin:\n" + lijst +
+       "\n\nJe leest hem hier: " + g.url +
+       "\n\nWil je weten wat dit voor jouw hypotheek betekent? Bel " + (g.telefoon || "ons") +
+       " of mail naar " + (g.email || "ons") + ".\n\nMet vriendelijke groet,\n" + (g.naam || ""),
+       "mailto:?subject=" + encodeURIComponent("Hypotheken Update " + g.editie) + "&body=" + encodeURIComponent(g.url)]
+    ];
+  }
+
+  function tekenTeksten() {
+    var g = gegevens();
+    var houder = $("teksten");
+    houder.textContent = "";
+    teksten(g).forEach(function (t, i) {
+      var kaart = document.createElement("div");
+      kaart.className = "tekstkaart";
+      var id = "tk" + i;
+      kaart.innerHTML =
+        '<div class="titel"><span>' + t[0] + '</span>' +
+        '<button type="button" class="licht klein" data-kopieer="' + id + '">Tekst kopiëren</button></div>' +
+        '<textarea id="' + id + '" rows="5" spellcheck="false"></textarea>' +
+        (t[2] ? '<p class="deel">Direct delen: <a href="' + t[2] + '" target="_blank" rel="noopener">' + t[0] + ' openen</a></p>'
+              : '<p class="deel">Instagram heeft geen deel-link: plak de tekst in de app.</p>');
+      houder.appendChild(kaart);
+      $(id).value = t[1];
+    });
+  }
+
+  document.addEventListener("click", function (e) {
+    var k = e.target.getAttribute("data-kopieer");
+    if (k) {
+      var veld = $(k);
+      try {
+        navigator.clipboard.writeText(veld.value).then(
+          function () { melden("Tekst gekopieerd naar het klembord."); },
+          function () { veld.focus(); veld.select(); melden("Kopiëren lukte niet; de tekst staat geselecteerd."); }
+        );
+      } catch (err) { veld.focus(); veld.select(); }
+    }
+  });
+
+  /* ---------- canvas-gereedschap ---------- */
+
+  function achtergrond(ctx, w, h, bandHoogte) {
+    ctx.fillStyle = NAVY;
+    ctx.fillRect(0, 0, w, h);
+    ctx.save();
+    ctx.globalAlpha = 0.045;
+    ctx.fillStyle = WIT;
+    ctx.translate(w / 2, h / 2);
+    ctx.rotate(-28 * Math.PI / 180);
+    var d = Math.max(w, h) * 1.6;
+    for (var x = -d; x < d; x += w / 22) { ctx.fillRect(x, -d, w / 60, d * 2); }
+    ctx.restore();
+    if (bandHoogte) {
+      ctx.fillStyle = NAVY_DONKER;
+      ctx.fillRect(0, h - bandHoogte, w, bandHoogte);
+    }
+  }
+
+  function regels(ctx, tekst, maxBreedte) {
+    var uit = [], regel = "";
+    String(tekst || "").split(/\s+/).forEach(function (w) {
+      var test = regel ? regel + " " + w : w;
+      if (ctx.measureText(test).width > maxBreedte && regel) { uit.push(regel); regel = w; }
+      else { regel = test; }
+    });
+    if (regel) { uit.push(regel); }
+    return uit;
+  }
+
+  function schrijf(ctx, tekst, x, y, maxBreedte, regelhoogte, uitlijning) {
+    ctx.textAlign = uitlijning || "left";
+    var rs = regels(ctx, tekst, maxBreedte);
+    rs.forEach(function (r, i) { ctx.fillText(r, x, y + i * regelhoogte); });
+    return y + rs.length * regelhoogte;
+  }
+
+  function merk(ctx, x, y, grootte, uitlijning) {
+    ctx.textAlign = uitlijning || "left";
+    var licht = grootte + "px Archivo, Helvetica, Arial, sans-serif";
+    var vet = "800 " + grootte + "px Archivo, Helvetica, Arial, sans-serif";
+    ctx.font = "300 " + licht;
+    var w1 = ctx.measureText("Hypotheken").width;
+    ctx.font = vet;
+    var w2 = ctx.measureText(".UPDATE").width;
+    var start = uitlijning === "center" ? x - (w1 + w2) / 2 : x;
+    ctx.textAlign = "left";
+    ctx.font = "300 " + licht;
+    ctx.fillStyle = WIT;
+    ctx.fillText("Hypotheken", start, y);
+    ctx.font = vet;
+    ctx.fillStyle = GOUD;
+    ctx.fillText(".UPDATE", start + w1, y);
+  }
+
+  function qrCanvas(url, grootte) {
+    var c = document.createElement("canvas");
+    try {
+      new QRious({ element: c, value: url || " ", size: grootte, background: "#ffffff", foreground: NAVY, level: "M" });
+    } catch (e) {
+      var ctx = c.getContext("2d");
+      c.width = c.height = grootte;
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, grootte, grootte);
+    }
+    return c;
+  }
+
+  /* ---------- carrousel ---------- */
+
+  var slideNr = 0;
+
+  function slides(g) {
+    var lijst = [{ type: "cover" }];
+    g.artikelen.slice(0, 4).forEach(function (a, i) { lijst.push({ type: "artikel", kop: a, nr: i + 1, totaal: Math.min(4, g.artikelen.length) }); });
+    lijst.push({ type: "slot" });
+    return lijst;
+  }
+
+  function tekenSlide(ctx, g, slide) {
+    var W = 1080, H = 1080, M = 90;
+    achtergrond(ctx, W, H, 0);
+
+    if (slide.type === "cover") {
+      merk(ctx, W / 2, 300, 72, "center");
+      ctx.fillStyle = GOUD;
+      ctx.font = "700 30px Archivo, Helvetica, Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("EDITIE " + (g.editie || ""), W / 2, 360);
+      ctx.fillStyle = WIT;
+      ctx.font = "300 58px 'Source Sans 3', Helvetica, Arial, sans-serif";
+      schrijf(ctx, g.thema, W / 2, 500, W - M * 2, 72, "center");
+      ctx.fillStyle = ZACHT;
+      ctx.font = "400 30px 'Source Sans 3', Helvetica, Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(g.naam || "", W / 2, H - 150);
+      ctx.fillStyle = GOUD;
+      ctx.font = "600 26px 'Source Sans 3', Helvetica, Arial, sans-serif";
+      ctx.fillText("Swipe →", W / 2, H - 90);
+      return;
+    }
+
+    if (slide.type === "artikel") {
+      ctx.fillStyle = GOUD;
+      ctx.fillRect(M, 170, 110, 8);
+      ctx.font = "700 26px Archivo, Helvetica, Arial, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(slide.nr + " / " + slide.totaal, M, 140);
+      ctx.fillStyle = WIT;
+      ctx.font = "300 62px 'Source Sans 3', Helvetica, Arial, sans-serif";
+      var eind = schrijf(ctx, slide.kop, M, 300, W - M * 2, 78, "left");
+      ctx.fillStyle = ZACHT;
+      ctx.font = "400 32px 'Source Sans 3', Helvetica, Arial, sans-serif";
+      schrijf(ctx, "Lees het hele artikel in de Hypotheken Update van " + (g.naam || "ons kantoor") + ".", M, eind + 60, W - M * 2, 44, "left");
+      merk(ctx, M, H - 90, 34, "left");
+      return;
+    }
+
+    ctx.fillStyle = WIT;
+    ctx.font = "300 58px 'Source Sans 3', Helvetica, Arial, sans-serif";
+    var y = schrijf(ctx, "Benieuwd wat dit voor jouw hypotheek betekent?", M, 260, W - M * 2 - 300, 72, "left");
+    ctx.fillStyle = ZACHT;
+    ctx.font = "400 34px 'Source Sans 3', Helvetica, Arial, sans-serif";
+    y = schrijf(ctx, [g.naam, g.plaats, g.telefoon, g.email, kort(g.website)].filter(Boolean).join("\n"), M, y + 70, W - M * 2 - 300, 50, "left");
+
+    var qr = qrCanvas(g.url, 260);
+    ctx.fillStyle = WIT;
+    ctx.fillRect(W - M - 280, 250, 280, 280);
+    ctx.drawImage(qr, W - M - 270, 260, 260, 260);
+    ctx.fillStyle = ZACHT;
+    ctx.font = "400 24px 'Source Sans 3', Helvetica, Arial, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("Scan voor de nieuwsbrief", W - M - 140, 575);
+
+    merk(ctx, M, H - 90, 34, "left");
+  }
+
+  function tekenCarrousel() {
+    var g = gegevens();
+    var lijst = slides(g);
+    if (slideNr >= lijst.length) { slideNr = 0; }
+    if (slideNr < 0) { slideNr = lijst.length - 1; }
+    tekenSlide($("cCarrousel").getContext("2d"), g, lijst[slideNr]);
+    $("slideTeller").textContent = "slide " + (slideNr + 1) + " van " + lijst.length;
+  }
+
+  /* ---------- story ---------- */
+
+  function tekenStory() {
+    var g = gegevens();
+    var c = $("cStory"), ctx = c.getContext("2d"), W = 1080, H = 1920, M = 90;
+    achtergrond(ctx, W, H, 0);
+
+    merk(ctx, W / 2, 330, 62, "center");
+    ctx.fillStyle = GOUD;
+    ctx.font = "700 28px Archivo, Helvetica, Arial, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("EDITIE " + (g.editie || ""), W / 2, 390);
+
+    ctx.fillStyle = WIT;
+    ctx.font = "300 72px 'Source Sans 3', Helvetica, Arial, sans-serif";
+    var y = schrijf(ctx, g.thema, W / 2, 620, W - M * 2, 90, "center");
+
+    ctx.fillStyle = GOUD;
+    ctx.fillRect(W / 2 - 60, y + 50, 120, 6);
+
+    ctx.fillStyle = ZACHT;
+    ctx.font = "400 40px 'Source Sans 3', Helvetica, Arial, sans-serif";
+    y = y + 140;
+    g.artikelen.slice(0, 3).forEach(function (a) {
+      y = schrijf(ctx, "• " + a, W / 2, y, W - M * 2, 56, "center") + 34;
+    });
+
+    var qr = qrCanvas(g.url, 300);
+    ctx.fillStyle = WIT;
+    ctx.fillRect(W / 2 - 170, H - 620, 340, 340);
+    ctx.drawImage(qr, W / 2 - 150, H - 600, 300, 300);
+
+    ctx.fillStyle = WIT;
+    ctx.font = "600 38px 'Source Sans 3', Helvetica, Arial, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("Scan of tik op de link", W / 2, H - 220);
+    ctx.fillStyle = ZACHT;
+    ctx.font = "400 32px 'Source Sans 3', Helvetica, Arial, sans-serif";
+    ctx.fillText(g.naam || "", W / 2, H - 160);
+    ctx.fillText(kort(g.website), W / 2, H - 110);
+  }
+
+  /* ---------- flyer ---------- */
+
+  function tekenFlyer() {
+    var g = gegevens();
+    var c = $("cFlyer"), ctx = c.getContext("2d"), W = 1748, H = 2480, M = 150;
+
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, W, H);
+
+    // kopbalk in huisstijl
+    var kopH = 420;
+    ctx.save();
+    ctx.beginPath(); ctx.rect(0, 0, W, kopH); ctx.clip();
+    achtergrond(ctx, W, kopH, 110);
+    ctx.restore();
+    merk(ctx, W / 2, 210, 96, "center");
+    ctx.fillStyle = GOUD;
+    ctx.font = "700 34px Archivo, Helvetica, Arial, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("BLIJF OP DE HOOGTE VAN DE ONTWIKKELINGEN IN DE HYPOTHEEKMARKT", W / 2, kopH - 40);
+
+    ctx.fillStyle = "#2c384e";
+    ctx.font = "300 86px 'Source Sans 3', Helvetica, Arial, sans-serif";
+    var y = schrijf(ctx, g.thema, M, kopH + 220, W - M * 2, 106, "left");
+
+    ctx.fillStyle = GOUD;
+    ctx.fillRect(M, y + 50, 160, 10);
+
+    ctx.fillStyle = "#333333";
+    ctx.font = "400 52px 'Source Sans 3', Helvetica, Arial, sans-serif";
+    y = y + 170;
+    g.artikelen.slice(0, 4).forEach(function (a) {
+      ctx.fillStyle = GOUD;
+      ctx.beginPath(); ctx.arc(M + 14, y - 16, 12, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#333333";
+      y = schrijf(ctx, a, M + 60, y, W - M * 2 - 60, 68, "left") + 40;
+    });
+
+    var qr = qrCanvas(g.url, 520);
+    var qx = W - M - 520, qy = H - 820;
+    ctx.fillStyle = "#f4f5f7";
+    ctx.fillRect(qx - 30, qy - 30, 580, 580);
+    ctx.drawImage(qr, qx, qy, 520, 520);
+    ctx.fillStyle = "#5b6677";
+    ctx.font = "400 36px 'Source Sans 3', Helvetica, Arial, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("Scan voor de nieuwsbrief", qx + 260, qy + 600);
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#2c384e";
+    ctx.font = "700 54px 'Source Sans 3', Helvetica, Arial, sans-serif";
+    ctx.fillText(g.naam || "", M, H - 700);
+    ctx.fillStyle = "#333333";
+    ctx.font = "400 44px 'Source Sans 3', Helvetica, Arial, sans-serif";
+    schrijf(ctx, [g.plaats, g.telefoon, g.email, kort(g.website)].filter(Boolean).join("\n"), M, H - 610, W / 2, 64, "left");
+
+    ctx.fillStyle = NAVY;
+    ctx.fillRect(0, H - 90, W, 90);
+    ctx.fillStyle = ZACHT;
+    ctx.font = "400 30px 'Source Sans 3', Helvetica, Arial, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("Hypotheken Update editie " + (g.editie || "") + " · " + kort(g.url), W / 2, H - 32);
+  }
+
+  /* ---------- handtekeningbanner ---------- */
+
+  function tekenBanner() {
+    var g = gegevens();
+    var c = $("cBanner"), ctx = c.getContext("2d"), W = 1200, H = 240;
+    achtergrond(ctx, W, H, 0);
+
+    merk(ctx, 60, 110, 52, "left");
+    ctx.fillStyle = ZACHT;
+    ctx.font = "400 30px 'Source Sans 3', Helvetica, Arial, sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText("Elke editie hypotheeknieuws van " + (g.naam || "ons kantoor"), 60, 170);
+
+    ctx.fillStyle = GOUD;
+    var knopB = 300, knopH = 76, kx = W - 60 - knopB, ky = (H - knopH) / 2;
+    ctx.fillRect(kx, ky, knopB, knopH);
+    ctx.fillStyle = "#2c384e";
+    ctx.font = "700 32px 'Source Sans 3', Helvetica, Arial, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("Lees de nieuwsbrief", kx + knopB / 2, ky + 50);
+
+    $("bannerHtml").value =
+      '<a href="' + g.url + '">\n' +
+      '  <img src="URL-VAN-DE-BANNER" alt="Hypotheken Update van ' + (g.naam || "ons kantoor") + '"\n' +
+      '       width="600" height="120" style="display:block; border:0; max-width:600px; height:auto;" />\n' +
+      '</a>';
+  }
+
+  /* ---------- downloads ---------- */
+
+  function bewaar(dataUrl, naam) {
+    var a = document.createElement("a");
+    a.href = dataUrl;
+    a.download = naam;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
+  document.addEventListener("click", function (e) {
+    var png = e.target.getAttribute("data-png");
+    if (png) {
+      var g = gegevens();
+      bewaar($(png).toDataURL("image/png"), "hypotheken-update-" + (g.editie || "") + "-" + e.target.getAttribute("data-naam") + ".png");
+      melden("PNG gedownload. Lukt dat niet, klik dan met rechts op het voorbeeld en kies “Afbeelding opslaan als”.");
+      return;
+    }
+
+    var pdf = e.target.getAttribute("data-pdf");
+    if (pdf) { maakPdf(pdf); return; }
+
+    var slide = e.target.getAttribute("data-slide");
+    if (slide) {
+      slideNr += (slide === "volgende" ? 1 : -1);
+      tekenCarrousel();
+    }
+  });
+
+  function maakPdf(soort) {
+    var g = gegevens();
+    if (!window.jspdf || !window.jspdf.jsPDF) {
+      melden("De PDF-bibliotheek kon niet laden. Download de PNG, of probeer de pagina opnieuw te laden.");
+      return;
+    }
+    var jsPDF = window.jspdf.jsPDF;
+
+    if (soort === "flyer") {
+      tekenFlyer();
+      var doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a5" });
+      doc.addImage($("cFlyer").toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, 148, 210);
+      doc.save("hypotheken-update-" + (g.editie || "") + "-flyer-a5.pdf");
+      melden("Flyer als PDF gedownload.");
+      return;
+    }
+
+    var lijst = slides(g);
+    var buffer = document.createElement("canvas");
+    buffer.width = 1080; buffer.height = 1080;
+    var bctx = buffer.getContext("2d");
+    var doc2 = new jsPDF({ orientation: "portrait", unit: "px", format: [1080, 1080] });
+    lijst.forEach(function (s, i) {
+      tekenSlide(bctx, g, s);
+      if (i > 0) { doc2.addPage([1080, 1080], "portrait"); }
+      doc2.addImage(buffer.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, 1080, 1080);
+    });
+    doc2.save("hypotheken-update-" + (g.editie || "") + "-linkedin-carrousel.pdf");
+    melden("Carrousel als PDF gedownload. Upload hem op LinkedIn als document.");
+  }
+
+  /* ---------- JSON overnemen ---------- */
+
+  $("jsonLaad").addEventListener("click", function () {
+    var ruw = $("jsonVeld").value.trim();
+    if (!ruw) { melden("Plak eerst de JSON uit de nieuwsbriefgenerator."); return; }
+    var d;
+    try { d = JSON.parse(ruw); } catch (e) { melden("Dat is geen geldige JSON."); return; }
+    if (d.kantoor) {
+      $("kNaam").value = d.kantoor.naam || ""; $("kPlaats").value = d.kantoor.plaats || "";
+      $("kTel").value = d.kantoor.telefoon || ""; $("kMail").value = d.kantoor.email || "";
+      $("kWeb").value = d.kantoor.website || "";
+    }
+    if (d.editie) { $("editie").value = d.editie; }
+    if (d.editie && d.code) {
+      $("url").value = "https://hypotheken-update.nl/hypnwkr/" + d.editie + "_" + d.code + "/index.html";
+    }
+    if (d.intro && d.intro.kop) { $("thema").value = d.intro.kop; }
+    var koppen = [];
+    if (d.hoofdartikel && d.hoofdartikel.kop) { koppen.push(d.hoofdartikel.kop); }
+    (d.teasers || []).forEach(function (t) { if (t.kop) { koppen.push(t.kop); } });
+    if (koppen.length) { $("artikelen").value = koppen.join("\n"); }
+    ververs();
+    melden("Editie " + (d.editie || "") + " overgenomen.");
+  });
+
+  /* ---------- verversen ---------- */
+
+  function ververs() {
+    tekenTeksten();
+    tekenCarrousel();
+    tekenStory();
+    tekenFlyer();
+    tekenBanner();
+  }
+
+  ["kNaam", "kPlaats", "kTel", "kMail", "kWeb", "editie", "url", "thema", "artikelen"].forEach(function (id) {
+    $(id).addEventListener("input", ververs);
+  });
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(ververs);
+  }
+  ververs();
+})();
+</script>
