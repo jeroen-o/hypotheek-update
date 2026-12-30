@@ -28,6 +28,8 @@ bibliotheek.html    archief doorzoeken, Word importeren, zelf toevoegen
 edities.html        overzicht van alle edities, gevoed door edities/overzicht.json
 huisstijl.html      logo, favicon, kleuren, contrastmatrix, deeliconen
 marketing.html      deelteksten, LinkedIn-carrousel, story, A5-flyer, handtekeningbanner
+nieuw-design.html   ontwerpvoorstel voor de nieuwsbrief met WCAG-toets (nog niet doorgevoerd)
+voorstel/           voorbeeld van editie 117 in het voorgestelde ontwerp
 site/index.html     publieke homepage
 site/nieuws.html    publiek nieuwsoverzicht, in te sluiten met ?embed=1
 site/site.css       gedeelde stijl van de publieke site

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Nieuw design</title>
+<meta name="claude:search" content="Ontwerpvoorstel voor een modernere en toegankelijkere opmaak van de nieuwsbrief Hypotheken Update. Voorbeeld van editie 117 in het nieuwe ontwerp, te bekijken op desktop, mobiel en in donkere modus, naast de huidige opmaak. Met de ontwerpkeuzes, een toets aan WCAG 2.2 niveau A en AA en EN 301 549, en gemeten kleurcontrasten. Ook wel: redesign, nieuw ontwerp, toegankelijkheid, contrast.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="https://jeroen-o.github.io/hypotheek-update/favicon.ico" sizes="any">
+<link rel="icon" href="https://jeroen-o.github.io/hypotheek-update/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://jeroen-o.github.io/hypotheek-update/assets/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+/* Layout: kop met navigatie, daaronder secties in één kolom; het voorbeeld staat in een of twee iframes naast elkaar */
+:root {
+  --bg: #eef0f3; --panel: #ffffff; --ink: #1d2533; --ink-soft: #4a5568; --line: #c9d0da;
+  --navy: #003664; --goud: #ddb743; --accent: #003664; --ok: #17633f; --ok-bg: #e2f3ea; --nok: #a12622; --nok-bg: #fbe6e4;
+  --display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --body: 'Source Sans 3', 'Segoe UI', Helvetica, Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161a21; --panel: #1e242e; --ink: #e7eaf0; --ink-soft: #b4bdcb; --line: #46505f;
+    --accent: #9ccbff; --ok: #7fdcaa; --ok-bg: #173527; --nok: #ffaaa3; --nok-bg: #452120; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161a21; --panel: #1e242e; --ink: #e7eaf0; --ink-soft: #b4bdcb; --line: #46505f;
+  --accent: #9ccbff; --ok: #7fdcaa; --ok-bg: #173527; --nok: #ffaaa3; --nok-bg: #452120; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.kop :focus-visible { outline-color: #ffffff; }
+.sla-over { position: absolute; left: 8px; top: -60px; background: #ffffff; color: #003664; padding: 10px 14px; z-index: 10; font-weight: 600; }
+.sla-over:focus { top: 8px; }
+
+.kop { background: #003664; color: #fff; padding-block: 16px 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.kop-binnen { max-width: 1240px; margin: 0 auto; }
+.kop .merk { font-family: var(--display); font-weight: 600; font-size: 20px; margin: 0 0 4px; color: #fff; }
+.kop .merk b { color: var(--goud); font-weight: 700; }
+.kop .sub { margin: 0 0 12px; color: #d3dbe8; font-size: 14px; }
+nav { display: flex; flex-wrap: wrap; gap: 2px; }
+nav a { font-family: var(--display); font-size: 13px; font-weight: 600; color: #d3dbe8; text-decoration: none;
+  padding: 10px 14px; border-bottom: 3px solid transparent; }
+nav a[aria-current="page"] { color: #fff; border-bottom-color: var(--goud); }
+nav a:hover { color: #fff; }
+
+main { max-width: 1240px; margin: 0 auto; padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 40px; }
+section { display: flex; flex-direction: column; gap: 16px; }
+h1 { font-family: var(--display); font-size: 30px; line-height: 1.2; font-weight: 700; margin: 0; }
+h2 { font-family: var(--display); font-size: 22px; line-height: 1.25; font-weight: 700; margin: 0; }
+h3 { font-family: var(--display); font-size: 16px; line-height: 1.3; font-weight: 700; margin: 0; }
+p { margin: 0; max-width: 72ch; }
+.lead { font-size: 18px; color: var(--ink-soft); }
+
+.bediening { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: flex-end; }
+.groep { display: flex; flex-direction: column; gap: 6px; border: 0; padding: 0; margin: 0; min-width: 0; }
+.groep legend { font-family: var(--display); font-size: 13px; font-weight: 700; padding: 0; margin-bottom: 6px; color: var(--ink-soft); }
+.keuzes { display: flex; flex-wrap: wrap; }
+.keuzes button { font: 600 15px var(--display); color: var(--ink); background: var(--panel); border: 1px solid var(--line);
+  padding: 10px 16px; min-height: 44px; cursor: pointer; margin-left: -1px; }
+.keuzes button:first-child { border-radius: 6px 0 0 6px; margin-left: 0; }
+.keuzes button:last-child { border-radius: 0 6px 6px 0; }
+.keuzes button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #ffffff; position: relative; }
+.keuzes button:focus-visible { position: relative; z-index: 1; }
+.keuzes button:disabled { color: var(--ink-soft); cursor: not-allowed; opacity: .6; }
+.los { font-weight: 600; padding: 10px 0; display: inline-block; }
+
+.podium { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.venster { display: flex; flex-direction: column; gap: 8px; min-width: 0; margin: 0; }
+.venster[hidden] { display: none; }
+.venster figcaption { font-family: var(--display); font-size: 14px; font-weight: 700; }
+.lijst { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 10px; display: flex; justify-content: center; }
+.lijst iframe { width: 100%; max-width: 760px; height: 880px; border: 0; border-radius: 6px; background: #f3f5f8; }
+.podium[data-breedte="mobiel"] .lijst iframe { max-width: 375px; height: 720px; }
+
+.keuzekaarten { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; align-items: stretch; padding: 0; margin: 0; list-style: none; }
+.keuzekaarten li { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+.keuzekaarten p { color: var(--ink-soft); font-size: 15.5px; }
+
+.tabel-rol { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+table { border-collapse: collapse; width: 100%; min-width: 720px; font-size: 15px; }
+caption { text-align: left; padding: 14px 16px 6px; font-family: var(--display); font-weight: 700; font-size: 16px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 16px; border-top: 1px solid var(--line); }
+thead th { font-family: var(--display); font-size: 13px; color: var(--ink-soft); border-top: 0; white-space: nowrap; }
+tbody th { font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+code { font-size: 13px; }
+.staaltje { display: inline-block; width: 30px; height: 18px; vertical-align: -3px; border: 1px solid var(--line); border-radius: 4px; margin-right: 6px; position: relative; }
+.staaltje i { position: absolute; inset: 4px 9px; border-radius: 2px; }
+.ok, .nok, .deels { display: inline-block; padding: 1px 9px; border-radius: 20px; font-weight: 600; font-size: 13.5px; white-space: nowrap; }
+.ok { color: var(--ok); background: var(--ok-bg); }
+.nok { color: var(--nok); background: var(--nok-bg); }
+.deels { color: var(--ink); background: transparent; border: 1px solid var(--line); }
+.let-op { background: var(--panel); border: 1px solid var(--line); border-left: 5px solid var(--goud); border-radius: 6px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+ul.gewoon { margin: 0; padding-left: 20px; max-width: 72ch; display: flex; flex-direction: column; gap: 6px; }
+@media (max-width: 760px) { .podium { grid-template-columns: 1fr; } h1 { font-size: 25px; } }
+@media (prefers-reduced-motion: no-preference) { .keuzes button { transition: background-color .12s; } }
+</style>
+</head>
+<body>
+
+<a class="sla-over" href="#inhoud">Ga naar de inhoud</a>
+<header class="kop">
+  <div class="kop-binnen">
+    <p class="merk">Hypotheken<b>.Update</b> — nieuw design</p>
+    <p class="sub">Ontwerpvoorstel voor een modernere en toegankelijkere nieuwsbrief</p>
+    <nav aria-label="Hoofdnavigatie">
+      <a href="site/">Home</a>
+      <a href="./">Nieuwsbrief</a>
+      <a href="artikel.html">Artikel schrijven</a>
+      <a href="bibliotheek.html">Bibliotheek / importeren</a>
+      <a href="edities.html">Voorbeelden</a>
+      <a href="huisstijl.html">Huisstijl</a>
+      <a href="marketing.html">Marketing</a>
+      <a href="nieuw-design.html" aria-current="page">Nieuw design</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inhoud">
+  <section aria-labelledby="t-intro">
+    <h1 id="t-intro">Voorstel: een moderner design voor de nieuwsbrief</h1>
+    <p class="lead">Dezelfde huisstijl en dezelfde inhoud, maar rustiger, beter leesbaar op een telefoon en ontworpen langs WCAG 2.2 niveau A en AA. Het voorbeeld hieronder is editie 117. Er verandert nog niets aan de echte edities: dit is alleen een voorstel.</p>
+  </section>
+
+  <section aria-labelledby="t-voorbeeld">
+    <h2 id="t-voorbeeld">Bekijk het voorbeeld</h2>
+    <div class="bediening">
+      <fieldset class="groep"><legend>Ontwerp</legend>
+        <div class="keuzes" data-groep="ontwerp">
+          <button type="button" data-waarde="nieuw" aria-pressed="true">Nieuw</button>
+          <button type="button" data-waarde="huidig" aria-pressed="false">Huidig</button>
+          <button type="button" data-waarde="beide" aria-pressed="false">Naast elkaar</button>
+        </div>
+      </fieldset>
+      <fieldset class="groep"><legend>Schermbreedte</legend>
+        <div class="keuzes" data-groep="breedte">
+          <button type="button" data-waarde="desktop" aria-pressed="true">Desktop</button>
+          <button type="button" data-waarde="mobiel" aria-pressed="false">Mobiel</button>
+        </div>
+      </fieldset>
+      <fieldset class="groep"><legend>Kleurmodus van het nieuwe ontwerp</legend>
+        <div class="keuzes" data-groep="thema">
+          <button type="button" data-waarde="licht" aria-pressed="true">Licht</button>
+          <button type="button" data-waarde="donker" aria-pressed="false">Donker</button>
+        </div>
+      </fieldset>
+      <a class="los" href="voorstel/nieuwsbrief-nieuw.html" target="_blank" rel="noopener">Open het nieuwe ontwerp in een nieuw tabblad</a>
+    </div>
+    <div class="podium" id="podium" data-breedte="desktop">
+      <figure class="venster" id="v-nieuw">
+        <figcaption>Nieuw ontwerp</figcaption>
+        <div class="lijst"><iframe id="f-nieuw" src="voorstel/nieuwsbrief-nieuw.html" title="Voorbeeld van editie 117 in het nieuwe ontwerp"></iframe></div>
+      </figure>
+      <figure class="venster" id="v-huidig" hidden>
+        <figcaption>Huidige opmaak</figcaption>
+        <div class="lijst"><iframe id="f-huidig" data-src="dist/hypnwkr/117_fun/index.html" title="Editie 117 in de huidige opmaak"></iframe></div>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-keuzes">
+    <h2 id="t-keuzes">Wat verandert er en waarom</h2>
+    <ul class="keuzekaarten">
+      <li><h3>Grotere, rustigere tekst</h3><p>Lopende tekst gaat van 14 naar 16 pixels met een ruimere regelafstand. Koppen staan niet meer in hoofdletters: gewone zinnen lezen sneller en zijn prettiger voor mensen met dyslexie.</p></li>
+      <li><h3>Eén duidelijke volgorde</h3><p>Eerst de introductie, dan het uitgelichte artikel, dan drie gelijke blokken. Elk artikel heeft een label met het onderwerp, zodat je kunt scannen waar het over gaat.</p></li>
+      <li><h3>Knoppen die je niet kunt missen</h3><p>De hoofdknop is donkerblauw met witte tekst en minstens 44 pixels hoog. De knoptekst zegt wat er gebeurt, en schermlezers horen ook de titel van het artikel erbij.</p></li>
+      <li><h3>Gemaakt voor de telefoon</h3><p>Op een smal scherm komen foto en tekst onder elkaar te staan, zonder dat de tekst kleiner wordt. Telefoonnummer en e-mailadres zijn aantikbaar.</p></li>
+      <li><h3>Goud als accent, niet als tekstkleur</h3><p>Goud haalt op wit te weinig contrast om leesbaar te zijn. Het blijft in het woordmerk en in de donkere modus, waar het wel genoeg contrast heeft.</p></li>
+      <li><h3>Donkere modus</h3><p>Veel mensen lezen mail in een donker thema. Het ontwerp heeft daarvoor een eigen kleurenset, zodat de mailapp de kleuren niet zelf hoeft om te keren.</p></li>
+      <li><h3>Contactblok onderaan</h3><p>De oproep om contact op te nemen was één zin tussen de tekst. Nu is het een eigen blok met een knop en het telefoonnummer.</p></li>
+      <li><h3>Leesbare voettekst</h3><p>Adres, AFM-register, KvK en disclaimer staan in 14 pixels in plaats van 11, in een kleur met voldoende contrast.</p></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="t-wcag">
+    <h2 id="t-wcag">Toegankelijkheid: WCAG 2.2 A en AA</h2>
+    <p>EN 301 549 verwijst voor webinhoud naar de WCAG-succescriteria op niveau A en AA. Hieronder staat per relevant criterium hoe de huidige opmaak en het voorstel ermee omgaan.</p>
+    <div class="tabel-rol" tabindex="0" role="region" aria-labelledby="c-wcag">
+    <table>
+      <caption id="c-wcag">Toets per succescriterium</caption>
+      <thead><tr><th scope="col">Criterium</th><th scope="col">Huidige opmaak</th><th scope="col">Voorstel</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1.1.1 Niet-tekstuele content</th><td>Foto's hebben een lege alt-tekst, wat klopt voor sfeerbeeld. De deeliconen hebben alleen de naam van het netwerk.</td><td><span class="ok">Voldoet</span> Sfeerfoto's blijven leeg, het logo krijgt de kantoornaam en de iconen zeggen wat ze doen: “Deel via WhatsApp”.</td></tr>
+        <tr><th scope="row">1.3.1 Info en relaties</th><td><span class="nok">Voldoet niet</span> De koppen van de drie teasers zijn vetgedrukte alinea's en geen koppen. Opmaaktabellen zijn niet als opmaak gemarkeerd.</td><td><span class="ok">Voldoet</span> Eén h1 voor de editie, een h2 per artikel en voor het contactblok. Alle opmaaktabellen hebben <code>role="presentation"</code>.</td></tr>
+        <tr><th scope="row">1.4.1 Gebruik van kleur</th><td><span class="nok">Voldoet niet</span> De contactlink in de slotzin is niet onderstreept en verschilt nauwelijks van de tekst eromheen.</td><td><span class="ok">Voldoet</span> Links zijn onderstreept; knoppen hebben een vlak of een rand.</td></tr>
+        <tr><th scope="row">1.4.3 Contrast (minimum)</th><td><span class="nok">Voldoet niet</span> Disclaimer en registerregels halen 3,3:1 bij 11 pixels.</td><td><span class="ok">Voldoet</span> Alle tekst haalt minstens 6,3:1, ook in de donkere modus. Zie de meting hieronder.</td></tr>
+        <tr><th scope="row">1.4.4 Herschalen van tekst en 1.4.10 Reflow</th><td>Schaalt mee, maar de kleinste tekst is 11 pixels.</td><td><span class="ok">Voldoet</span> Kleinste tekst is 14 pixels. Op 375 pixels breed is er geen horizontaal scrollen (gemeten).</td></tr>
+        <tr><th scope="row">1.4.11 Contrast van niet-tekstuele content</th><td>De goudkleurige scheidingslijn is alleen decoratief.</td><td><span class="ok">Voldoet</span> Knopranden en focusranden halen minstens 9,6:1.</td></tr>
+        <tr><th scope="row">2.1.1 Toetsenbord en 2.4.7 Focus zichtbaar</th><td>Alle links zijn met Tab bereikbaar; de focusrand is die van de browser of mailapp.</td><td><span class="ok">Voldoet</span> Idem, met een eigen focusrand van 3 pixels. Niet elke mailapp neemt die stijl over.</td></tr>
+        <tr><th scope="row">2.4.2 Paginatitel en 3.1.1 Taal van de pagina</th><td><span class="nok">Voldoet niet</span> De taal is niet opgegeven, waardoor een schermlezer de tekst met een verkeerde uitspraak kan voorlezen.</td><td><span class="ok">Voldoet</span> <code>lang="nl"</code> en een titel met editienummer en maand.</td></tr>
+        <tr><th scope="row">2.4.4 Linkdoel (in context)</th><td>Vier keer “Lees verder”; het doel volgt alleen uit de alinea eromheen.</td><td><span class="ok">Voldoet</span> Elke knop heeft een toegankelijke naam met de artikeltitel erin.</td></tr>
+        <tr><th scope="row">2.4.6 Koppen en labels</th><td>Koppen in hoofdletters; teasers zonder kopniveau.</td><td><span class="ok">Voldoet</span> Beschrijvende koppen in gewone schrijfwijze, plus een onderwerplabel.</td></tr>
+        <tr><th scope="row">2.5.8 Grootte van het aanwijsgebied (nieuw in 2.2)</th><td><span class="nok">Voldoet niet</span> De deeliconen van 26 pixels voldoen, maar de links in het adresblok van 11 pixels staan te dicht op elkaar.</td><td><span class="ok">Voldoet</span> Iconen 32 pixels met 8 pixels tussenruimte; knoppen minstens 44 pixels hoog.</td></tr>
+        <tr><th scope="row">1.2 Ondertiteling en audiodescriptie</th><td>Niet van toepassing: er zit geen video of audio in de nieuwsbrief.</td><td><span class="deels">N.v.t.</span> Komt er later video bij, dan is ondertiteling nodig.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="tabel-rol" tabindex="0" role="region" aria-labelledby="c-nieuw">
+    <table>
+      <caption id="c-nieuw">Gemeten kleurcontrast in het voorstel</caption>
+      <thead><tr><th scope="col">Onderdeel</th><th scope="col">Kleuren</th><th scope="col" class="num">Gemeten</th><th scope="col" class="num">Eis AA</th><th scope="col">Oordeel</th></tr></thead>
+      <tbody>
+<tr><th scope="row">Lopende tekst</th><td><span class="staaltje" style="background:#ffffff;" aria-hidden="true"><i style="background:#1f2a3c;"></i></span> <code>#1f2a3c</code> op <code>#ffffff</code></td><td class="num">14,4:1</td><td class="num">4,5:1</td><td><span class="ok">Voldoet</span></td></tr>
+<tr><th scope="row">Lopende tekst op introvlak</th><td><span class="staaltje" style="background:#fbf6e6;" aria-hidden="true"><i style="background:#1f2a3c;"></i></span> <code>#1f2a3c</code> op <code>#fbf6e6</code></td><td class="num">13,4:1</td><td class="num">4,5:1</td><td><span class="ok">Voldoet</span></td></tr>
+<tr><th scope="row">Koppen en links</th><td><span class="staaltje" style="background:#ffffff;" aria-hidden="true"><i style="background:#003664;"></i></span> <code>#003664</code> op <code>#ffffff</code></td><td class="num">12,3:1</td><td class="num">4,5:1</td><td><span class="ok">Voldoet</span></td></tr>
+<tr><th scope="row">Kop op introvlak</th><td><span class="staaltje" style="background:#fbf6e6;" aria-hidden="true"><i style="background:#003664;"></i></span> <code>#003664</code> op <code>#fbf6e6</code></td><td class="num">11,3:1</td><td class="num">4,5:1</td><td><span class="ok">Voldoet</span></td></tr>
+<tr><th scope="row">Voettekst en disclaimer</th><td><span class="staaltje" style="background:#ffffff;" aria-hidden="true"><i style="background:#4a5568;"></i></span> <code>#4a5568</code> op <code>#ffffff</code></td><td class="num">7,5:1</td><td class="num">4,5:1</td><td><span class="ok">Voldoet</span></td></tr>
+<tr><th scope="row">Afmeldregel op achtergrond</th><td><span class="staaltje" style="background:#f3f5f8;" aria-hidden="true"><i style="background:#4a5568;"></i></span> <code>#4a5568</code> op <code>#f3f5f8</code></td><td class="num">6,9:1</td><td class="num">4,5:1</td><td><span class="ok">Voldoet</span></td></tr>
+<tr><th scope="row">Categorielabel</th><td><span class="staaltje" style="background:#e6eef6;" aria-hidden="true"><i style="background:#003664;"></i></span> <code>#003664</code> op <code>#e6eef6</code></td><td class="num">10,5:1</td><td class="num">4,5:1</td><td><span class="ok">Voldoet</span></td></tr>
+<tr><th scope="row">Knoptekst op knop</th><td><span class="staaltje" style="background:#003664;" aria-hidden="true"><i style="background:#ffffff;"></i></span> <code>#ffffff</code> op <code>#003664</code></td><td class="num">12,3:1</td><td class="num">4,5:1</td><td><span class="ok">Voldoet</span></td></tr>
+<tr><th scope="row">Woordmerk &quot;.Update&quot; (grote tekst)</th><td><span class="staaltje" style="background:#003664;" aria-hidden="true"><i style="background:#ddb743;"></i></span> <code>#ddb743</code> op <code>#003664</code></td><td class="num">6,4:1</td><td class="num">3,0:1</td><td><span class="ok">Voldoet</span></td></tr>
+<tr><th scope="row">Knoprand tegen wit (niet-tekst)</th><td><span class="staaltje" style="background:#ffffff;" aria-hidden="true"><i style="background:#003664;"></i></span> <code>#003664</code> op <code>#ffffff</code></td><td class="num">12,3:1</td><td class="num">3,0:1</td><td><span class="ok">Voldoet</span></td></tr>
+<tr><th scope="row">Donker: lopende tekst</th><td><span class="staaltje" style="background:#19202a;" aria-hidden="true"><i style="background:#e8ecf2;"></i></span> <code>#e8ecf2</code> op <code>#19202a</code></td><td class="num">13,8:1</td><td class="num">4,5:1</td><td><span class="ok">Voldoet</span></td></tr>
+<tr><th scope="row">Donker: voettekst</th><td><span class="staaltje" style="background:#19202a;" aria-hidden="true"><i style="background:#b4bdcb;"></i></span> <code>#b4bdcb</code> op <code>#19202a</code></td><td class="num">8,6:1</td><td class="num">4,5:1</td><td><span class="ok">Voldoet</span></td></tr>
+<tr><th scope="row">Donker: links en knoprand</th><td><span class="staaltje" style="background:#19202a;" aria-hidden="true"><i style="background:#9ccbff;"></i></span> <code>#9ccbff</code> op <code>#19202a</code></td><td class="num">9,7:1</td><td class="num">4,5:1</td><td><span class="ok">Voldoet</span></td></tr>
+<tr><th scope="row">Donker: knoptekst op gouden knop</th><td><span class="staaltje" style="background:#ddb743;" aria-hidden="true"><i style="background:#10151c;"></i></span> <code>#10151c</code> op <code>#ddb743</code></td><td class="num">9,5:1</td><td class="num">4,5:1</td><td><span class="ok">Voldoet</span></td></tr>
+<tr><th scope="row">Donker: categorielabel</th><td><span class="staaltje" style="background:#24344a;" aria-hidden="true"><i style="background:#cfe3fa;"></i></span> <code>#cfe3fa</code> op <code>#24344a</code></td><td class="num">9,6:1</td><td class="num">4,5:1</td><td><span class="ok">Voldoet</span></td></tr>
+<tr><th scope="row">Donker: afmeldregel</th><td><span class="staaltje" style="background:#0f141b;" aria-hidden="true"><i style="background:#b4bdcb;"></i></span> <code>#b4bdcb</code> op <code>#0f141b</code></td><td class="num">9,8:1</td><td class="num">4,5:1</td><td><span class="ok">Voldoet</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="tabel-rol" tabindex="0" role="region" aria-labelledby="c-oud">
+    <table>
+      <caption id="c-oud">Ter vergelijking: de huidige opmaak</caption>
+      <thead><tr><th scope="col">Onderdeel</th><th scope="col">Kleuren</th><th scope="col" class="num">Gemeten</th><th scope="col" class="num">Eis AA</th><th scope="col">Oordeel</th></tr></thead>
+      <tbody>
+<tr><th scope="row">Disclaimer en registerregels, 11 px</th><td><span class="staaltje" style="background:#ffffff;" aria-hidden="true"><i style="background:#8d8d8d;"></i></span> <code>#8d8d8d</code> op <code>#ffffff</code></td><td class="num">3,3:1</td><td class="num">4,5:1</td><td><span class="nok">Voldoet niet</span></td></tr>
+<tr><th scope="row">Adresblok, 11 px</th><td><span class="staaltje" style="background:#ffffff;" aria-hidden="true"><i style="background:#5b6677;"></i></span> <code>#5b6677</code> op <code>#ffffff</code></td><td class="num">5,8:1</td><td class="num">4,5:1</td><td><span class="ok">Voldoet</span></td></tr>
+<tr><th scope="row">Lopende tekst, 14 px</th><td><span class="staaltje" style="background:#ffffff;" aria-hidden="true"><i style="background:#2c384e;"></i></span> <code>#2c384e</code> op <code>#ffffff</code></td><td class="num">11,8:1</td><td class="num">4,5:1</td><td><span class="ok">Voldoet</span></td></tr>
+<tr><th scope="row">Knoptekst op gouden knop</th><td><span class="staaltje" style="background:#ddb743;" aria-hidden="true"><i style="background:#2c384e;"></i></span> <code>#2c384e</code> op <code>#ddb743</code></td><td class="num">6,1:1</td><td class="num">4,5:1</td><td><span class="ok">Voldoet</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-grenzen">
+    <h2 id="t-grenzen">Wat dit voorstel niet aantoont</h2>
+    <div class="let-op">
+      <h3>Let op: dit is geen formele audit</h3>
+      <p>Het ontwerp is langs de criteria gelegd en de contrasten zijn berekend, maar er is niet getest met een schermlezer en niet in de verschillende mailprogramma's. Gebruik daarom geen uitspraak als “voldoet aan WCAG” of “digitaal toegankelijk” in communicatie naar klanten zolang er geen onafhankelijke toets is gedaan. Of de Europese toegankelijkheidswet op jouw dienstverlening van toepassing is, is een juridische vraag die dit voorstel niet beantwoordt.</p>
+    </div>
+    <ul class="gewoon">
+      <li>Een geautomatiseerde controle met axe-core op de regels voor WCAG 2.0 tot en met 2.2, niveau A en AA, vindt in het voorstel geen overtredingen, in licht en donker. In de huidige opmaak vindt dezelfde controle vier soorten: contrast, ontbrekende taal, een link die alleen door kleur herkenbaar is en te kleine aanwijsgebieden. Zo'n controle vindt maar een deel van de problemen; de rest vraagt handwerk.</li>
+      <li>Mailprogramma's verschillen: afgeronde hoeken, de eigen focusrand en de donkere kleurenset worden niet overal getoond. De opmaak blijft dan leesbaar, maar ziet er eenvoudiger uit.</li>
+      <li>Toegankelijkheid hangt ook af van de inhoud: begrijpelijke taal, betekenisvolle linkteksten in de artikelen zelf, en een alt-tekst zodra een afbeelding informatie bevat, zoals een grafiek.</li>
+      <li>Kantoren kiezen eigen kleuren. De generator bewaakt nu al het contrast van links; voor knoppen en labels moet dat erbij komen.</li>
+      <li>In het voorbeeld is de slotoproep herschreven van “u” naar “je”, zodat de aanspreekvorm gelijk is aan die in de artikelen. Dat is een tekstkeuze die je zelf moet maken.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="t-vervolg">
+    <h2 id="t-vervolg">Vervolg</h2>
+    <p>Als het voorstel bevalt, verwerk ik het in de generator en in <code>build.py</code>, zodat beide dezelfde uitkomst blijven geven, en bouw ik alle edities opnieuw. Aanpassingen aan het ontwerp zijn eerst hier in het voorbeeld te beoordelen.</p>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var staat = { ontwerp: "nieuw", breedte: "desktop", thema: "licht" };
+  var podium = document.getElementById("podium");
+  var fNieuw = document.getElementById("f-nieuw");
+  var fHuidig = document.getElementById("f-huidig");
+
+  function toon() {
+    var nieuw = staat.ontwerp !== "huidig", huidig = staat.ontwerp !== "nieuw";
+    document.getElementById("v-nieuw").hidden = !nieuw;
+    document.getElementById("v-huidig").hidden = !huidig;
+    if (huidig && !fHuidig.getAttribute("src")) { fHuidig.setAttribute("src", fHuidig.getAttribute("data-src")); }
+    podium.setAttribute("data-breedte", staat.breedte);
+    var doel = "voorstel/nieuwsbrief-nieuw.html" + (staat.thema === "donker" ? "?thema=donker" : "");
+    if (fNieuw.getAttribute("src") !== doel) { fNieuw.setAttribute("src", doel); }
+    Array.prototype.forEach.call(document.querySelectorAll(".keuzes"), function (g) {
+      var naam = g.getAttribute("data-groep");
+      Array.prototype.forEach.call(g.querySelectorAll("button"), function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-waarde") === staat[naam] ? "true" : "false");
+        if (naam === "thema") { b.disabled = !nieuw; }
+      });
+    });
+  }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest(".keuzes button") : null;
+    if (!b || b.disabled) { return; }
+    staat[b.parentNode.getAttribute("data-groep")] = b.getAttribute("data-waarde");
+    toon();
+  });
+  toon();
+})();
+</script>
+</body>
+</html>
