@@ -1,0 +1,671 @@
+<title>Nieuwsbrief generator</title>
+<meta name="claude:search" content="Generator voor de consumentennieuwsbrief Hypotheken Update. Links een formulier voor editienummer, intro, hoofdartikel en drie teasers; rechts een live e-mailpreview in de huisstijl. Levert de volledige HTML om te kopiëren, plus een JSON-contentbestand voor het buildscript in de repo. Bevat een compliance-check op garantiewoorden en verplichte voetteksten. Ook wel: editor nieuwsbrief, hypnwkr builder, e-mailtemplate hypotheekadvies.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Layout: werkbank in twee kolommen — formulier links, e-mailpreview rechts op een rustige ondergrond */
+:root {
+  --bg: #eef0f3;
+  --panel: #ffffff;
+  --ink: #1d2533;
+  --ink-soft: #5b6677;
+  --line: #d4d9e1;
+  --navy: #2c384e;
+  --goud: #ddb743;
+  --goud-zacht: #faecc1;
+  --blauw: #2ba6cb;
+  --ok: #1f7a4d;
+  --waarschuwing: #9a5b00;
+  --waarschuwing-bg: #fdf2dc;
+  --fout: #a32b2b;
+  --fout-bg: #fbe9e9;
+  --display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --body: 'Source Sans 3', 'Segoe UI', Helvetica, Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161a21;
+    --panel: #1e242e;
+    --ink: #e7eaf0;
+    --ink-soft: #9aa5b5;
+    --line: #333c4a;
+    --navy: #8fa6cc;
+    --goud: #ddb743;
+    --goud-zacht: #3a3523;
+    --blauw: #58c0e0;
+    --ok: #5fcf96;
+    --waarschuwing: #e8b55e;
+    --waarschuwing-bg: #342b17;
+    --fout: #e88b8b;
+    --fout-bg: #38201f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161a21;
+  --panel: #1e242e;
+  --ink: #e7eaf0;
+  --ink-soft: #9aa5b5;
+  --line: #333c4a;
+  --navy: #8fa6cc;
+  --goud: #ddb743;
+  --goud-zacht: #3a3523;
+  --blauw: #58c0e0;
+  --ok: #5fcf96;
+  --waarschuwing: #e8b55e;
+  --waarschuwing-bg: #342b17;
+  --fout: #e88b8b;
+  --fout-bg: #38201f;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+
+.kop {
+  background: #2c384e;
+  color: #fff;
+  padding-block: 18px 16px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.kop-binnen { max-width: 1340px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: baseline; }
+.kop h1 { font-family: var(--display); font-weight: 600; font-size: 20px; margin: 0; letter-spacing: .01em; }
+.kop h1 b { color: var(--goud); font-weight: 700; }
+.kop p { margin: 0; color: #b9c4d6; font-size: 13.5px; }
+
+.werkbank {
+  max-width: 1340px; margin: 0 auto;
+  padding-block: 20px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start;
+}
+@media (max-width: 980px) { .werkbank { grid-template-columns: minmax(0, 1fr); } }
+
+.paneel { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; }
+.paneel > h2 {
+  font-family: var(--display); font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+  margin: 0; padding: 12px 16px; color: var(--ink-soft); border-bottom: 1px solid var(--line);
+}
+.paneel-body { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+
+fieldset { border: 0; border-top: 1px solid var(--line); margin: 0; padding: 16px 0 0; display: flex; flex-direction: column; gap: 12px; }
+fieldset:first-of-type { border-top: 0; padding-top: 0; }
+legend { font-family: var(--display); font-size: 13px; font-weight: 700; color: var(--ink); padding: 0 8px 0 0; }
+
+label { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink-soft); margin-bottom: 4px; letter-spacing: .02em; }
+input[type=text], input[type=number], input[type=email], textarea, select {
+  width: 100%; font-family: var(--body); font-size: 14.5px; color: var(--ink);
+  background: var(--bg); border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px;
+}
+textarea { resize: vertical; min-height: 68px; line-height: 1.55; }
+input:focus-visible, textarea:focus-visible, button:focus-visible, select:focus-visible {
+  outline: 2px solid var(--blauw); outline-offset: 1px;
+}
+.rij { display: flex; flex-wrap: wrap; gap: 12px; }
+.rij > * { flex: 1 1 140px; min-width: 0; }
+.hint { font-size: 12px; color: var(--ink-soft); margin: -2px 0 0; }
+
+.artikel { border: 1px solid var(--line); border-left: 3px solid var(--goud); border-radius: 3px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.artikel-kop { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.artikel-kop span { font-family: var(--display); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+
+button {
+  font-family: var(--display); font-size: 13.5px; font-weight: 600; cursor: pointer;
+  border: 1px solid var(--navy); background: var(--navy); color: #fff; padding: 8px 14px; border-radius: 3px;
+}
+button.licht { background: transparent; color: var(--ink); border-color: var(--line); }
+button.klein { font-size: 12px; padding: 4px 9px; }
+button:hover { filter: brightness(1.08); }
+.knoppen { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.check { display: flex; flex-direction: column; gap: 7px; }
+.melding { font-size: 13.5px; padding: 8px 11px; border-radius: 3px; border-left: 3px solid; }
+.melding.ok { color: var(--ok); border-color: var(--ok); background: transparent; padding-left: 11px; }
+.melding.warn { color: var(--waarschuwing); background: var(--waarschuwing-bg); border-color: var(--waarschuwing); }
+.melding.err { color: var(--fout); background: var(--fout-bg); border-color: var(--fout); }
+.melding b { font-weight: 600; }
+
+.preview-wrap { position: sticky; top: 16px; }
+iframe { width: 100%; height: 72vh; min-height: 420px; border: 0; background: #f9f9f9; display: block; }
+.pad { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 12.5px; color: var(--ink-soft); padding: 9px 16px; border-top: 1px solid var(--line); word-break: break-all; }
+
+.uitvoer textarea { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 11.5px; min-height: 180px; }
+.status { font-size: 13px; color: var(--ok); min-height: 18px; }
+details summary { cursor: pointer; font-family: var(--display); font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+details[open] summary { margin-bottom: 10px; }
+</style>
+
+<header class="kop">
+  <div class="kop-binnen">
+    <h1>Hypotheken<b>.Update</b> — nieuwsbriefgenerator</h1>
+    <p>Consumentennieuwsbrief samenstellen, controleren en exporteren</p>
+  </div>
+</header>
+
+<div class="werkbank">
+
+  <!-- LINKS: formulier -->
+  <form class="paneel" id="form" autocomplete="off">
+    <h2>Content</h2>
+    <div class="paneel-body">
+
+      <fieldset>
+        <legend>Editie</legend>
+        <div class="rij">
+          <div style="flex:0 1 110px"><label for="editie">Nummer</label><input type="number" id="editie" value="117" min="1"></div>
+          <div style="flex:0 1 110px"><label for="code">Code</label><input type="text" id="code" value="abc" maxlength="4"></div>
+          <div style="flex:2 1 220px"><label for="titel">Titel (browsertab)</label><input type="text" id="titel" value="Hypotheek update 117"></div>
+        </div>
+        <div><label for="header">Header-afbeelding</label><input type="text" id="header" value="../header-hypotheken-nieuwsbrief.jpg"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Intro</legend>
+        <div><label for="introKop">Kop</label><input type="text" id="introKop" value="Wat verandert er dit kwartaal voor jouw hypotheek?"></div>
+        <div>
+          <label for="introTekst">Alinea's</label>
+          <textarea id="introTekst" rows="7">Het begin van een nieuw jaar is een goed moment om je hypotheek er even bij te pakken. Verandert er iets in je inkomen, je gezin of je woonwensen, dan verandert vaak ook wat er financieel mogelijk is.
+
+In deze nieuwsbrief zetten we drie onderwerpen voor je op een rij. Wil je weten wat dit voor jouw situatie betekent? Plan gerust een gesprek met ons in, we denken graag met je mee.</textarea>
+          <p class="hint">Een lege regel begint een nieuwe alinea. Toegestane opmaak: &lt;strong&gt;, &lt;em&gt;, &lt;br /&gt;.</p>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Hoofdartikel</legend>
+        <div class="artikel">
+          <div><label for="hKop">Kop</label><input type="text" id="hKop" value="Je hypotheek is geregeld, maar niet voor altijd"></div>
+          <div><label for="hTekst">Korte tekst</label><textarea id="hTekst" rows="3">Je rente staat meestal niet de hele looptijd vast, maar voor een afgesproken periode. Bijvoorbeeld vijf, tien of twintig jaar.</textarea></div>
+          <div class="rij">
+            <div><label for="hLink">Link naar artikel</label><input type="text" id="hLink" value="https://hypotheken-update.nl/?p=0000"></div>
+            <div><label for="hImg">Afbeelding (200×133)</label><input type="text" id="hImg" value="foto's/img1.jpg"></div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Teasers</legend>
+        <div id="teasers" style="display:flex; flex-direction:column; gap:12px"></div>
+        <div class="knoppen"><button type="button" class="licht klein" id="teaserToevoegen">+ Teaser toevoegen</button></div>
+        <p class="hint">De standaardeditie heeft er drie. Afbeeldingen 212×141.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Afsluiting</legend>
+        <div class="rij">
+          <div><label for="ctaVoor">Tekst vóór de link</label><input type="text" id="ctaVoor" value="Meer weten over uw persoonlijke situatie?"></div>
+          <div><label for="ctaLink">Linktekst</label><input type="text" id="ctaLink" value="Neem dan contact met ons op"></div>
+        </div>
+        <div class="rij">
+          <div><label for="ctaMail">E-mailadres adviseur</label><input type="email" id="ctaMail" value="info@voorbeeldadvies.nl"></div>
+          <div><label for="ctaNa">Tekst ná de link</label><input type="text" id="ctaNa" value=", zodat wij u van een advies op maat kunnen voorzien."></div>
+        </div>
+        <div><label for="afmeld">Afmeldlink</label><input type="text" id="afmeld" value="https://hypotheken-update.nl/afmelden"></div>
+        <div><label for="disclaimer">Disclaimer</label><textarea id="disclaimer" rows="3">Wij hebben de Hypotheken Update met veel zorg samengesteld. Wij houden ons echter niet aansprakelijk voor schade die is ontstaan als gevolg van onjuistheid of onvolledigheid van de verstrekte informatie en sluiten iedere aansprakelijkheid daarvoor uit.</textarea></div>
+      </fieldset>
+
+    </div>
+  </form>
+
+  <!-- RECHTS: preview, controle, uitvoer -->
+  <div class="preview-wrap" style="display:flex; flex-direction:column; gap:20px">
+
+    <div class="paneel">
+      <h2>Preview</h2>
+      <iframe id="preview" title="Preview van de nieuwsbrief"></iframe>
+      <div class="pad" id="padTekst"></div>
+    </div>
+
+    <div class="paneel">
+      <h2>Controle</h2>
+      <div class="paneel-body"><div class="check" id="check"></div></div>
+    </div>
+
+    <div class="paneel uitvoer">
+      <h2>Uitvoer</h2>
+      <div class="paneel-body">
+        <div class="knoppen">
+          <button type="button" id="kopieerHtml">HTML kopiëren</button>
+          <button type="button" class="licht" id="kopieerJson">JSON kopiëren</button>
+          <button type="button" class="licht" id="laadJson">JSON laden</button>
+        </div>
+        <div class="status" id="status"></div>
+        <details>
+          <summary>Code tonen</summary>
+          <div style="display:flex; flex-direction:column; gap:8px">
+            <div class="rij" style="gap:8px">
+              <select id="codeSoort" style="flex:0 1 200px">
+                <option value="html">index.html</option>
+                <option value="json">contentbestand (JSON)</option>
+              </select>
+            </div>
+            <textarea id="codeVeld" spellcheck="false" aria-label="Gegenereerde code"></textarea>
+            <p class="hint">Plak hier een JSON-contentbestand en klik op “JSON laden” om een bestaande editie terug te halen.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var TEASER_START = [
+    {
+      kop: "Je kind helpen met een schenking voor een huis",
+      tekst: "Wil je je kind een steuntje in de rug geven bij het kopen van een eerste huis? Dan ben je niet de enige.",
+      link: "https://hypotheken-update.nl/?p=0000",
+      afbeelding: "foto's/img2.jpg"
+    },
+    {
+      kop: "Let op de nieuwe NHG-grens",
+      tekst: "De grens voor de Nationale Hypotheek Garantie gaat omhoog. Voor een deel van de kopers is dat het verschil tussen wel en geen NHG.",
+      link: "https://hypotheken-update.nl/?p=0000",
+      afbeelding: "foto's/img3.jpg"
+    },
+    {
+      kop: "Weet jij wat je straks aan pensioen krijgt?",
+      tekst: "Weet jij hoeveel jouw werkgever elke maand aan pensioen inlegt?",
+      link: "https://hypotheken-update.nl/?p=0000",
+      afbeelding: "foto's/img4.jpg"
+    }
+  ];
+
+  var teasers = JSON.parse(JSON.stringify(TEASER_START));
+
+  function $(id) { return document.getElementById(id); }
+
+  function esc(value) {
+    var out = String(value == null ? "" : value)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    ["strong", "em", "b", "i"].forEach(function (t) {
+      out = out.split("&lt;" + t + "&gt;").join("<" + t + ">");
+      out = out.split("&lt;/" + t + "&gt;").join("</" + t + ">");
+    });
+    out = out.split("&lt;br /&gt;").join("<br />").split("&lt;br&gt;").join("<br />");
+    return out;
+  }
+
+  function escAttr(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  /* ---------- teaservelden ---------- */
+
+  function tekenTeasers() {
+    var houder = $("teasers");
+    houder.textContent = "";
+    teasers.forEach(function (t, i) {
+      var blok = document.createElement("div");
+      blok.className = "artikel";
+      blok.innerHTML =
+        '<div class="artikel-kop"><span>Teaser ' + (i + 1) + '</span>' +
+        '<button type="button" class="licht klein" data-verwijder="' + i + '">Verwijderen</button></div>' +
+        '<div><label for="t' + i + 'k">Kop</label><input type="text" id="t' + i + 'k" data-veld="kop" data-i="' + i + '" value="' + escAttr(t.kop) + '"></div>' +
+        '<div><label for="t' + i + 't">Korte tekst</label><textarea id="t' + i + 't" rows="2" data-veld="tekst" data-i="' + i + '">' + esc(t.tekst) + '</textarea></div>' +
+        '<div class="rij">' +
+        '<div><label for="t' + i + 'l">Link</label><input type="text" id="t' + i + 'l" data-veld="link" data-i="' + i + '" value="' + escAttr(t.link) + '"></div>' +
+        '<div><label for="t' + i + 'i">Afbeelding</label><input type="text" id="t' + i + 'i" data-veld="afbeelding" data-i="' + i + '" value="' + escAttr(t.afbeelding) + '"></div>' +
+        '</div>';
+      houder.appendChild(blok);
+    });
+  }
+
+  document.addEventListener("input", function (e) {
+    var veld = e.target.getAttribute("data-veld");
+    if (veld) {
+      teasers[Number(e.target.getAttribute("data-i"))][veld] = e.target.value;
+    }
+    ververs();
+  });
+
+  document.addEventListener("click", function (e) {
+    var weg = e.target.getAttribute("data-verwijder");
+    if (weg !== null && weg !== undefined) {
+      teasers.splice(Number(weg), 1);
+      tekenTeasers();
+      ververs();
+    }
+  });
+
+  $("teaserToevoegen").addEventListener("click", function () {
+    teasers.push({ kop: "", tekst: "", link: "", afbeelding: "foto's/img" + (teasers.length + 2) + ".jpg" });
+    tekenTeasers();
+    ververs();
+  });
+
+  /* ---------- gegevens verzamelen ---------- */
+
+  function lees() {
+    return {
+      editie: Number($("editie").value) || 0,
+      code: $("code").value.trim(),
+      titel: $("titel").value,
+      header_src: $("header").value,
+      intro: {
+        kop: $("introKop").value,
+        alineas: $("introTekst").value.split(/\n\s*\n/).map(function (a) { return a.trim(); }).filter(Boolean)
+      },
+      hoofdartikel: {
+        kop: $("hKop").value, tekst: $("hTekst").value,
+        link: $("hLink").value, afbeelding: $("hImg").value
+      },
+      teasers: teasers,
+      cta: {
+        voor: $("ctaVoor").value, linktekst: $("ctaLink").value,
+        mail: $("ctaMail").value, na: $("ctaNa").value
+      },
+      afmeld_link: $("afmeld").value,
+      disclaimer: $("disclaimer").value
+    };
+  }
+
+  /* ---------- e-mail-HTML ---------- */
+
+  var STIJL = [
+    'body { margin:0; padding:0; -webkit-text-size-adjust:100%; }',
+    'img { border:0; outline:none; text-decoration:none; display:block; }',
+    'table { border-collapse:collapse !important; }',
+    'a { text-decoration:none; }',
+    'h1 { margin:0 0 14px 0; font-family:Helvetica,Arial,sans-serif; font-size:28px; line-height:36px; font-weight:normal; color:#2c384e; text-transform:uppercase; }',
+    'h2 { margin:0 0 12px 0; font-family:Helvetica,Arial,sans-serif; font-size:22px; line-height:29px; font-weight:normal; color:#2c384e; text-transform:uppercase; }',
+    'p { margin:0 0 14px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; line-height:21px; color:#333333; }',
+    '@media only screen and (max-width:700px) {',
+    '  .container { width:100% !important; }',
+    '  .stack { display:block !important; width:100% !important; max-width:100% !important; }',
+    '  .stack img { width:100% !important; height:auto !important; }',
+    '  .pad { padding-left:18px !important; padding-right:18px !important; }',
+    '  h1 { font-size:23px !important; line-height:30px !important; }',
+    '  h2 { font-size:19px !important; line-height:25px !important; }',
+    '}'
+  ].join("\n  ");
+
+  function teaserHtml(t) {
+    return [
+      '    <tr><td class="pad" style="padding:20px 30px 0 30px;">',
+      '      <table width="100%" cellpadding="0" cellspacing="0" border="0">',
+      '        <tr>',
+      '          <td class="stack" valign="top" width="212" style="width:212px; padding:0 20px 0 0;">',
+      '            <img src="' + escAttr(t.afbeelding) + '" width="212" alt="" style="width:212px; max-width:212px; height:auto; display:block;" />',
+      '          </td>',
+      '          <td class="stack" valign="top">',
+      '            <p style="margin:0 0 10px 0; font-family:Arial,Helvetica,sans-serif; font-size:20px; line-height:26px; color:#333333;"><strong>' + esc(t.kop) + '</strong></p>',
+      '            <p style="margin:0 0 8px 0;">' + esc(t.tekst) + '</p>',
+      '            <p style="margin:0;"><a href="' + escAttr(t.link) + '" style="color:#3aaee0;"><strong>Lees verder &gt;&gt;</strong></a></p>',
+      '          </td>',
+      '        </tr>',
+      '      </table>',
+      '    </td></tr>'
+    ].join("\n");
+  }
+
+  function body(d) {
+    var intro = d.intro.alineas.map(function (a) { return '          <p>' + esc(a) + '</p>'; }).join("\n");
+    return [
+      '<table class="body" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f9f9f9;">',
+      '<tr><td align="center" style="padding:0;">',
+      '',
+      '  <table class="container" width="700" cellpadding="0" cellspacing="0" border="0" style="width:700px; max-width:700px; background-color:#ffffff;">',
+      '',
+      '    <tr><td align="center" style="padding:0; line-height:0;">',
+      '      <img src="' + escAttr(d.header_src) + '" width="700" alt="Hypotheken Update" style="width:100%; max-width:700px; height:auto; display:block;" />',
+      '    </td></tr>',
+      '',
+      '    <tr><td style="padding:0;">',
+      '      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#faecc1;">',
+      '        <tr><td class="pad" style="padding:28px 30px 16px 30px;">',
+      '          <h1>' + esc(d.intro.kop) + '</h1>',
+      intro,
+      '        </td></tr>',
+      '      </table>',
+      '    </td></tr>',
+      '',
+      '    <tr><td class="pad" style="padding:30px 30px 10px 30px;">',
+      '      <table width="100%" cellpadding="0" cellspacing="0" border="0">',
+      '        <tr>',
+      '          <td class="stack" valign="top" width="370" style="width:370px; padding:0 20px 0 0;">',
+      '            <h2>' + esc(d.hoofdartikel.kop) + '</h2>',
+      '            <p>' + esc(d.hoofdartikel.tekst) + '</p>',
+      '            <table cellpadding="0" cellspacing="0" border="0" style="margin-top:14px;">',
+      '              <tr><td align="center" bgcolor="#ddb743" style="background-color:#ddb743; padding:11px 26px;">',
+      '                <a href="' + escAttr(d.hoofdartikel.link) + '" style="font-family:Helvetica,Arial,sans-serif; font-size:16px; color:#2c384e; display:inline-block;">Lees verder</a>',
+      '              </td></tr>',
+      '            </table>',
+      '          </td>',
+      '          <td class="stack" valign="top" width="200" style="width:200px;">',
+      '            <img src="' + escAttr(d.hoofdartikel.afbeelding) + '" width="200" alt="" style="width:200px; max-width:200px; height:auto; display:block;" />',
+      '          </td>',
+      '        </tr>',
+      '      </table>',
+      '    </td></tr>',
+      '',
+      d.teasers.map(teaserHtml).join("\n"),
+      '',
+      '    <tr><td class="pad" style="padding:24px 30px 6px 30px; border-top:1px solid #ddb743;">',
+      '      <p style="margin:0;">' + esc(d.cta.voor) + ' <a href="mailto:' + escAttr(d.cta.mail) + '" style="color:#2ba6cb;">' + esc(d.cta.linktekst) + '</a>' + esc(d.cta.na) + '</p>',
+      '    </td></tr>',
+      '',
+      '    <tr><td class="pad" style="padding:26px 30px 24px 30px;">',
+      '      <table width="100%" cellpadding="0" cellspacing="0" border="0">',
+      '        <tr>',
+      '          <td class="stack" valign="top" width="55%" style="width:55%;">',
+      '            <p style="font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:16px; color:#8d8d8d; margin:0;">',
+      '              <span style="text-decoration:underline;">Disclaimer</span><br />',
+      '              ' + esc(d.disclaimer),
+      '            </p>',
+      '          </td>',
+      '          <td class="stack" valign="top" width="45%" align="right" style="width:45%;">',
+      '            <p style="font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:16px; color:#8d8d8d; margin:0; text-align:right;">',
+      '              Ingeschreven in het register Financieel Dienstverlener (AFM)<br /><br />',
+      '              Aangesloten bij KiFiD',
+      '            </p>',
+      '          </td>',
+      '        </tr>',
+      '      </table>',
+      '    </td></tr>',
+      '',
+      '  </table>',
+      '',
+      '  <table class="container" width="700" cellpadding="0" cellspacing="0" border="0" style="width:700px; max-width:700px;">',
+      '    <tr><td align="center" style="padding:18px 20px 30px 20px;">',
+      '      <p style="margin:0; font-family:Arial,Helvetica,sans-serif; font-size:12px; color:#00588c; text-align:center;">',
+      '        <a href="' + escAttr(d.afmeld_link) + '" style="color:#2ba6cb;">Afmelden voor de nieuwskrant</a>',
+      '      </p>',
+      '    </td></tr>',
+      '  </table>',
+      '',
+      '</td></tr>',
+      '</table>'
+    ].join("\n");
+  }
+
+  function volledigeHtml(d) {
+    var H = "head";
+    return [
+      '<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">',
+      '<html xmlns="http://www.w3.org/1999/xhtml">',
+      '<' + H + '>',
+      '<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />',
+      '<meta name="viewport" content="width=device-width, initial-scale=1.0" />',
+      '<title>' + esc(d.titel) + '</title>',
+      '<style type="text/css">',
+      '  ' + STIJL,
+      '</style>',
+      '</' + H + '>',
+      '<body style="margin:0; padding:0; background-color:#f9f9f9;">',
+      '',
+      body(d),
+      '',
+      '</body>',
+      '</html>'
+    ].join("\n");
+  }
+
+  /* ---------- controle ---------- */
+
+  var GARANTIEWOORDEN = [
+    "gegarandeerd", "garantie op", "altijd voordeliger", "zeker weten", "risicoloos",
+    "gratis advies", "100%", "beste rente", "goedkoopste", "zonder risico", "verzekerd van"
+  ];
+
+  function controleer(d) {
+    var m = [];
+
+    if (!d.code || !/^[a-z]{2,4}$/.test(d.code)) {
+      m.push(["err", "Editiecode", "Vul een code van twee tot vier kleine letters in; die bepaalt de mapnaam."]);
+    }
+    if (d.teasers.length !== 3) {
+      m.push(["warn", "Aantal teasers", d.teasers.length + " in plaats van de gebruikelijke 3."]);
+    }
+
+    var zonderLink = [];
+    [d.hoofdartikel].concat(d.teasers).forEach(function (a) {
+      var l = String(a.link || "");
+      if (!l.trim() || /\?p=0+$/.test(l)) { zonderLink.push(a.kop || "(zonder kop)"); }
+    });
+    if (zonderLink.length) {
+      m.push(["err", "Artikellink ontbreekt", zonderLink.join(" · ")]);
+    }
+
+    if (!/\S+@\S+\.\S+/.test(d.cta.mail)) {
+      m.push(["err", "E-mailadres adviseur", "Geen geldig adres ingevuld; de contactlink werkt dan niet."]);
+    }
+    if (!d.afmeld_link.trim() || d.afmeld_link.trim() === "#") {
+      m.push(["err", "Afmeldlink", "Een werkende afmeldlink is verplicht bij commerciële e-mail."]);
+    }
+    if (!d.disclaimer.trim()) {
+      m.push(["err", "Disclaimer", "De disclaimer hoort in elke editie te staan."]);
+    }
+
+    var tekst = JSON.stringify(d).toLowerCase();
+    var gevonden = GARANTIEWOORDEN.filter(function (w) { return tekst.indexOf(w) !== -1; });
+    if (gevonden.length) {
+      m.push(["warn", "AFM-signalering", "Mogelijke garantie- of superlatiefwoorden: " + gevonden.join(", ") + ". Laat dit redactioneel toetsen."]);
+    }
+
+    d.teasers.concat([d.hoofdartikel]).forEach(function (a) {
+      if ((a.tekst || "").length > 220) {
+        m.push(["warn", "Lange teasertekst", "“" + (a.kop || "?").slice(0, 40) + "” is " + a.tekst.length + " tekens; onder 220 leest prettiger."]);
+      }
+    });
+
+    if (!d.intro.alineas.length) {
+      m.push(["warn", "Intro leeg", "Zonder introtekst opent de nieuwsbrief met een kop zonder context."]);
+    }
+
+    return m;
+  }
+
+  function tekenControle(m) {
+    var houder = $("check");
+    houder.textContent = "";
+    if (!m.length) {
+      var ok = document.createElement("div");
+      ok.className = "melding ok";
+      ok.textContent = "Alle controles in orde. De redactionele AFM-toets blijft mensenwerk.";
+      houder.appendChild(ok);
+      return;
+    }
+    m.forEach(function (r) {
+      var el = document.createElement("div");
+      el.className = "melding " + (r[0] === "err" ? "err" : "warn");
+      el.innerHTML = "<b>" + esc(r[1]) + "</b> — " + esc(r[2]);
+      houder.appendChild(el);
+    });
+  }
+
+  /* ---------- verversen ---------- */
+
+  var huidig = { html: "", json: "" };
+
+  function ververs() {
+    var d = lees();
+    huidig.html = volledigeHtml(d);
+    huidig.json = JSON.stringify(d, null, 2);
+
+    $("preview").srcdoc = '<style>' + STIJL + '</style>' + body(d);
+    $("padTekst").textContent = "hypnwkr/" + (d.editie || "000") + "_" + (d.code || "xxx") + "/index.html";
+
+    tekenControle(controleer(d));
+
+    var soort = $("codeSoort").value;
+    if (document.activeElement !== $("codeVeld")) {
+      $("codeVeld").value = soort === "json" ? huidig.json : huidig.html;
+    }
+  }
+
+  /* ---------- knoppen ---------- */
+
+  function melden(tekst) {
+    $("status").textContent = tekst;
+    setTimeout(function () { $("status").textContent = ""; }, 3500);
+  }
+
+  function kopieer(tekst, label) {
+    try {
+      navigator.clipboard.writeText(tekst).then(
+        function () { melden(label + " gekopieerd naar het klembord."); },
+        function () { toonVoorSelectie(tekst, label); }
+      );
+    } catch (e) {
+      toonVoorSelectie(tekst, label);
+    }
+  }
+
+  function toonVoorSelectie(tekst, label) {
+    $("codeVeld").closest("details").open = true;
+    $("codeVeld").value = tekst;
+    $("codeVeld").focus();
+    $("codeVeld").select();
+    melden("Kopiëren lukte niet; de " + label + " staat geselecteerd in het codeveld.");
+  }
+
+  $("kopieerHtml").addEventListener("click", function () { ververs(); kopieer(huidig.html, "HTML"); });
+  $("kopieerJson").addEventListener("click", function () { ververs(); kopieer(huidig.json, "JSON"); });
+
+  $("codeSoort").addEventListener("change", ververs);
+
+  $("laadJson").addEventListener("click", function () {
+    var ruw = $("codeVeld").value.trim();
+    if (!ruw) { melden("Plak eerst een JSON-contentbestand in het codeveld."); return; }
+    var d;
+    try { d = JSON.parse(ruw); } catch (e) { melden("Dat is geen geldige JSON."); return; }
+    try {
+      $("editie").value = d.editie || "";
+      $("code").value = d.code || "";
+      $("titel").value = d.titel || "";
+      $("header").value = d.header_src || "../header-hypotheken-nieuwsbrief.jpg";
+      $("introKop").value = (d.intro && d.intro.kop) || "";
+      var al = (d.intro && d.intro.alineas) || [];
+      $("introTekst").value = Array.isArray(al) ? al.join("\n\n") : String(al);
+      var h = d.hoofdartikel || {};
+      $("hKop").value = h.kop || ""; $("hTekst").value = h.tekst || "";
+      $("hLink").value = h.link || ""; $("hImg").value = h.afbeelding || "";
+      teasers = Array.isArray(d.teasers) ? d.teasers.slice() : [];
+      var c = d.cta || {};
+      $("ctaVoor").value = c.voor || ""; $("ctaLink").value = c.linktekst || "";
+      $("ctaMail").value = c.mail || ""; $("ctaNa").value = c.na || "";
+      $("afmeld").value = d.afmeld_link || "";
+      $("disclaimer").value = d.disclaimer || "";
+      tekenTeasers();
+      ververs();
+      melden("Editie " + (d.editie || "") + " geladen.");
+    } catch (e) {
+      melden("Laden mislukt: het bestand mist verwachte velden.");
+    }
+  });
+
+  $("form").addEventListener("input", ververs);
+  $("form").addEventListener("submit", function (e) { e.preventDefault(); });
+
+  tekenTeasers();
+  ververs();
+})();
+</script>

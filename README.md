@@ -75,3 +75,19 @@ Dat is een hulpmiddel, geen goedkeuring: de redactionele AFM-toets blijft
 mensenwerk. De vaste disclaimer, de AFM-registratievermelding, de
 KiFiD-aansluiting en de afmeldlink staan in de template en moeten in elke
 editie blijven staan.
+
+## Nieuwsbrieftool (browser)
+
+`tool/nieuwsbrief-generator.html` is een standalone HTML-bestand: openen in een
+browser, geen installatie of build-step nodig. Je vult de editie in, ziet links
+het formulier en rechts een live preview, en kopieert daarna de volledige
+`index.html` of het JSON-contentbestand voor `build.py`.
+
+De tool controleert tijdens het typen op ontbrekende artikellinks, een
+ongeldig e-mailadres, een ontbrekende afmeldlink of disclaimer, te lange
+teaserteksten en mogelijke garantie- en superlatiefwoorden.
+
+De tool slaat niets op (geen localStorage): wat je invult is weg bij het
+sluiten van het tabblad. Bewaar een editie door het JSON te kopiëren en als
+`edities/<nr>_<code>.json` in deze repo te zetten. Met "JSON laden" haal je
+een bestaande editie weer terug in het formulier.
