@@ -312,14 +312,6 @@ Weet jij wat je straks aan pensioen krijgt?</textarea>
   function achtergrond(ctx, w, h, bandHoogte) {
     ctx.fillStyle = NAVY;
     ctx.fillRect(0, 0, w, h);
-    ctx.save();
-    ctx.globalAlpha = 0.045;
-    ctx.fillStyle = WIT;
-    ctx.translate(w / 2, h / 2);
-    ctx.rotate(-28 * Math.PI / 180);
-    var d = Math.max(w, h) * 1.6;
-    for (var x = -d; x < d; x += w / 22) { ctx.fillRect(x, -d, w / 60, d * 2); }
-    ctx.restore();
     if (bandHoogte) {
       ctx.fillStyle = NAVY_DONKER;
       ctx.fillRect(0, h - bandHoogte, w, bandHoogte);
