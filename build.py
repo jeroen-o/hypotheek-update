@@ -143,43 +143,39 @@ KANALEN = {
 }
 
 
-def deel_knop(sleutel, href) -> str:
-    kan = KANALEN[sleutel]
-    vul = kan["vul"] or "#ffffff"
-    icoon = (f'<img src="{ICOON}{sleutel}@2x.png" width="16" height="16" alt="" '
-             'style="width:16px; height:16px; display:inline-block; border:0; '
-             'vertical-align:-3px; margin-right:7px;" />') if GEBRUIK_ICONEN else ""
-    return (f'<td style="padding:0 8px 0 0;">'
-            '<table cellpadding="0" cellspacing="0" border="0"><tr>'
-            f'<td align="center" bgcolor="{vul}" style="background-color:{vul}; '
-            f'border:1px solid {kan["rand"]}; border-radius:17px; padding:7px 15px;">'
-            f'<a href="{href}" style="font-family:Arial,Helvetica,sans-serif; font-size:12.5px; '
-            f'font-weight:bold; color:{kan["tekst"]}; display:inline-block; line-height:1.3; '
-            f'white-space:nowrap;">{icoon}{esc(kan["naam"])}</a></td></tr></table></td>')
+def deel_knop(sleutel, href, naam) -> str:
+    return (f'<td style="padding:0 7px 0 0;">'
+            f'<a href="{href}" title="Delen via {attr(naam)}">'
+            f'<img src="{ICOON}{sleutel}@2x.png" width="26" height="26" alt="{attr(naam)}" '
+            'style="width:26px; height:26px; display:block; border:0;" /></a></td>')
 
 
 def deel_regel(artikel, data, pal) -> str:
     aan = data.get("delen") or {}
-    if not any(aan.get(k) for k in ("whatsapp", "linkedin", "facebook", "email")):
-        return ""
+    k = data.get("kantoor") or {}
     url = str(artikel.get("link", ""))
     kop = str(artikel.get("kop", ""))
-    u, k = quote(url, safe=""), quote(kop, safe="")
+    u, kenc = quote(url, safe=""), quote(kop, safe="")
     kplus = quote(f"{kop} {url}", safe="")
 
     cellen = ""
     if aan.get("whatsapp"):
-        cellen += deel_knop("whatsapp", f"https://wa.me/?text={kplus}")
+        cellen += deel_knop("whatsapp", f"https://wa.me/?text={kplus}", "WhatsApp")
     if aan.get("linkedin"):
-        cellen += deel_knop("linkedin", f"https://www.linkedin.com/sharing/share-offsite/?url={u}")
+        cellen += deel_knop("linkedin", f"https://www.linkedin.com/sharing/share-offsite/?url={u}", "LinkedIn")
     if aan.get("facebook"):
-        cellen += deel_knop("facebook", f"https://www.facebook.com/sharer/sharer.php?u={u}")
+        cellen += deel_knop("facebook", f"https://www.facebook.com/sharer/sharer.php?u={u}", "Facebook")
+    if aan.get("instagram") and k.get("instagram"):
+        cellen += deel_knop("instagram", attr(k["instagram"]), "Instagram")
     if aan.get("email"):
-        cellen += deel_knop("email", f"mailto:?subject={k}&amp;body={u}")
+        cellen += deel_knop("email", f"mailto:?subject={kenc}&amp;body={u}", "E-mail")
+
+    if not cellen:
+        return ""
 
     return ('<table cellpadding="0" cellspacing="0" border="0" style="margin-top:14px;"><tr>'
             '<td style="padding:0 10px 0 0; font-family:Arial,Helvetica,sans-serif; font-size:12.5px; '
-            'font-weight:bold; color:#2c384e; white-space:nowrap;">Deel dit artikel</td>'
+            'font-weight:bold; color:#2c384e; white-space:nowrap;">Delen</td>'
             + cellen + "</tr></table>")
 
 

@@ -169,6 +169,7 @@ details[open] summary { margin-bottom: 10px; }
           <div><label for="kKifid">KiFiD-aansluitnummer</label><input type="text" id="kKifid" value=""></div>
         </div>
         <p class="hint">Deze nummers komen in de voettekst van elke editie te staan. Laat een veld leeg om het weg te laten; "op aanvraag" invullen mag ook.</p>
+        <div><label for="kInsta">Instagram (URL van je profiel)</label><input type="text" id="kInsta" value=""></div>
         <div><label for="kLogo">Logo (volledige URL)</label><input type="text" id="kLogo" value="https://jeroen-o.github.io/hypotheek-update/assets/logo-voorbeeld-hypotheekadvies.png"></div>
         <p class="hint">Het kantoorlogo verschijnt onder de header en wordt maximaal 180&nbsp;px breed getoond. Laat leeg om alleen de kantoornaam te tonen.</p>
         <div class="rij" style="align-items:flex-end">
@@ -229,7 +230,8 @@ In deze nieuwsbrief zetten we drie onderwerpen voor je op een rij. Wil je weten 
           <span class="vinkje"><input type="checkbox" id="dWhatsapp" checked><label for="dWhatsapp">WhatsApp</label></span>
           <span class="vinkje"><input type="checkbox" id="dLinkedin" checked><label for="dLinkedin">LinkedIn</label></span>
           <span class="vinkje"><input type="checkbox" id="dFacebook" checked><label for="dFacebook">Facebook</label></span>
-          <span class="vinkje"><input type="checkbox" id="dMail"><label for="dMail">E-mail</label></span>
+          <span class="vinkje"><input type="checkbox" id="dInsta" checked><label for="dInsta">Instagram</label></span>
+          <span class="vinkje"><input type="checkbox" id="dMail" checked><label for="dMail">E-mail</label></span>
         </div>
         <p class="hint">Onder elk artikel komt een deelregel. De links openen het deelvenster van het netwerk met de artikelkop en -link.</p>
       </fieldset>
@@ -417,7 +419,8 @@ In deze nieuwsbrief zetten we drie onderwerpen voor je op een rij. Wil je weten 
         naam: $("kNaam").value, adres: $("kAdres").value, postcode: $("kPostcode").value,
         plaats: $("kPlaats").value, telefoon: $("kTel").value, email: $("kMail").value,
         website: $("kWeb").value, logo: $("kLogo").value,
-        afm: $("kAfm").value.trim(), kvk: $("kKvk").value.trim(), kifid: $("kKifid").value.trim()
+        afm: $("kAfm").value.trim(), kvk: $("kKvk").value.trim(), kifid: $("kKifid").value.trim(),
+        instagram: $("kInsta").value.trim()
       },
       kleuren: { primair: $("cPrimairT").value.trim(), accent: $("cAccentT").value.trim() },
       intro: {
@@ -428,7 +431,7 @@ In deze nieuwsbrief zetten we drie onderwerpen voor je op een rij. Wil je weten 
       teasers: teasers,
       delen: {
         whatsapp: $("dWhatsapp").checked, linkedin: $("dLinkedin").checked,
-        facebook: $("dFacebook").checked, email: $("dMail").checked
+        facebook: $("dFacebook").checked, email: $("dMail").checked, instagram: $("dInsta").checked
       },
       cta: { voor: $("ctaVoor").value, linktekst: $("ctaLink").value, na: $("ctaNa").value },
       afmeld_link: $("afmeld").value,
@@ -556,41 +559,34 @@ In deze nieuwsbrief zetten we drie onderwerpen voor je op een rij. Wil je weten 
     email:    { naam: "E-mail",   vul: "", tekst: "#2c384e", rand: "#d4d9e1" }
   };
 
-  function deelKnop(sleutel, href) {
-    var kan = KANALEN[sleutel];
-    var vul = kan.vul || "#ffffff";
-    var icoon = gebruikIconen
-      ? '<img src="' + ICOON + sleutel + '@2x.png" width="16" height="16" alt="" ' +
-        'style="width:16px; height:16px; display:inline-block; border:0; vertical-align:-3px; margin-right:7px;" />'
-      : "";
-    return '<td style="padding:0 8px 0 0;">' +
-      '<table cellpadding="0" cellspacing="0" border="0"><tr>' +
-      '<td align="center" bgcolor="' + vul + '" style="background-color:' + vul +
-      '; border:1px solid ' + kan.rand + '; border-radius:17px; padding:7px 15px;">' +
-      '<a href="' + href + '" style="font-family:Arial,Helvetica,sans-serif; font-size:12.5px; ' +
-      'font-weight:bold; color:' + kan.tekst + '; display:inline-block; line-height:1.3; white-space:nowrap;">' +
-      icoon + esc(kan.naam) + '</a></td></tr></table></td>';
+  function deelKnop(sleutel, href, naam) {
+    return '<td style="padding:0 7px 0 0;">' +
+      '<a href="' + href + '" title="Delen via ' + escAttr(naam) + '">' +
+      '<img src="' + ICOON + sleutel + '@2x.png" width="26" height="26" alt="' + escAttr(naam) + '" ' +
+      'style="width:26px; height:26px; display:block; border:0;" /></a></td>';
   }
 
   function deelRegel(artikel, d, pal) {
     var aan = d.delen;
-    if (!aan.whatsapp && !aan.linkedin && !aan.facebook && !aan.email) { return ""; }
-
+    var k = d.kantoor || {};
     var url = String(artikel.link || "");
     var kop = String(artikel.kop || "");
     var u = encodeURIComponent(url);
-    var k = encodeURIComponent(kop);
+    var kEnc = encodeURIComponent(kop);
     var kplus = encodeURIComponent(kop + " " + url);
 
     var cellen = "";
-    if (aan.whatsapp) { cellen += deelKnop("whatsapp", "https://wa.me/?text=" + kplus); }
-    if (aan.linkedin) { cellen += deelKnop("linkedin", "https://www.linkedin.com/sharing/share-offsite/?url=" + u); }
-    if (aan.facebook) { cellen += deelKnop("facebook", "https://www.facebook.com/sharer/sharer.php?u=" + u); }
-    if (aan.email) { cellen += deelKnop("email", "mailto:?subject=" + k + "&amp;body=" + u); }
+    if (aan.whatsapp) { cellen += deelKnop("whatsapp", "https://wa.me/?text=" + kplus, "WhatsApp"); }
+    if (aan.linkedin) { cellen += deelKnop("linkedin", "https://www.linkedin.com/sharing/share-offsite/?url=" + u, "LinkedIn"); }
+    if (aan.facebook) { cellen += deelKnop("facebook", "https://www.facebook.com/sharer/sharer.php?u=" + u, "Facebook"); }
+    if (aan.instagram && k.instagram) { cellen += deelKnop("instagram", escAttr(k.instagram), "Instagram"); }
+    if (aan.email) { cellen += deelKnop("email", "mailto:?subject=" + kEnc + "&amp;body=" + u, "E-mail"); }
+
+    if (!cellen) { return ""; }
 
     return '<table cellpadding="0" cellspacing="0" border="0" style="margin-top:14px;"><tr>' +
       '<td style="padding:0 10px 0 0; font-family:Arial,Helvetica,sans-serif; font-size:12.5px; ' +
-      'font-weight:bold; color:#2c384e; white-space:nowrap;">Deel dit artikel</td>' +
+      'font-weight:bold; color:#2c384e; white-space:nowrap;">Delen</td>' +
       cellen + '</tr></table>';
   }
 
@@ -1030,6 +1026,7 @@ In deze nieuwsbrief zetten we drie onderwerpen voor je op een rij. Wil je weten 
     $("kTel").value = k.telefoon || ""; $("kMail").value = k.email || "";
     $("kWeb").value = k.website || ""; $("kLogo").value = k.logo || "";
     $("kAfm").value = k.afm || ""; $("kKvk").value = k.kvk || ""; $("kKifid").value = k.kifid || "";
+    $("kInsta").value = k.instagram || "";
   }
 
   $("kantoorLaad").addEventListener("click", function () {
@@ -1060,6 +1057,7 @@ In deze nieuwsbrief zetten we drie onderwerpen voor je op een rij. Wil je weten 
       var del = d.delen || {};
       $("dWhatsapp").checked = !!del.whatsapp; $("dLinkedin").checked = !!del.linkedin;
       $("dFacebook").checked = !!del.facebook; $("dMail").checked = !!del.email;
+      $("dInsta").checked = !!del.instagram;
       var c = d.cta || {};
       $("ctaVoor").value = c.voor || ""; $("ctaLink").value = c.linktekst || ""; $("ctaNa").value = c.na || "";
       $("afmeld").value = d.afmeld_link || "";

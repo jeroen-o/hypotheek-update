@@ -14,7 +14,8 @@
     "logo": "https://jeroen-o.github.io/hypotheek-update/assets/logo-voorbeeld-hypotheekadvies.png",
     "afm": "12345678",
     "kvk": "87654321",
-    "kifid": ""
+    "kifid": "",
+    "instagram": ""
   },
   "intro": {
     "kop": "Een financiële blik op jouw woonplannen",
@@ -54,7 +55,8 @@
     "whatsapp": true,
     "linkedin": true,
     "facebook": true,
-    "email": false
+    "email": true,
+    "instagram": false
   },
   "cta": {
     "voor": "Meer weten over uw persoonlijke situatie?",

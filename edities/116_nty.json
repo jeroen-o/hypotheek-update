@@ -48,6 +48,11 @@
   "kantoor": {
     "afm": "12345678",
     "kvk": "87654321",
-    "kifid": ""
+    "kifid": "",
+    "instagram": ""
+  },
+  "delen": {
+    "email": true,
+    "instagram": false
   }
 }
