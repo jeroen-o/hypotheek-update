@@ -101,7 +101,11 @@ button:hover { filter: brightness(1.1); }
 .melding b { font-weight: 600; }
 
 .preview-wrap { position: sticky; top: 16px; }
-iframe { width: 100%; height: 70vh; min-height: 420px; border: 0; background: #f9f9f9; display: block; }
+.venster { position: relative; overflow: hidden; background: #f9f9f9; border-bottom: 1px solid var(--line); }
+.venster iframe { border: 0; background: #f9f9f9; display: block; transform-origin: top left; }
+.breedtekiezer { display: flex; gap: 6px; padding: 10px 16px; border-bottom: 1px solid var(--line); align-items: center; }
+.breedtekiezer span { font-size: 12px; color: var(--ink-soft); margin-right: auto; }
+.breedtekiezer button[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
 .pad { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; color: var(--ink-soft);
   padding: 9px 16px; border-top: 1px solid var(--line); word-break: break-all; }
 
@@ -241,7 +245,12 @@ In deze nieuwsbrief zetten we drie onderwerpen voor je op een rij. Wil je weten 
 
     <div class="paneel">
       <h2>Preview</h2>
-      <iframe id="preview" title="Preview van de nieuwsbrief"></iframe>
+      <div class="breedtekiezer">
+        <span id="schaalTekst"></span>
+        <button type="button" class="licht klein" id="bDesktop" aria-pressed="true">Desktop 700 px</button>
+        <button type="button" class="licht klein" id="bMobiel" aria-pressed="false">Mobiel 390 px</button>
+      </div>
+      <div class="venster" id="venster"><iframe id="preview" title="Preview van de nieuwsbrief" scrolling="no"></iframe></div>
       <div class="pad" id="padTekst"></div>
     </div>
 
@@ -768,6 +777,43 @@ In deze nieuwsbrief zetten we drie onderwerpen voor je op een rij. Wil je weten 
     });
   }
 
+  /* ---------- previewvenster schalen ---------- */
+
+  var previewBreedte = 700;
+
+  function schaalPreview() {
+    var venster = $("venster"), frame = $("preview");
+    var beschikbaar = venster.clientWidth;
+    if (!beschikbaar) { return; }
+    var factor = Math.min(1, beschikbaar / previewBreedte);
+
+    frame.style.width = previewBreedte + "px";
+    frame.style.height = "1400px";
+    frame.style.transform = "scale(" + factor + ")";
+
+    var hoogte = 1400;
+    try {
+      var d = frame.contentDocument;
+      if (d && d.body) { hoogte = Math.max(600, d.body.scrollHeight + 20); }
+    } catch (e) { /* nog niet geladen */ }
+
+    frame.style.height = hoogte + "px";
+    venster.style.height = Math.round(hoogte * factor) + "px";
+    $("schaalTekst").textContent = previewBreedte + " px op " + Math.round(factor * 100) + "%";
+  }
+
+  function kiesBreedte(px) {
+    previewBreedte = px;
+    $("bDesktop").setAttribute("aria-pressed", px === 700 ? "true" : "false");
+    $("bMobiel").setAttribute("aria-pressed", px === 390 ? "true" : "false");
+    schaalPreview();
+  }
+
+  $("bDesktop").addEventListener("click", function () { kiesBreedte(700); });
+  $("bMobiel").addEventListener("click", function () { kiesBreedte(390); });
+  $("preview").addEventListener("load", schaalPreview);
+  window.addEventListener("resize", schaalPreview);
+
   /* ---------- verversen ---------- */
 
   var huidig = { html: "", mailchimp: "", json: "" };
@@ -779,6 +825,7 @@ In deze nieuwsbrief zetten we drie onderwerpen voor je op een rij. Wil je weten 
     huidig.json = JSON.stringify(d, null, 2);
 
     $("preview").srcdoc = '<style>' + STIJL + '</style>' + body(d, true, false);
+    setTimeout(schaalPreview, 60);
     $("padTekst").textContent = "hypnwkr/" + (d.editie || "000") + "_" + (d.code || "xxx") + "/index.html";
 
     tekenControle(controleer(d));
