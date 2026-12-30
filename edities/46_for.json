@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Forse overwaarde op uw woning?",
+    "categorie": "Overwaarde",
     "tekst": "Recente berekeningen laten zien dat bij ruim 1 op de 3 woningeigenaren de waarde van de woning meer dan €100.000 is dan de resterende hypotheek.",
     "link": "https://hypotheken-update.nl/?p=1441",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huisje-op-stapels-munten.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Wonen is belangrijk onderwerp komende verkiezingen",
+      "categorie": "Rente",
       "tekst": "Het onderwerp “wonen” wordt in de komende verkiezingen een van de belangrijkere thema’s. Bij het vergelijken van de verschillende programma’s zijn nu al enkele trends te zien.",
       "link": "https://hypotheken-update.nl/?p=1443",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/rood-potlood-in-hand-verkiezingen.jpg"
     },
     {
       "kop": "Hypotheekrentemiddeling: middel om woonlasten te verlagen",
+      "categorie": "Verzekeren",
       "tekst": "De rente die gerekend wordt, wanneer u nu een hypotheek afsluit, is historisch laag.",
       "link": "https://hypotheken-update.nl/?p=1445",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/procenttekens-blauwe-kubussen.jpg"
     },
     {
       "kop": "Aanhorigheden: wat zijn dat nu weer?",
+      "categorie": "Belasting en aftrek",
       "tekst": "Een van de wijzigingen rond de overdrachtsbelasting betreft de “aanhorigheden”. We kunnen ons voorstellen dat niet iedereen meteen een beeld heeft wat hiermee wordt bedoeld.",
       "link": "https://hypotheken-update.nl/?p=1447",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/rekenmachine-geld-rode-markeerstift.jpg"

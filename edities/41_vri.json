@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Vrijwillig aflossen mag, maar overleg wel met ons",
+    "categorie": "Aflossen",
     "tekst": "Of het extra aflossen van uw hypotheek in uw voordeel is, hangt helemaal af van uw individuele situatie. Ons advies: overleg even met ons voordat u hierover beslissingen neemt.",
     "link": "https://hypotheken-update.nl/?p=1265",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/munten-aflopend-met-houten-huisje.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Geld lenen om een woning te kopen om te verhuren. Verstandig?",
+      "categorie": "Lenen en toetsing",
       "tekst": "Er is woningnood. In de vrije huursector zijn de huurprijzen hoog. De rente over hypotheken is laag. Dus steeds vaker gaan mensen een lening aan om hiermee een woning te kopen om deze vervolgens te verhuren.",
       "link": "https://hypotheken-update.nl/?p=1267",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/verkoopbord-te-huur.jpg"
     },
     {
       "kop": "Duurzaamheid van de woning vraagt steeds meer aandacht",
+      "categorie": "Verduurzamen",
       "tekst": "Het energiezuiniger maken van de woningen in Nederland staat hoog op de politieke agenda.",
       "link": "https://hypotheken-update.nl/?p=1269",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/radiatorknop-energie.jpg"
     },
     {
       "kop": "Overheid komt met ruimere mogelijkheden voor financiering van woning",
+      "categorie": "Woning kopen",
       "tekst": "De afgelopen weken zijn er meerdere maatregelen aangekondigd die de ruimte voor consumenten om de aankoop van een woning te financieren groter moet maken.",
       "link": "https://hypotheken-update.nl/?p=1271",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/stembiljet-in-stembus-verkiezingen.jpg"

@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Woningmarkt raakt overspannen",
+    "categorie": "Woning kopen",
     "tekst": "In steeds grotere delen van Nederland raakt de woningmarkt “overspannen”. Het aantal te koop staande woningen is in een relatief korte periode sterk gedaald.",
     "link": "https://hypotheken-update.nl/?p=69",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/te-koop-bord.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Boeterente: Wat is er aan de hand?",
+      "categorie": "Aflossen",
       "tekst": "Indien u met een geldverstrekker een hypotheekovereenkomst afsluit, spreekt u af voor welke periode u de rente wilt vastzetten.",
       "link": "https://hypotheken-update.nl/?p=73",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/rekenmachine-met-vergrootglas-cijfers.jpg"
     },
     {
       "kop": "Check tussentijds uw hypotheeksituatie",
+      "categorie": "Rente",
       "tekst": "Indien u voor de financiering van uw woning in het verleden een hypotheek heeft afgesloten, dan adviseren wij u om ons periodiek te vragen om te beoordelen of bepaalde aanpassingen wenselijk zijn.",
       "link": "https://hypotheken-update.nl/?p=75",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/geld-huissleutels-en-rekenmachine.jpg"
     },
     {
       "kop": "Houd bij woonlasten rekening met periodieke bijdrage VvE",
+      "categorie": "Verzekeren",
       "tekst": "Ons kantoor adviseert dagelijks klanten over de financiering van hun woning. Wij zien kopers vooral kijken naar de koopprijs van de woning en de kosten van de hypotheek.",
       "link": "https://hypotheken-update.nl/?p=116",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huissleutel-overhandigen.jpg"

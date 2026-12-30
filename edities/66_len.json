@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Lenen bij werkgever om woning te verduurzamen",
+    "categorie": "Verduurzamen",
     "tekst": "Meerdere (grotere) werkgevers hebben besloten om hun werknemers de mogelijkheid te bieden om een lening af te sluiten en daarmee hun woning energiezuiniger te maken.",
     "link": "https://hypotheken-update.nl/?p=2139",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huis-groen-met-procentteken.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Private lease van auto: snelgroeiende markt",
+      "categorie": "Lenen en toetsing",
       "tekst": "Het als particuliere consument leasen van een auto komt steeds vaker voor. In 2021 groeide dit deel van de markt met 7,8 % tot 231.000 auto’s.",
       "link": "https://hypotheken-update.nl/?p=2141",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/nieuwe-auto-sleutel-overhandigen.jpg"
     },
     {
       "kop": "Wettelijk erfrecht niet ideaal voor samengestelde gezinnen",
+      "categorie": "Schenken en familie",
       "tekst": "Meer dan een half miljoen kinderen in Nederland woont in een samengesteld gezin. Dit aantal zal in de komende jaren naar verwachting alleen maar groeien.",
       "link": "https://hypotheken-update.nl/?p=2143",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/spaarvarkens-wit-partnerpensioen.jpg"
     },
     {
       "kop": "Testament, levenstestament en codicil: wat zijn de verschillen?",
+      "categorie": "Schenken en familie",
       "tekst": "Wanneer wij je adviseren kijken wij niet alleen naar de wensen en mogelijkheden die je nu hebt, maar praten wij meestal ook over onderwerpen die (hopelijk) verder in de toekomst liggen.",
       "link": "https://hypotheken-update.nl/?p=2145",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/handen-met-huisje-gezin.jpg"

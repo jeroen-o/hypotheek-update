@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Kopen zonder financieringsvoorbehoud? Weet wat je doet",
+    "categorie": "Woning kopen",
     "tekst": "Wij snappen dat er soms geen andere keuze is dan de zekerheid van het financieringsvoorbehoud opzij te zetten om toch voor een woning in aanmerking te komen.",
     "link": "https://hypotheken-update.nl/?p=3092",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huissleutel-overhandigen.jpg"
@@ -33,6 +34,7 @@
   "teasers": [
     {
       "kop": "Rentelasten over lening verbouwing woning zijn aftrekbaar",
+      "categorie": "Belasting en aftrek",
       "tekst": "De kosten om de woning te onderhouden of te verbouwen mag je niet aftrekken van jouw belastbaar inkomen.",
       "link": "https://hypotheken-update.nl/?p=3094",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/rekenmachine-geld-rode-markeerstift.jpg"
@@ -45,6 +47,7 @@
     },
     {
       "kop": "Rondom de woning",
+      "categorie": "Woning kopen",
       "tekst": "Met betrekking tot schades die in de woning ontstaan is vaak direct duidelijk of deze wel of niet onder de dekking van de woonverzekering (inboedel en opstal) vallen.",
       "link": "https://hypotheken-update.nl/?p=3098",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huisje-in-hand-huiseigenaar.jpg"

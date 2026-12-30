@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Looptijd hypotheek 40 jaar. Goed idee?",
+    "categorie": "Rente",
     "tekst": "In de meeste gevallen wordt bij het afsluiten van een hypotheek gekozen voor een leningsvorm waarbij de hypotheekschuld na 30 jaar volledig is afgelost.",
     "link": "https://hypotheken-update.nl/?p=1512",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huis-papier-met-munten-en-rekenmachine.jpg"
@@ -33,12 +34,14 @@
   "teasers": [
     {
       "kop": "Kopen om te verhuren?",
+      "categorie": "Woning kopen",
       "tekst": "Op internet ziet u steeds vaker filmpjes waarin enthousiaste mannen u vertellen dat zij “wel 10 woningen” bezitten en u proberen duidelijk te maken dat u echt een dief van uw portemonnee bent wanneer u niet heel snel met geleend geld ook…",
       "link": "https://hypotheken-update.nl/?p=1514",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/pand-verhuurd-rode-gevel.jpg"
     },
     {
       "kop": "Heeft u een hypotheek met een risico-opslag?",
+      "categorie": "Verzekeren",
       "tekst": "Wanneer u bij de bank een lening afsluit om de aankoop van een woning te financieren dan bekijkt de bank een aantal zaken.",
       "link": "https://hypotheken-update.nl/?p=1516",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/stel-bekijkt-papieren-verzekeren.jpg"

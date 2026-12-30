@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Overwaarde in je huis: hoe maak je er iets van vrij",
+    "categorie": "Overwaarde",
     "tekst": "Veel huiseigenaren hebben een flinke overwaarde opgebouwd, maar kunnen daar niet zomaar over beschikken. Toch kan dat vermogen helpen.",
     "link": "https://hypotheken-update.nl/?p=3850",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huis-van-eurobiljetten.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Waarom je bank contact zoekt over je aflossingsvrije hypotheek",
+      "categorie": "Aflossen",
       "tekst": "De aflossingsvrije hypotheek is de laatste maanden veel in het nieuws. Aanleiding is dat een aantal banken de mogelijkheden hiervoor beperkt.",
       "link": "https://hypotheken-update.nl/?p=3852",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/munten-stapels-aflopend-hand.jpg"
     },
     {
       "kop": "Een spaarrekening voor het eerste huis van je kind",
+      "categorie": "Schenken en familie",
       "tekst": "Een eerste koopwoning vraagt tegenwoordig om meer dan een hypotheek alleen. Starters moeten vaak tienduizenden euro's aan eigen geld meenemen.",
       "link": "https://hypotheken-update.nl/?p=3854",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huisje-groen-handen-familie.jpg"
     },
     {
       "kop": "Een eerste woning kopen: waar je nu al op kunt letten",
+      "categorie": "Woning kopen",
       "tekst": "Je bent aan het zoeken, misschien heb je al geboden en alles gaat sneller dan je dacht. Juist in die periode neem je beslissingen die jaren doorwerken.",
       "link": "https://hypotheken-update.nl/?p=3856",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/stel-maakt-selfie-met-sleutel.jpg"

@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Prijzen van woningen gaan verder stijgen",
+    "categorie": "Woning kopen",
     "tekst": "De prijzen van koopwoningen stijgen nog steeds. Op dit moment wordt voor 2017 verwacht dat de gemiddelde prijs van een woning met 7 % zal stijgen.",
     "link": "https://hypotheken-update.nl/?p=207",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huiswaarde-woning-euro-vraagteken.jpg"
@@ -33,6 +34,7 @@
   "teasers": [
     {
       "kop": "NHG maakt financiering energiebesparing gemakkelijker",
+      "categorie": "Verduurzamen",
       "tekst": "In Nederland bezitten circa 4,4 miljoen huishoudens een eigen woning. Hiervan hebben circa 1,3 miljoen een Nationale Hypotheek Garantie.",
       "link": "https://hypotheken-update.nl/?p=209",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huis-met-sjaal-isolatie.jpg"

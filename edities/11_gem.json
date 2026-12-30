@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Gemiddelde koopsom van woningen",
+    "categorie": "Woning kopen",
     "tekst": "In december 2017 zijn er 26.398 woningen verkocht. Dit is een stijging van 4,4 procent ten opzichte van december 2016.",
     "link": "https://hypotheken-update.nl/?p=393",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huissleutel-overhandigen.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Wat is DUOKOOP?",
+      "categorie": "Woning kopen",
       "tekst": "Wie een huis koopt, valt voor de mooie bouwstijl van de woning. Of de praktische indeling. En natuurlijk dat mooie stukje grond waarop het huis is gebouwd.",
       "link": "https://hypotheken-update.nl/?p=405",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/laptop-met-grafieken-studieschuld.jpg"
     },
     {
       "kop": "Wat wij voor u kunnen betekenen tijdens het adviesproces",
+      "categorie": "Lenen en toetsing",
       "tekst": "Wanneer u een hypotheek afsluit, gaat u een verplichting aan die voor een groot aantal jaren een fors deel van uw inkomen in beslag neemt.",
       "link": "https://hypotheken-update.nl/?p=407",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/contract-bespreken-adviseur.jpg"
     },
     {
       "kop": "Tevreden met de woning? Tevreden met het leven!",
+      "categorie": "Woning kopen",
       "tekst": "Begin januari 2018 heeft het Centraal Bureau voor de Statistiek een onderzoek gepubliceerd waarin het verband werd gezocht tussen de mate waarin mensen tevreden zijn met hun woning en tevreden zijn met hun leven.",
       "link": "https://hypotheken-update.nl/?p=409",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/houten-huisje-sleutels-contract.jpg"

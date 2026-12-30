@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Verhoogde inschrijving. Wat is dat?",
+    "categorie": "Lenen en toetsing",
     "tekst": "Zonder dat veel woningbezitters het weten, hebben zij een hypotheek met een “verhoogde inschrijving”. Wij leggen graag uit wat dit is.",
     "link": "https://hypotheken-update.nl/?p=2447",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/gezin-betreedt-nieuwe-woning.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Verstandige beslissing: Verduurzamen van de woning",
+      "categorie": "Verduurzamen",
       "tekst": "Om meerdere redenen is het verduurzamen van jouw woning een verstandige keuze. Steeds meer huizenbezitters doen dit dan ook.",
       "link": "https://hypotheken-update.nl/?p=2449",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huis-met-sjaal-isolatie.jpg"
     },
     {
       "kop": "Geen jubelton maar nog steeds welkome schenking",
+      "categorie": "Schenken en familie",
       "tekst": "Ouders mogen in 2023 elk kind € 6.035 belastingvrij schenken. Dit betekent dat het kind over dit bedrag geen belasting hoeft te betalen.",
       "link": "https://hypotheken-update.nl/?p=2451",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/geld-geven-familielening.jpg"
     },
     {
       "kop": "Aandachtspunten bij koopwoning om te verhuren",
+      "categorie": "Woning kopen",
       "tekst": "De regels die banken hanteren bij het verstrekken van een hypotheek zijn aangescherpt. Wanneer je een woning waar je een hypotheek op hebt wil gaan verhuren is het goed dit artikel te lezen.",
       "link": "https://hypotheken-update.nl/?p=2453",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/verkoopbord-te-huur.jpg"

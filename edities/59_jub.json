@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Jubelton: 2022 zeker en mogelijk ook in 2023",
+    "categorie": "Schenken en familie",
     "tekst": "De “jubelton” blijft voorlopig, mogelijk zelfs tot en met 2023.",
     "link": "https://hypotheken-update.nl/?p=1893",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/geld-geven-familielening.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Hoge huur? Meer mogelijkheden om te kopen",
+      "categorie": "Woning kopen",
       "tekst": "Het is in de praktijk lastig uit te leggen. Je huurt een woning en betaalt elke maand een enorm bedrag aan huur.",
       "link": "https://hypotheken-update.nl/?p=1895",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huren-of-kopen-twijfel.jpg"
     },
     {
       "kop": "Wanneer de bank geen of onvoldoende hypotheek wil verstrekken",
+      "categorie": "Schenken en familie",
       "tekst": "Een mogelijkheid voor een deel van de financiering van een woning is een beroep te doen op familie of kennissen.",
       "link": "https://hypotheken-update.nl/?p=1897",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huis-papier-met-munten-en-rekenmachine.jpg"
     },
     {
       "kop": "Populair: oversluiten en aflosvrij maken hypotheek",
+      "categorie": "Aflossen",
       "tekst": "Bij een ruime meerderheid van de nieuwe, hypothecaire geldleningen die op dit moment worden afgesloten, gaat het om consumenten die hun woonlasten willen verlagen.",
       "link": "https://hypotheken-update.nl/?p=1899",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/munten-stapelen-aflossen.jpg"

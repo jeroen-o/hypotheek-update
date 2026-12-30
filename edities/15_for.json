@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Fors minder achterstanden bij hypotheken",
+    "categorie": "Lenen en toetsing",
     "tekst": "Volgens de meest recente cijfers van het Bureau Krediet Registratie, BKR, daalt het aantal mensen met een achterstand in de betaling van hun maandelijkse hypotheeklasten sterk.",
     "link": "https://hypotheken-update.nl/?p=516",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/hypotheek-goedgekeurd-met-sleutel-en-rekenmachine.jpg"
@@ -33,12 +34,14 @@
   "teasers": [
     {
       "kop": "Taxaties van waarde woningen moet beter",
+      "categorie": "Taxatie en waarde",
       "tekst": "Wanneer u een woning wilt kopen, zult u voor de financiering hiervan waarschijnlijk een hypotheek willen afsluiten.",
       "link": "https://hypotheken-update.nl/?p=523",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/laptop-met-woning-euro-vraagteken.jpg"
     },
     {
       "kop": "Langere looptijd hypotheken kan voor starters uitkomst zijn",
+      "categorie": "Woning kopen",
       "tekst": "Wie een hypothecaire lening aangaat, doet dit over het algemeen voor een periode van 30 jaar. Waarom eigenlijk?",
       "link": "https://hypotheken-update.nl/?p=525",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/stel-maakt-selfie-met-sleutel.jpg"

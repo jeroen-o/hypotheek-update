@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Ontwikkelingen bij hypotheken voor ouderen en huurders",
+    "categorie": "Senioren en pensioen",
     "tekst": "Wij denken dat een aantal hypotheek producten voor een deel van onze relaties interessant kan zijn. In dit artikel lichten wij er twee toe.",
     "link": "https://hypotheken-update.nl/?p=881",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/ouder-stel-legt-puzzel-aow.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Hoe zit het nu ook alweer met de Wet Hillen en het eigenwoningforfait?",
+      "categorie": "Belasting en aftrek",
       "tekst": "De wijziging van de wet Hillen kan leiden tot hogere inkomstenbelasting voor hen die een hypotheek voor de eigen woning hebben.",
       "link": "https://hypotheken-update.nl/?p=887",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/website-belastingdienst.jpg"
     },
     {
       "kop": "Kopen om te wonen of te verhuren?",
+      "categorie": "Woning kopen",
       "tekst": "Landelijke en plaatselijke politici reageren kritisch op de signalen dat regelmatig woningen worden gekocht met het doel deze te verhuren.",
       "link": "https://hypotheken-update.nl/?p=889",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/verkoopbord-te-huur.jpg"
     },
     {
       "kop": "Woning kopen: Let op de fundamenten!",
+      "categorie": "Woning kopen",
       "tekst": "Op de meeste plekken in Nederland is de grond niet geschikt om zo maar een woning op te bouwen. Vaak is de bodem “te zacht”.",
       "link": "https://hypotheken-update.nl/?p=891",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/houten-huisje-sleutels-contract.jpg"

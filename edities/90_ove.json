@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Overdrachtsbelasting. Sta er iets langer bij stil",
+    "categorie": "Belasting en aftrek",
     "tekst": "Wanneer je een woning koopt of grond om een woning op te bouwen, krijg je te maken met overdrachtsbelasting. Het gaat daarbij om forse bedragen.",
     "link": "https://hypotheken-update.nl/?p=3058",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/website-belastingdienst.jpg"
@@ -33,12 +34,14 @@
   "teasers": [
     {
       "kop": "Wat als het einde van je hypotheek nadert en er nog een schuld staat?",
+      "categorie": "Lenen en toetsing",
       "tekst": "Wat kan je doen wanneer het einde van de looptijd van je hypotheek nadert en je weet dat er dan nog een schuld blijft staan?",
       "link": "https://hypotheken-update.nl/?p=3060",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/stel-rekent-samen.jpg"
     },
     {
       "kop": "Doe de test: een woning kopen, verkopen of erven",
+      "categorie": "Woning kopen",
       "tekst": "Bij koop of verkoop van de woning vervult de notaris een belangrijke rol. De notaris legt vast wat tussen koper en verkoper is afgesproken.",
       "link": "https://hypotheken-update.nl/?p=3062",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/verkocht-bord.jpg"

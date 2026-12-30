@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Kopen om te verhuren? Oriënteer je uitgebreid!",
+    "categorie": "Woning kopen",
     "tekst": "Het was lange tijd een populair gespreksonderwerp: Pandje kopen, verhuren en mooi rendement maken. Er komen steeds meer maatregelen die dit soort transacties minder aantrekkelijk maken.",
     "link": "https://hypotheken-update.nl/?p=2287",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/pand-verhuurd-rode-gevel.jpg"
@@ -33,12 +34,14 @@
   "teasers": [
     {
       "kop": "Wonen in een appartement en dan toch woning verduurzamen?",
+      "categorie": "Verduurzamen",
       "tekst": "Nederland telt bijna een half miljoen appartementen die onderdeel zijn van een zogenaamde “kleine” Vereniging van Eigenaren (VvE).",
       "link": "https://hypotheken-update.nl/?p=2289",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/energielabel-huisjes-op-munten.jpg"
     },
     {
       "kop": "Vaker variabele rente en 10 jaar vast",
+      "categorie": "Rente",
       "tekst": "De rente die je over de hypotheeklening betaalt, vormt een belangrijk deel van je woonlasten. Op dit moment kiezen meer dan in de afgelopen jaren kopers van woningen voor een variabele rente.",
       "link": "https://hypotheken-update.nl/?p=2291",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/procenttekens-blauwe-kubussen.jpg"

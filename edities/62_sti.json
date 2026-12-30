@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Stijgende energieprijzen stimuleren het verduurzamen van de woning",
+    "categorie": "Verduurzamen",
     "tekst": "De stijgende prijzen van energie stimuleren woningeigenaren om meer aandacht te besteden aan het verduurzamen van de woning.",
     "link": "https://hypotheken-update.nl/?p=2003",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huis-met-sjaal-isolatie.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "De rente voor hypotheken stijgt snel",
+      "categorie": "Rente",
       "tekst": "Door de snelheid waarmee de hypotheekrente momenteel stijgt, vragen veel huiseigenaren van wie de rentevastperiode binnenkort afloopt zich af wat verstandig om is nu te doen.",
       "link": "https://hypotheken-update.nl/?p=2005",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/procenttekens-blauwe-kubussen.jpg"
     },
     {
       "kop": "Geen BTW meer over zonnepanelen voor particulieren",
+      "categorie": "Verduurzamen",
       "tekst": "Het Kabinet heeft bekend gemaakt om vanaf 1 januari 2023 de btw op de levering en installatie van zonnepanelen op en bij woningen terug te brengen naar nul.",
       "link": "https://hypotheken-update.nl/?p=2007",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/zonnepanelen-op-dak.jpg"
     },
     {
       "kop": "Vrijwillig aflossen op je hypotheek?",
+      "categorie": "Aflossen",
       "tekst": "Banken geven vrijwel geen rente meer over spaargeld. Sterker nog. De grens vanaf welk bedrag je zelfs aan de bank kosten moet betalen over jouw spaargeld daalt steeds verder.",
       "link": "https://hypotheken-update.nl/?p=2009",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/munten-aflopend-met-houten-huisje.jpg"

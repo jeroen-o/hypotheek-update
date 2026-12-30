@@ -28,8 +28,8 @@ bibliotheek.html    archief doorzoeken, Word importeren, zelf toevoegen
 edities.html        overzicht van alle edities, gevoed door edities/overzicht.json
 huisstijl.html      logo, favicon, kleuren, contrastmatrix, deeliconen
 marketing.html      deelteksten, LinkedIn-carrousel, story, A5-flyer, handtekeningbanner
-nieuw-design.html   ontwerpvoorstel voor de nieuwsbrief met WCAG-toets (nog niet doorgevoerd)
-voorstel/           voorbeeld van editie 117 in het voorgestelde ontwerp
+nieuw-design.html   onderbouwing van het ontwerp van de nieuwsbrief, met WCAG-toets
+voorstel/           voorbeeldbestanden bij die pagina: nieuw ontwerp en vorige opmaak
 site/index.html     publieke homepage
 site/nieuws.html    publiek nieuwsoverzicht, in te sluiten met ?embed=1
 site/site.css       gedeelde stijl van de publieke site
@@ -48,17 +48,31 @@ dist/hypnwkr/       bouwresultaat, wordt meegecommit zodat Pages het serveert
 Ze moeten dezelfde uitkomst geven. **Wijzig je de opbouw in de een, pas de ander
 dan in dezelfde commit aan.** Dat geldt voor `deel_regel`/`deelRegel`,
 `kantoor_balk`/`kantoorBalk`, `kantoor_footer`/`kantoorFooter`,
-`register_regels`/`registerRegels`, `teaser_html`/`teaserHtml`, `body`, en de
-kleurberekening `palet`.
+`register_regels`/`registerRegels`, `teaser_html`/`teaserHtml`, `label`, `knop`,
+`stijl`, `body`, en de kleurberekening `palet`. Bekend verschil: Python schrijft
+een apostrof in een attribuut als `&#x27;`, JavaScript laat hem staan.
+
+## Toegankelijkheid
+
+De opmaak is ontworpen langs WCAG 2.2 A en AA: `lang="nl"`, één h1 en een h2 per
+artikel, onderstreepte links, tekst van minstens 14 px, knoppen van 52 px hoog,
+deeliconen van 32 px met een alt-tekst die de actie noemt, en opmaaktabellen met
+`role="presentation"`. Sfeerfoto's houden een lege alt-tekst. Houd dit aan bij
+wijzigingen. `nieuw-design.html` beschrijft de keuzes en de toets; het is geen
+formele audit.
 
 ## Kleuren
 
 Hoofdkleur en accentkleur komen per kantoor uit het formulier of uit het logo.
-Daaruit volgen: koppen in de hoofdkleur, introblok in het accent op 82% wit,
-knop en scheidingslijn in het accent, links in de hoofdkleur automatisch
-verdonkerd tot minstens 4,5:1 contrast op wit, knoptekst wit of donkerblauw
-naar gelang het accent. De huisstijl zelf is diepblauw `#003664`,
-donkerblauw `#002b4e` en goud `#ddb743`, verdeeld volgens 60-30-10.
+De hoofdkleur wordt automatisch verdonkerd tot minstens 4,5:1 contrast op wit en
+is dan de kleur van koppen, links, knoppen en het contactblok. Het introblok is
+het accent op 82% wit; onderwerplabels staan op de hoofdkleur op 90% wit. De
+kopbalk met het woordmerk is altijd diepblauw met goud. De huisstijl zelf is
+diepblauw `#003664`, donkerblauw `#002b4e` en goud `#ddb743`, verdeeld volgens
+60-30-10. Zonder eigen kleuren is diepblauw de hoofdkleur.
+
+De donkere modus (`prefers-color-scheme: dark`) heeft een eigen kleurenset;
+links en knoppen worden daarvoor opgelicht tot voldoende contrast.
 
 De oorspronkelijke linkkleuren `#2ba6cb` en `#3aaee0` halen maar 2,83:1 en 2,53:1
 op wit en zijn daarom vervangen. Voer ze niet opnieuw in.
@@ -84,7 +98,7 @@ Na een wijziging in een pagina: controleer de JavaScript met
    een JSON kopiëren van de vorige editie.
 2. Editienummer, drieletterige code, intro en de vier artikelen invullen.
 3. Foto's in `edities/<nr>_<code>/foto's/` als img1 t/m img4
-   (hoofdartikel 200×133, teasers 212×141).
+   (hoofdartikel 248×165, teasers 176×117; lever ze op dubbele grootte aan).
 4. `python3 build.py edities/<nr>_<code>.json --mailchimp`
 5. `edities/overzicht.json` bijwerken zodat de editie op `edities.html` verschijnt.
 6. Committen en pushen; GitHub Pages publiceert automatisch.

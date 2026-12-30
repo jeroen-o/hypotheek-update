@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Heeft jouw hypotheek een risico-opslag?",
+    "categorie": "Verzekeren",
     "tekst": "De gemeente moet binnen de eerste acht weken van het jaar bekend maken wat de WOZ-waarde van jouw woning is. Veel gemeenten maken daarom de WOZ-waarden op 25 februari bekend.",
     "link": "https://hypotheken-update.nl/?p=3215",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/polis-bespreken-aan-tafel.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Wanneer je bij het kopen van woning op safe wil spelen",
+      "categorie": "Woning kopen",
       "tekst": "Verkopers van een woning geven vaak de voorkeur aan kopers die geen voorbehoud van financiering eisen. Voor de koper brengt dit een risico met zich mee.",
       "link": "https://hypotheken-update.nl/?p=3217",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/houten-huisje-sleutels-contract.jpg"
     },
     {
       "kop": "Geen liefdesrelatie en wel samen een hypotheek afsluiten?",
+      "categorie": "Samen en scheiden",
       "tekst": "Eind 2024 bedroeg de gemiddelde koopprijs van een woning in Nederland rond de € 500.000.",
       "link": "https://hypotheken-update.nl/?p=3219",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/geld-huissleutels-en-rekenmachine.jpg"
     },
     {
       "kop": "DNB: Huizenprijzen blijven in 2025 en 2026 stijgen",
+      "categorie": "Samen en scheiden",
       "tekst": "In december 2024 heeft De Nederlandsche Bank, DNB, haar najaarsraming gepubliceerd.",
       "link": "https://hypotheken-update.nl/?p=3221",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/laptop-met-woning-euro-vraagteken.jpg"

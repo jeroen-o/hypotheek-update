@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Let op: rente in hypotheekofferte is niet altijd de definitieve rente!",
+    "categorie": "Rente",
     "tekst": "Een offerte van een bank is wat anders dan, uiteindelijk, het definitieve aanbod van een hypotheek van diezelfde bank.",
     "link": "https://hypotheken-update.nl/?p=2983",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/procenttekens-blauwe-kubussen.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Vervroegd een deel van je hypotheek aflossen? Vraag eerst advies",
+      "categorie": "Aflossen",
       "tekst": "Wanneer je de mogelijkheid hebt je hypotheekschuld te verkleinen door vervroegd af te lossen is de keuze misschien snel gemaakt.",
       "link": "https://hypotheken-update.nl/?p=2985",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/munten-aflopend-met-houten-huisje.jpg"
     },
     {
       "kop": "Kun jij profiteren van de stijging van de waarde van woningen?",
+      "categorie": "Woning kopen",
       "tekst": "In de afgelopen jaren en ook in de afgelopen maanden zijn de prijzen van huizen flink gestegen. Forse loonstijgingen, lage rente en een tekort aan woningen leiden tot hogere prijzen.",
       "link": "https://hypotheken-update.nl/?p=2987",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huizenprijzen-stijgen-rood-huis.jpg"
     },
     {
       "kop": "Nieuwbouwwoning met € 70.000 korting?",
+      "categorie": "Woning kopen",
       "tekst": "Het klinkt misschien te mooi om waar te zijn. Een nieuwbouwwoning kopen met een korting van maximaal €70.000? Toch wordt dit eind 2024 voor een aantal kopers mogelijk.",
       "link": "https://hypotheken-update.nl/?p=2989",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/dak-bouwen-houten-huis.jpg"

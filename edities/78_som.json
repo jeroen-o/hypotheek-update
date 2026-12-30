@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Hoe je soms net wel die woning kan financieren",
+    "categorie": "Woning kopen",
     "tekst": "De meeste mensen die een woning willen kopen zullen hiervoor een lening, een hypotheek, moeten afsluiten. Soms wil de bank je net minder lenen dan je nodig hebt om de woning te kunnen kopen.",
     "link": "https://hypotheken-update.nl/?p=2586",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/stel-met-huissleutel.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Hypotheeknemer? Dat zijn wij toch… of niet?",
+      "categorie": "Lenen en toetsing",
       "tekst": "De meeste relaties van ons kantoor vinden het maar lastig. In de documenten voor de hypotheek wordt gesproken over “hypotheeknemer” en “hypotheekgever” Wie is nu wie?",
       "link": "https://hypotheken-update.nl/?p=2588",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/hypotheek-goedgekeurd-met-sleutel-en-rekenmachine.jpg"
     },
     {
       "kop": "Hoezo gaat het niet door? Ik heb toch een offerte van de bank?",
+      "categorie": "Lenen en toetsing",
       "tekst": "Wanneer je een woning wilt kopen is de ideale volgorde dat je eerst advies vraagt of je in aanmerking komt voor een hypotheek en wat het maximale bedrag is dat je waarschijnlijk kan lenen.",
       "link": "https://hypotheken-update.nl/?p=2590",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/rekenmachine-op-notitieblok.jpg"
     },
     {
       "kop": "Voornemen aanschaf zonnepanelen? Neem contact met ons op",
+      "categorie": "Verduurzamen",
       "tekst": "Overweeg je voor je woning zonnepanelen aan te schaffen laat ons dat dan weten. Ook wanneer je in de afgelopen jaren al zonnepanelen hebt aangebracht horen wij dat graag.",
       "link": "https://hypotheken-update.nl/?p=2592",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/zonnepanelen-op-dak.jpg"

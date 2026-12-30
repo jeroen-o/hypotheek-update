@@ -146,7 +146,7 @@ details[open] summary { margin-bottom: 10px; }
           <div style="flex:0 1 110px"><label for="code">Code</label><input type="text" id="code" value="abc" maxlength="4"></div>
           <div style="flex:2 1 220px"><label for="titel">Titel / onderwerp</label><input type="text" id="titel" value="Hypotheek update 117"></div>
         </div>
-        <div><label for="header">Header-afbeelding</label><input type="text" id="header" value="https://jeroen-o.github.io/hypotheek-update/assets/header-hypotheken-update@2x.png"></div>
+        <div><label for="header">Deelafbeelding (voor delen op sociale media)</label><input type="text" id="header" value="https://jeroen-o.github.io/hypotheek-update/assets/header-hypotheken-update@2x.png"></div>
       </fieldset>
 
       <fieldset>
@@ -209,11 +209,12 @@ In deze nieuwsbrief zetten we drie onderwerpen voor je op een rij. Wil je weten 
       <fieldset>
         <legend>Hoofdartikel</legend>
         <div class="artikel">
+          <div><label for="hCat">Onderwerp (label boven de kop, mag leeg)</label><input type="text" id="hCat" value="Rente"></div>
           <div><label for="hKop">Kop</label><input type="text" id="hKop" value="Je hypotheek is geregeld, maar niet voor altijd"></div>
           <div><label for="hTekst">Korte tekst</label><textarea id="hTekst" rows="3">Je rente staat meestal niet de hele looptijd vast, maar voor een afgesproken periode. Bijvoorbeeld vijf, tien of twintig jaar.</textarea></div>
           <div class="rij">
             <div><label for="hLink">Link naar artikel</label><input type="text" id="hLink" value="https://hypotheken-update.nl/?p=0000"></div>
-            <div><label for="hImg">Afbeelding (200×133)</label><input type="text" id="hImg" value="foto's/img1.jpg"></div>
+            <div><label for="hImg">Afbeelding (248×165)</label><input type="text" id="hImg" value="foto's/img1.jpg"></div>
           </div>
         </div>
       </fieldset>
@@ -222,7 +223,7 @@ In deze nieuwsbrief zetten we drie onderwerpen voor je op een rij. Wil je weten 
         <legend>Teasers</legend>
         <div id="teasers" style="display:flex; flex-direction:column; gap:12px"></div>
         <div class="knoppen"><button type="button" class="licht klein" id="teaserToevoegen">+ Teaser toevoegen</button></div>
-        <p class="hint">De standaardeditie heeft er drie. Afbeeldingen 212×141. Zolang je een relatief pad als <code>foto's/img2.jpg</code> gebruikt, toont de preview een voorbeeldfoto; de export houdt jouw pad.</p>
+        <p class="hint">De standaardeditie heeft er drie. Afbeeldingen 176×117. Zolang je een relatief pad als <code>foto's/img2.jpg</code> gebruikt, toont de preview een voorbeeldfoto; de export houdt jouw pad.</p>
       </fieldset>
 
       <fieldset>
@@ -377,6 +378,7 @@ In deze nieuwsbrief zetten we drie onderwerpen voor je op een rij. Wil je weten 
       blok.innerHTML =
         '<div class="artikel-kop"><span>Teaser ' + (i + 1) + '</span>' +
         '<button type="button" class="licht klein" data-verwijder="' + i + '">Verwijderen</button></div>' +
+        '<div><label for="t' + i + 'c">Onderwerp (label, mag leeg)</label><input type="text" id="t' + i + 'c" data-veld="categorie" data-i="' + i + '" value="' + escAttr(t.categorie || "") + '"></div>' +
         '<div><label for="t' + i + 'k">Kop</label><input type="text" id="t' + i + 'k" data-veld="kop" data-i="' + i + '" value="' + escAttr(t.kop) + '"></div>' +
         '<div><label for="t' + i + 't">Korte tekst</label><textarea id="t' + i + 't" rows="2" data-veld="tekst" data-i="' + i + '">' + esc(t.tekst) + '</textarea></div>' +
         '<div class="rij">' +
@@ -403,7 +405,7 @@ In deze nieuwsbrief zetten we drie onderwerpen voor je op een rij. Wil je weten 
   });
 
   $("teaserToevoegen").addEventListener("click", function () {
-    teasers.push({ kop: "", tekst: "", link: "", afbeelding: "foto's/img" + (teasers.length + 2) + ".jpg" });
+    teasers.push({ kop: "", categorie: "", tekst: "", link: "", afbeelding: "foto's/img" + (teasers.length + 2) + ".jpg" });
     tekenTeasers();
     ververs();
   });
@@ -428,7 +430,7 @@ In deze nieuwsbrief zetten we drie onderwerpen voor je op een rij. Wil je weten 
         kop: $("introKop").value,
         alineas: $("introTekst").value.split(/\n\s*\n/).map(function (a) { return a.trim(); }).filter(Boolean)
       },
-      hoofdartikel: { kop: $("hKop").value, tekst: $("hTekst").value, link: $("hLink").value, afbeelding: $("hImg").value },
+      hoofdartikel: { kop: $("hKop").value, categorie: $("hCat").value.trim(), tekst: $("hTekst").value, link: $("hLink").value, afbeelding: $("hImg").value },
       teasers: teasers,
       delen: {
         whatsapp: $("dWhatsapp").checked, linkedin: $("dLinkedin").checked,
@@ -442,27 +444,63 @@ In deze nieuwsbrief zetten we drie onderwerpen voor je op een rij. Wil je weten 
 
   /* ---------- e-mail-HTML ---------- */
 
-  var STIJL = [
-    'body { margin:0; padding:0; -webkit-text-size-adjust:100%; }',
-    'img { border:0; outline:none; text-decoration:none; display:block; }',
-    'table { border-collapse:collapse !important; }',
-    'a { text-decoration:none; }',
-    'h1 { margin:0 0 14px 0; font-family:Helvetica,Arial,sans-serif; font-size:28px; line-height:36px; font-weight:normal; color:#2c384e; text-transform:uppercase; }',
-    'h2 { margin:0 0 12px 0; font-family:Helvetica,Arial,sans-serif; font-size:22px; line-height:29px; font-weight:normal; color:#2c384e; text-transform:uppercase; }',
-    'p { margin:0 0 14px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; line-height:21px; color:#333333; }',
-    '@media only screen and (max-width:700px) {',
-    '  .container { width:100% !important; }',
-    '  .stack { display:block !important; width:100% !important; max-width:100% !important; }',
-    '  .stack img { width:100% !important; height:auto !important; }',
-    '  .pad { padding-left:18px !important; padding-right:18px !important; }',
-    '  h1 { font-size:23px !important; line-height:30px !important; }',
-    '  h2 { font-size:19px !important; line-height:25px !important; }',
-    '}'
-  ].join("\n  ");
+  var LETTER = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+  var INKT = "#1f2a3c";
+  var ZACHT = "#4a5568";
+  var LIJN = "#d5dbe3";
+  var VLAK = "#f3f5f8";
+  var MERK_BLAUW = "#003664";
+  var MERK_GOUD = "#ddb743";
+  var DONKER = { bg: "#0f141b", kaart: "#19202a", inkt: "#e8ecf2", zacht: "#b4bdcb",
+    tint: "#222a36", lijn: "#333d4b", knopTekst: "#10151c" };
+
+  function stijl(pal) {
+    var d = DONKER;
+    return [
+      'body { margin:0; padding:0; background-color:' + VLAK + '; -webkit-text-size-adjust:100%; }',
+      'img { border:0; outline:none; text-decoration:none; }',
+      'table { border-collapse:collapse; }',
+      'td, p, h1, h2 { font-family:' + LETTER + '; }',
+      'p { margin:0 0 14px 0; font-size:16px; line-height:26px; color:' + INKT + '; }',
+      'a { color:' + pal.link + '; text-decoration:underline; }',
+      'a:focus-visible { outline:3px solid ' + pal.link + '; outline-offset:3px; }',
+      '.kopbalk a:focus-visible, .cta a:focus-visible { outline-color:#ffffff; }',
+      '@media only screen and (max-width:620px) {',
+      '  .wrap { width:100% !important; }',
+      '  .pad { padding-left:20px !important; padding-right:20px !important; }',
+      '  .stack { display:block !important; width:100% !important; box-sizing:border-box; text-align:left !important; }',
+      '  .foto { padding:24px 0 0 0 !important; }',
+      '  .foto img, .hoofdfoto img { width:100% !important; max-width:100% !important; }',
+      '  .tekst { padding:16px 0 24px 0 !important; }',
+      '  .hoofdfoto { padding:0 0 18px 0 !important; }',
+      '  .rechts { padding-top:10px !important; }',
+      '  .rechts p { text-align:left !important; }',
+      '  h1 { font-size:24px !important; line-height:31px !important; }',
+      '}',
+      '@media (prefers-color-scheme: dark) {',
+      '  body, .bg { background-color:' + d.bg + ' !important; }',
+      '  .kaart { background-color:' + d.kaart + ' !important; }',
+      '  p, td { color:' + d.inkt + ' !important; }',
+      '  h1, h2 { color:' + d.inkt + ' !important; }',
+      '  a { color:' + pal.donkerLink + ' !important; }',
+      '  a:focus-visible { outline-color:' + pal.donkerLink + '; }',
+      '  .zacht, .voet p, .voet td { color:' + d.zacht + ' !important; }',
+      '  .intro { background-color:' + d.tint + ' !important; }',
+      '  .label span { background-color:' + d.tint + ' !important; color:' + d.inkt + ' !important; }',
+      '  .lijn { border-color:' + d.lijn + ' !important; }',
+      '  .knop { background-color:' + pal.donkerKnop + ' !important; }',
+      '  .knop a { color:' + d.knopTekst + ' !important; }',
+      '  .knop-rand { border-color:' + pal.donkerLink + ' !important; }',
+      '  .kopbalk p, .cta p, .cta h2, .cta a { color:#ffffff !important; }',
+      '  .cta .knop-wit a { color:' + pal.kop + ' !important; }',
+      '  .logovlak { background-color:#ffffff; border-radius:6px; padding:6px 8px; }',
+      '}'
+    ].join("\n  ");
+  }
 
   /* ---------- kleuren ---------- */
 
-  var STANDAARD = { primair: "#2c384e", accent: "#ddb743" };
+  var STANDAARD = { primair: "#003664", accent: "#ddb743" };
 
   function naarRgb(h) {
     h = String(h || "").trim().replace("#", "");
@@ -504,19 +542,26 @@ In deze nieuwsbrief zetten we drie onderwerpen voor je op een rij. Wil je weten 
     return uit;
   }
 
+  function leesbaarOpDonker(rgb, tegen, eis) {
+    var uit = rgb.slice(), stap = 0;
+    while (contrast(uit, tegen) < eis && stap < 24) { uit = meng(uit, [255, 255, 255], 0.08); stap++; }
+    return uit;
+  }
+
   function palet(d) {
     var k = (d && d.kleuren) || {};
     var primair = naarRgb(k.primair) || naarRgb(STANDAARD.primair);
     var accent = naarRgb(k.accent) || naarRgb(STANDAARD.accent);
     var wit = [255, 255, 255];
+    var leesbaar = leesbaarOpWit(primair);
     return {
-      kop: naarHex(primair),
-      link: naarHex(leesbaarOpWit(primair)),
+      kop: naarHex(leesbaar),
+      link: naarHex(leesbaar),
       accent: naarHex(accent),
       accentZacht: naarHex(meng(accent, wit, 0.82)),
-      lijn: naarHex(accent),
-      knopTekst: contrast(accent, wit) >= 3.2 ? "#ffffff" : "#2c384e",
-      kantoorNaam: naarHex(primair)
+      labelVlak: naarHex(meng(primair, wit, 0.9)),
+      donkerLink: naarHex(leesbaarOpDonker(primair, naarRgb(DONKER.tint), 7.0)),
+      donkerKnop: naarHex(leesbaarOpDonker(accent, naarRgb(DONKER.knopTekst), 4.5))
     };
   }
 
@@ -534,37 +579,25 @@ In deze nieuwsbrief zetten we drie onderwerpen voor je op een rij. Wil je weten 
   }
 
   function imgTag(src, breedte, prev, label) {
-    var stijl = 'width:' + (breedte === 700 ? '100%' : breedte + 'px') + '; max-width:' + breedte + 'px; height:auto; display:block;';
+    var stijl_ = 'width:' + breedte + 'px; max-width:100%; height:auto; display:block; border-radius:8px;';
     var alt = label || '';
     var bron = src;
     if (prev) {
       bron = previewBron(src);
-      stijl += ' background:#e6e8ec; min-height:56px; font-family:Arial,Helvetica,sans-serif; font-size:11px; color:#6b7280;';
       if (!bron) { alt = 'geen afbeelding'; }
     }
-    return '<img src="' + escAttr(bron) + '" width="' + breedte + '" alt="' + escAttr(alt) + '" style="' + stijl + '" />';
+    return '<img src="' + escAttr(bron) + '" width="' + breedte + '" alt="' + escAttr(alt) + '" style="' + stijl_ + '" />';
   }
 
   /* ---------- deelregel ---------- */
 
   var ICOON = "https://jeroen-o.github.io/hypotheek-update/assets/deel/";
 
-  /* Wil je de officiële kanaaliconen gebruiken, zet dan whatsapp.png, linkedin.png,
-     facebook.png en email.png (48x48) in assets/deel/ en zet dit op true. */
-  var gebruikIconen = true;
-
-  var KANALEN = {
-    whatsapp: { naam: "WhatsApp", vul: "", tekst: "#2c384e", rand: "#d4d9e1" },
-    linkedin: { naam: "LinkedIn", vul: "", tekst: "#2c384e", rand: "#d4d9e1" },
-    facebook: { naam: "Facebook", vul: "", tekst: "#2c384e", rand: "#d4d9e1" },
-    email:    { naam: "E-mail",   vul: "", tekst: "#2c384e", rand: "#d4d9e1" }
-  };
-
   function deelKnop(sleutel, href, naam) {
-    return '<td style="padding:0 7px 0 0;">' +
-      '<a href="' + href + '" title="Delen via ' + escAttr(naam) + '">' +
-      '<img src="' + ICOON + sleutel + '@2x.png" width="26" height="26" alt="' + escAttr(naam) + '" ' +
-      'style="width:26px; height:26px; display:block; border:0;" /></a></td>';
+    return '<td style="padding:0 8px 0 0;">' +
+      '<a href="' + href + '" title="' + escAttr(naam) + '">' +
+      '<img src="' + ICOON + sleutel + '@2x.png" width="32" height="32" alt="' + escAttr(naam) + '" ' +
+      'style="width:32px; height:32px; display:block; border:0; border-radius:4px;" /></a></td>';
   }
 
   function deelRegel(artikel, d, pal) {
@@ -577,37 +610,64 @@ In deze nieuwsbrief zetten we drie onderwerpen voor je op een rij. Wil je weten 
     var kplus = encodeURIComponent(kop + " " + url);
 
     var cellen = "";
-    if (aan.whatsapp) { cellen += deelKnop("whatsapp", "https://wa.me/?text=" + kplus, "WhatsApp"); }
-    if (aan.linkedin) { cellen += deelKnop("linkedin", "https://www.linkedin.com/sharing/share-offsite/?url=" + u, "LinkedIn"); }
-    if (aan.facebook) { cellen += deelKnop("facebook", "https://www.facebook.com/sharer/sharer.php?u=" + u, "Facebook"); }
-    if (aan.instagram) { cellen += deelKnop("instagram", escAttr(k.instagram || "https://www.instagram.com/"), "Instagram"); }
-    if (aan.email) { cellen += deelKnop("email", "mailto:?subject=" + kEnc + "&amp;body=" + u, "E-mail"); }
+    if (aan.whatsapp) { cellen += deelKnop("whatsapp", "https://wa.me/?text=" + kplus, "Deel via WhatsApp"); }
+    if (aan.linkedin) { cellen += deelKnop("linkedin", "https://www.linkedin.com/sharing/share-offsite/?url=" + u, "Deel via LinkedIn"); }
+    if (aan.facebook) { cellen += deelKnop("facebook", "https://www.facebook.com/sharer/sharer.php?u=" + u, "Deel via Facebook"); }
+    if (aan.instagram) { cellen += deelKnop("instagram", escAttr(k.instagram || "https://www.instagram.com/"), "Bekijk ons op Instagram"); }
+    if (aan.email) { cellen += deelKnop("email", "mailto:?subject=" + kEnc + "&amp;body=" + u, "Deel via e-mail"); }
 
     if (!cellen) { return ""; }
 
-    return '<table cellpadding="0" cellspacing="0" border="0" style="margin-top:14px;"><tr>' +
-      '<td style="padding:0 10px 0 0; font-family:Arial,Helvetica,sans-serif; font-size:12.5px; ' +
-      'font-weight:bold; color:#2c384e; white-space:nowrap;">Delen</td>' +
+    return '<p class="zacht" style="margin:18px 0 6px 0; font-size:14px; line-height:20px; color:' + ZACHT + ';">Deel dit artikel</p>' +
+      '<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>' +
       cellen + '</tr></table>';
+  }
+
+  function label(tekst, pal) {
+    if (!String(tekst || "").trim()) { return ""; }
+    return '<p class="label" style="margin:0 0 10px 0;"><span style="display:inline-block; ' +
+      'background-color:' + pal.labelVlak + '; color:' + INKT + '; font-size:13px; line-height:20px; font-weight:600; ' +
+      'padding:3px 10px; border-radius:20px;">' + esc(tekst) + '</span></p>';
+  }
+
+  /* soort: 'vol' (gevuld), 'rand' (omlijnd) of 'wit' (wit op het contactblok) */
+  function knop(href, tekst, naam, soort, pal) {
+    var aria = naam ? ' aria-label="' + escAttr(naam) + '"' : '';
+    var vak, kleur, dikte, pad;
+    if (soort === "rand") {
+      vak = 'class="knop-rand" style="border:2px solid ' + pal.kop + '; border-radius:8px;"';
+      kleur = pal.kop; dikte = "600"; pad = "11px 20px";
+    } else if (soort === "wit") {
+      vak = 'class="knop-wit" bgcolor="#ffffff" style="background-color:#ffffff; border-radius:8px;"';
+      kleur = pal.kop; dikte = "700"; pad = "13px 24px";
+    } else {
+      vak = 'class="knop" bgcolor="' + pal.kop + '" style="background-color:' + pal.kop + '; border-radius:8px;"';
+      kleur = "#ffffff"; dikte = "700"; pad = "13px 24px";
+    }
+    return '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;"><tr>' +
+      '<td ' + vak + '><a href="' + href + '"' + aria + ' style="display:inline-block; padding:' + pad + '; font-family:' + LETTER + '; ' +
+      'font-size:16px; line-height:26px; font-weight:' + dikte + '; color:' + kleur + '; text-decoration:none;">' + esc(tekst) + '</a></td>' +
+      '</tr></table>';
+  }
+
+  function telLink(nummer) {
+    return "tel:" + String(nummer || "").replace(/[^0-9+]/g, "");
   }
 
   function teaserHtml(t, prev, mc, nr, d, pal) {
     var bron = (mc && t.absAfbeelding) ? t.absAfbeelding : t.afbeelding;
     return [
-      '    <tr><td class="pad"' + (mc ? ' mc:edit="teaser' + nr + '"' : '') + ' style="padding:20px 30px 0 30px;">',
-      '      <table width="100%" cellpadding="0" cellspacing="0" border="0">',
+      '    <tr><td class="pad"' + (mc ? ' mc:edit="teaser' + nr + '"' : '') + ' style="padding:0 32px;">',
+      '      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="lijn" style="border-top:1px solid ' + LIJN + ';">',
       '        <tr>',
-      '          <td class="stack" valign="top" width="212" style="width:212px; padding:0 20px 0 0;">',
-      '            ' + imgTag(bron, 212, prev),
+      '          <td class="stack foto" valign="top" width="176" style="width:176px; padding:28px 24px 28px 0;">',
+      '            ' + imgTag(bron, 176, prev),
       '          </td>',
-      '          <td class="stack" valign="top">',
-      '            <p style="margin:0 0 10px 0; font-family:Arial,Helvetica,sans-serif; font-size:20px; line-height:26px; color:#333333;"><strong>' + esc(t.kop) + '</strong></p>',
-      '            <p style="margin:0 0 8px 0;">' + esc(t.tekst) + '</p>',
-      '            <table cellpadding="0" cellspacing="0" border="0" style="margin:2px 0 0 0;">',
-      '              <tr><td align="center" style="border:1px solid ' + pal.kop + '; border-radius:3px; padding:8px 18px;">',
-      '                <a href="' + escAttr(t.link) + '" style="font-family:Arial,Helvetica,sans-serif; font-size:13.5px; font-weight:bold; color:' + pal.kop + '; display:inline-block; line-height:1.3; white-space:nowrap;">Lees verder</a>',
-      '              </td></tr>',
-      '            </table>',
+      '          <td class="stack tekst" valign="top" style="padding:28px 0;">',
+      '            ' + label(t.categorie, pal),
+      '            <h2 style="margin:0 0 8px 0; font-size:20px; line-height:27px; font-weight:700; color:' + pal.kop + ';">' + esc(t.kop) + '</h2>',
+      '            <p style="margin:0 0 16px 0;">' + esc(t.tekst) + '</p>',
+      '            ' + knop(escAttr(t.link), 'Lees verder', 'Lees verder: ' + String(t.kop || ''), 'rand', pal),
       '            ' + deelRegel(t, d, pal),
       '          </td>',
       '        </tr>',
@@ -620,16 +680,19 @@ In deze nieuwsbrief zetten we drie onderwerpen voor je op een rij. Wil je weten 
     var k = d.kantoor;
     if (!k.naam && !k.logo) { return ""; }
     var logo = k.logo
-      ? '<img src="' + escAttr(k.logo) + '" alt="' + escAttr(k.naam) + '" style="max-width:180px; height:auto; display:block;" />'
-      : '<p style="margin:0; font-family:Arial,Helvetica,sans-serif; font-size:18px; line-height:24px; color:' + pal.kantoorNaam + ';"><strong>' + esc(k.naam) + '</strong></p>';
-    var rechts = [k.telefoon, k.email].filter(Boolean).map(esc).join('<br />');
+      ? '<span class="logovlak" style="display:inline-block;"><img src="' + escAttr(k.logo) + '" alt="' + escAttr(k.naam) + '" style="max-width:180px; height:auto; display:block;" /></span>'
+      : '<p style="margin:0; font-size:18px; line-height:24px; color:' + pal.kop + ';"><strong>' + esc(k.naam) + '</strong></p>';
+    var regels = [];
+    if (k.telefoon) { regels.push('<a href="' + telLink(k.telefoon) + '">' + esc(k.telefoon) + '</a>'); }
+    if (k.email) { regels.push('<a href="mailto:' + escAttr(k.email) + '">' + esc(k.email) + '</a>'); }
+    var rechts = regels.join('<br />');
     return [
-      '    <tr><td class="pad"' + (mc ? ' mc:edit="kantoor"' : '') + ' style="padding:18px 30px 14px 30px; border-bottom:1px solid #e6e8ec;">',
-      '      <table width="100%" cellpadding="0" cellspacing="0" border="0">',
+      '    <tr><td class="pad lijn"' + (mc ? ' mc:edit="kantoor"' : '') + ' style="padding:18px 32px; border-bottom:1px solid ' + LIJN + ';">',
+      '      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">',
       '        <tr>',
       '          <td class="stack" valign="middle">' + logo + '</td>',
-      '          <td class="stack" valign="middle" align="right">',
-      '            <p style="margin:0; font-family:Arial,Helvetica,sans-serif; font-size:12px; line-height:18px; color:#5b6677; text-align:right;">' + rechts + '</p>',
+      '          <td class="stack rechts" valign="middle" align="right">',
+      '            <p style="margin:0; font-size:15px; line-height:24px; text-align:right;">' + rechts + '</p>',
       '          </td>',
       '        </tr>',
       '      </table>',
@@ -645,7 +708,7 @@ In deze nieuwsbrief zetten we drie onderwerpen voor je op een rij. Wil je weten 
       (k.afm ? " onder nummer " + esc(k.afm) : ""));
     if (k.kvk) { regels.push("KvK-nummer " + esc(k.kvk)); }
     regels.push("Aangesloten bij KiFiD" + (k.kifid ? " onder nummer " + esc(k.kifid) : ""));
-    return regels.join("<br /><br />");
+    return regels.join("<br />");
   }
 
   function kantoorFooter(d, pal) {
@@ -653,98 +716,97 @@ In deze nieuwsbrief zetten we drie onderwerpen voor je op een rij. Wil je weten 
     var regels = [];
     if (k.naam) { regels.push('<strong>' + esc(k.naam) + '</strong>'); }
     if (k.adres) { regels.push(esc(k.adres)); }
-    if (k.postcode || k.plaats) { regels.push(esc((k.postcode + " " + k.plaats).trim())); }
-    if (k.telefoon) { regels.push(esc(k.telefoon)); }
-    if (k.email) { regels.push('<a href="mailto:' + escAttr(k.email) + '" style="color:' + pal.link + ';">' + esc(k.email) + '</a>'); }
-    if (k.website) { regels.push('<a href="' + escAttr(k.website) + '" style="color:' + pal.link + ';">' + esc(String(k.website).replace(/^https?:\/\//, "")) + '</a>'); }
+    if (k.postcode || k.plaats) { regels.push(esc(((k.postcode || "") + " " + (k.plaats || "")).trim())); }
+    if (k.telefoon) { regels.push('<a href="' + telLink(k.telefoon) + '">' + esc(k.telefoon) + '</a>'); }
+    if (k.email) { regels.push('<a href="mailto:' + escAttr(k.email) + '">' + esc(k.email) + '</a>'); }
+    if (k.website) { regels.push('<a href="' + escAttr(k.website) + '">' + esc(String(k.website).replace("https://", "").replace("http://", "")) + '</a>'); }
     if (!regels.length) { return ''; }
-    return '<p style="font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:17px; color:#5b6677; margin:0 0 12px 0;">' + regels.join('<br />') + '</p>';
+    return '<p style="font-size:14px; line-height:26px; color:' + ZACHT + '; margin:0;">' + regels.join('<br />') + '</p>';
   }
 
   function body(d, prev, mc) {
     var pal = palet(d);
-    var intro = d.intro.alineas.map(function (a) { return '          <p>' + esc(a) + '</p>'; }).join("\n");
-    var headerSrc = mc ? absUrl(d.header_src, d) : d.header_src;
-    var hoofdSrc = mc ? absUrl(d.hoofdartikel.afbeelding, d) : d.hoofdartikel.afbeelding;
+    var k = d.kantoor || {};
+    var cta = d.cta || {};
+    var intro = d.intro.alineas.map(function (a) { return '      <p>' + esc(a) + '</p>'; }).join("\n");
+    var hoofd = d.hoofdartikel;
+    var hoofdSrc = mc ? absUrl(hoofd.afbeelding, d) : hoofd.afbeelding;
+    var hoofdLabel = "Uitgelicht" + (String(hoofd.categorie || "").trim() ? " \u00b7 " + hoofd.categorie : "");
+    var editie = d.editie ? "Editie " + esc(d.editie) : "";
+    var ctaZin = (String(cta.linktekst || "") + String(cta.na || "")).trim();
+    ctaZin = ctaZin ? '\n      <p style="margin:0 0 18px 0; color:#ffffff;">' + esc(ctaZin) + '</p>' : '';
+    var bel = k.telefoon ? '\n      <p style="margin:16px 0 0 0; font-size:15px; color:#ffffff;">Of bel ' +
+      '<a href="' + telLink(k.telefoon) + '" style="color:#ffffff;">' + esc(k.telefoon) + '</a></p>' : '';
+    function bewerk(naam) { return mc ? ' mc:edit="' + naam + '"' : ''; }
 
     return [
-      '<table class="body" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f9f9f9;">',
-      '<tr><td align="center" style="padding:0;">',
+      '<table role="presentation" class="bg" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:' + VLAK + ';">',
+      '<tr><td align="center" style="padding:24px 12px 40px 12px;">',
       '',
-      '  <table class="container" width="700" cellpadding="0" cellspacing="0" border="0" style="width:700px; max-width:700px; background-color:#ffffff;">',
+      '  <table role="presentation" class="wrap kaart" width="640" cellpadding="0" cellspacing="0" border="0" style="width:640px; max-width:640px; background-color:#ffffff;">',
       '',
-      '    <tr><td align="center" style="padding:0; line-height:0;">',
-      '      ' + imgTag(headerSrc, 700, prev, 'Hypotheken Update'),
-      '    </td></tr>',
-      '',
-      kantoorBalk(d, prev, mc, pal),
-      '    <tr><td style="padding:0;">',
-      '      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:' + pal.accentZacht + ';">',
-      '        <tr><td class="pad"' + (mc ? ' mc:edit="intro"' : '') + ' style="padding:28px 30px 16px 30px;">',
-      '          <h1 style="color:' + pal.kop + ';">' + esc(d.intro.kop) + '</h1>',
-      intro,
-      '        </td></tr>',
+      '    <tr><td class="pad kopbalk" bgcolor="' + MERK_BLAUW + '" style="background-color:' + MERK_BLAUW + '; padding:22px 32px;">',
+      '      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">',
+      '        <tr>',
+      '          <td class="stack" valign="middle"><p style="margin:0; font-size:24px; line-height:30px; font-weight:700; color:#ffffff;">Hypotheken<span style="color:' + MERK_GOUD + ';">.Update</span></p></td>',
+      '          <td class="stack rechts" valign="middle" align="right"><p style="margin:0; font-size:14px; line-height:20px; color:#ffffff; text-align:right;">' + editie + '</p></td>',
+      '        </tr>',
       '      </table>',
       '    </td></tr>',
       '',
-      '    <tr><td class="pad"' + (mc ? ' mc:edit="hoofdartikel"' : '') + ' style="padding:30px 30px 10px 30px;">',
-      '      <table width="100%" cellpadding="0" cellspacing="0" border="0">',
+      kantoorBalk(d, prev, mc, pal),
+      '    <tr><td class="pad intro"' + bewerk('intro') + ' bgcolor="' + pal.accentZacht + '" style="background-color:' + pal.accentZacht + '; padding:32px 32px 22px 32px;">',
+      '      <h1 style="margin:0 0 14px 0; font-size:28px; line-height:35px; font-weight:700; color:' + pal.kop + ';">' + esc(d.intro.kop) + '</h1>',
+      intro,
+      '    </td></tr>',
+      '',
+      '    <tr><td class="pad"' + bewerk('hoofdartikel') + ' style="padding:32px 32px 30px 32px;">',
+      '      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">',
       '        <tr>',
-      '          <td class="stack" valign="top" width="370" style="width:370px; padding:0 20px 0 0;">',
-      '            <h2 style="color:' + pal.kop + ';">' + esc(d.hoofdartikel.kop) + '</h2>',
-      '            <p>' + esc(d.hoofdartikel.tekst) + '</p>',
-      '            <table cellpadding="0" cellspacing="0" border="0" style="margin-top:14px;">',
-      '              <tr><td align="center" bgcolor="' + pal.accent + '" style="background-color:' + pal.accent + '; padding:11px 26px;">',
-      '                <a href="' + escAttr(d.hoofdartikel.link) + '" style="font-family:Helvetica,Arial,sans-serif; font-size:16px; color:' + pal.knopTekst + '; display:inline-block;">Lees verder</a>',
-      '              </td></tr>',
-      '            </table>',
-      '            ' + deelRegel(d.hoofdartikel, d, pal),
+      '          <td class="stack hoofdfoto" valign="top" width="248" style="width:248px; padding:0 28px 0 0;">',
+      '            ' + imgTag(hoofdSrc, 248, prev),
       '          </td>',
-      '          <td class="stack" valign="top" width="200" style="width:200px;">',
-      '            ' + imgTag(hoofdSrc, 200, prev),
+      '          <td class="stack" valign="top">',
+      '            ' + label(hoofdLabel, pal),
+      '            <h2 style="margin:0 0 10px 0; font-size:24px; line-height:31px; font-weight:700; color:' + pal.kop + ';">' + esc(hoofd.kop) + '</h2>',
+      '            <p style="margin:0 0 18px 0;">' + esc(hoofd.tekst) + '</p>',
+      '            ' + knop(escAttr(hoofd.link), 'Lees het hele artikel', 'Lees het hele artikel: ' + String(hoofd.kop || ''), 'vol', pal),
+      '            ' + deelRegel(hoofd, d, pal),
       '          </td>',
       '        </tr>',
       '      </table>',
       '    </td></tr>',
       '',
       d.teasers.map(function (t, i) {
-        var kopie = { kop: t.kop, tekst: t.tekst, link: t.link, afbeelding: t.afbeelding };
+        var kopie = { kop: t.kop, categorie: t.categorie, tekst: t.tekst, link: t.link, afbeelding: t.afbeelding };
         if (mc) { kopie.absAfbeelding = absUrl(t.afbeelding, d); }
         return teaserHtml(kopie, prev, mc, i + 1, d, pal);
       }).join("\n"),
       '',
-      '    <tr><td style="height:26px; line-height:26px; font-size:0;">&nbsp;</td></tr>',
-      '',
-      '    <tr><td class="pad"' + (mc ? ' mc:edit="afsluiting"' : '') + ' style="padding:24px 30px 6px 30px; border-top:1px solid ' + pal.lijn + ';">',
-      '      <p style="margin:0;">' + esc(d.cta.voor) + ' <a href="mailto:' + escAttr(d.kantoor.email) + '" style="color:' + pal.link + ';">' + esc(d.cta.linktekst) + '</a>' + esc(d.cta.na) + '</p>',
+      '    <tr><td class="pad cta"' + bewerk('afsluiting') + ' bgcolor="' + pal.kop + '" style="background-color:' + pal.kop + '; padding:30px 32px;">',
+      '      <h2 style="margin:0 0 8px 0; font-size:22px; line-height:29px; font-weight:700; color:#ffffff;">' + esc(cta.voor) + '</h2>' + ctaZin,
+      '      ' + knop('mailto:' + escAttr(k.email), 'Neem contact met ons op', '', 'wit', pal) + bel,
       '    </td></tr>',
       '',
-      '    <tr><td class="pad"' + (mc ? ' mc:edit="footer"' : '') + ' style="padding:26px 30px 24px 30px;">',
-      '      <table width="100%" cellpadding="0" cellspacing="0" border="0">',
+      '    <tr><td class="pad voet"' + bewerk('footer') + ' style="padding:26px 32px 28px 32px;">',
+      '      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">',
       '        <tr>',
-      '          <td class="stack" valign="top" width="55%" style="width:55%;">',
+      '          <td class="stack" valign="top" width="50%" style="width:50%; padding:0 16px 14px 0;">',
       '            ' + kantoorFooter(d, pal),
-      '            <p style="font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:16px; color:#8d8d8d; margin:0;">',
-      '              <span style="text-decoration:underline;">Disclaimer</span><br />',
-      '              ' + esc(d.disclaimer),
-      '            </p>',
       '          </td>',
-      '          <td class="stack" valign="top" width="45%" align="right" style="width:45%;">',
-      '            <p style="font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:16px; color:#8d8d8d; margin:0; text-align:right;">',
-      '              ' + registerRegels(d),
-      '            </p>',
+      '          <td class="stack" valign="top" width="50%" style="width:50%; padding:0 0 14px 0;">',
+      '            <p style="font-size:14px; line-height:22px; color:' + ZACHT + '; margin:0;">' + registerRegels(d) + '</p>',
       '          </td>',
       '        </tr>',
       '      </table>',
+      '      <p style="font-size:14px; line-height:22px; color:' + ZACHT + '; margin:6px 0 0 0;"><strong>Disclaimer</strong><br />' + esc(d.disclaimer) + '</p>',
       '    </td></tr>',
       '',
       '  </table>',
       '',
-      '  <table class="container" width="700" cellpadding="0" cellspacing="0" border="0" style="width:700px; max-width:700px;">',
-      '    <tr><td align="center" style="padding:18px 20px 30px 20px;">',
-      '      <p style="margin:0; font-family:Arial,Helvetica,sans-serif; font-size:12px; color:#00588c; text-align:center;">',
-      '        <a href="' + (mc ? '*|UNSUB|*' : escAttr(d.afmeld_link)) + '" style="color:' + pal.link + ';">Afmelden voor de nieuwskrant</a>',
-      '      </p>',
+      '  <table role="presentation" class="wrap" width="640" cellpadding="0" cellspacing="0" border="0" style="width:640px; max-width:640px;">',
+      '    <tr><td align="center" style="padding:20px 20px 0 20px;">',
+      '      <p class="zacht" style="margin:0; font-size:14px; line-height:22px; color:' + ZACHT + '; text-align:center;"><a href="' + (mc ? '*|UNSUB|*' : escAttr(d.afmeld_link)) + '" style="display:inline-block; padding:6px 0;">Afmelden voor deze nieuwsbrief</a></p>',
       '    </td></tr>',
       '  </table>',
       '',
@@ -757,17 +819,19 @@ In deze nieuwsbrief zetten we drie onderwerpen voor je op een rij. Wil je weten 
     var H = "head";
     return [
       '<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">',
-      mc ? '<html xmlns="http://www.w3.org/1999/xhtml" xmlns:mc="http://www.mailchimp.com/ns/mc.xsd">'
-         : '<html xmlns="http://www.w3.org/1999/xhtml">',
+      mc ? '<html lang="nl" xmlns="http://www.w3.org/1999/xhtml" xmlns:mc="http://www.mailchimp.com/ns/mc.xsd">'
+         : '<html lang="nl" xmlns="http://www.w3.org/1999/xhtml">',
       '<' + H + '>',
       '<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />',
       '<meta name="viewport" content="width=device-width, initial-scale=1.0" />',
+      '<meta name="color-scheme" content="light dark" />',
+      '<meta name="supported-color-schemes" content="light dark" />',
       '<title>' + (mc ? '*|MC:SUBJECT|*' : esc(d.titel)) + '</title>',
       '<style type="text/css">',
-      '  ' + STIJL,
+      '  ' + stijl(palet(d)),
       '</style>',
       '</' + H + '>',
-      '<body style="margin:0; padding:0; background-color:#f9f9f9;">',
+      '<body style="margin:0; padding:0; background-color:' + VLAK + ';">',
       '',
       body(d, false, mc),
       '',
@@ -900,7 +964,7 @@ In deze nieuwsbrief zetten we drie onderwerpen voor je op een rij. Wil je weten 
     huidig.mailchimp = volledigeHtml(d, true);
     huidig.json = JSON.stringify(d, null, 2);
 
-    $("preview").srcdoc = '<style>' + STIJL + '</style>' + body(d, true, false);
+    $("preview").srcdoc = '<!DOCTYPE html><html lang="nl"><meta name="color-scheme" content="light dark"><style>' + stijl(palet(d)) + '</style>' + body(d, true, false);
     setTimeout(schaalPreview, 60);
     $("padTekst").textContent = "hypnwkr/" + (d.editie || "000") + "_" + (d.code || "xxx") + "/index.html";
 
@@ -943,7 +1007,7 @@ In deze nieuwsbrief zetten we drie onderwerpen voor je op een rij. Wil je weten 
     if (keuze === "knop") {
       var href = l.basis + "site/nieuws.html?" + l.vraag;
       return '<a href="' + href + '" target="_blank" rel="noopener"\n' +
-        '   style="display:inline-block; background:' + pal.accent + '; color:' + pal.knopTekst + ';\n' +
+        '   style="display:inline-block; background:' + pal.kop + '; color:#ffffff;\n' +
         '          font-family:Arial,Helvetica,sans-serif; font-size:16px; font-weight:bold;\n' +
         '          text-decoration:none; padding:13px 24px; border-radius:2px;">\n' +
         '  Lees het laatste hypotheeknieuws\n' +
@@ -1054,7 +1118,7 @@ In deze nieuwsbrief zetten we drie onderwerpen voor je op een rij. Wil je weten 
       var al = (d.intro && d.intro.alineas) || [];
       $("introTekst").value = Array.isArray(al) ? al.join("\n\n") : String(al);
       var h = d.hoofdartikel || {};
-      $("hKop").value = h.kop || ""; $("hTekst").value = h.tekst || "";
+      $("hKop").value = h.kop || ""; $("hCat").value = h.categorie || ""; $("hTekst").value = h.tekst || "";
       $("hLink").value = h.link || ""; $("hImg").value = h.afbeelding || "";
       teasers = Array.isArray(d.teasers) ? d.teasers.slice() : [];
       var del = d.delen || {};

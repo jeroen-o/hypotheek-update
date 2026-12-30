@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Verhuren van de woning en hypotheek gaan vaak niet goed samen",
+    "categorie": "Woning kopen",
     "tekst": "In dit artikel lichten wij toe waarom het verhuren van een woning waarop een hypotheek rust niet altijd een verstandige keuze is.",
     "link": "https://hypotheken-update.nl/?p=904",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huren-of-kopen-twijfel.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Bestaande schulden beperken mogelijkheid om woning te kopen",
+      "categorie": "Lenen en toetsing",
       "tekst": "Het advies aan jongeren die het plan hebben een woning te kopen: voorkom zo veel mogelijk het aangaan van schulden voordat de financiering van de woning rond is.",
       "link": "https://hypotheken-update.nl/?p=910",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/rekenmachine-op-notitieblok.jpg"
     },
     {
       "kop": "Hypotheek zonder dekking overlijden? Vaak een onverantwoorde gok!",
+      "categorie": "Verzekeren",
       "tekst": "Het komt steeds vaker voor dat mensen de aankoop van een woning financieren maar in verband met deze schuld geen overlijdensrisicoverzekering afsluiten.",
       "link": "https://hypotheken-update.nl/?p=912",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/kaars-in-handen-overlijden.jpg"
     },
     {
       "kop": "Niet alleen uw auto moet af en toe worden nagekeken!",
+      "categorie": "Rente",
       "tekst": "Wij vinden het heel normaal dat na een bepaald aantal kilometers de auto even naar de garage moet om te worden nagekeken.",
       "link": "https://hypotheken-update.nl/?p=914",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/nieuwe-auto-sleutel-overhandigen.jpg"

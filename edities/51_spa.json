@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Spannend wat hypotheekrente gaat doen",
+    "categorie": "Rente",
     "tekst": "De financiële markten zijn nerveus. Wat gaan de aandelenkoersen doen? Gaat de rente weer stijgen? De komende maanden worden best een beetje spannend.",
     "link": "https://hypotheken-update.nl/?p=1606",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/rekenmachine-en-cijfers-rente.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Fundering wordt bij taxaties belangrijker",
+      "categorie": "Fundering en risico",
       "tekst": "Wanneer u voor de financiering van de aankoop van een woning een hypotheek wilt afsluiten, dan vraagt de bank altijd om een taxatierapport.",
       "link": "https://hypotheken-update.nl/?p=1608",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/scheur-in-beton-fundering.jpg"
     },
     {
       "kop": "Niet kunnen kopen? Dan maar verbouwen",
+      "categorie": "Woning kopen",
       "tekst": "De vraag naar koopwoningen is al lange tijd veel groter dan het aanbod. Daardoor zijn de prijzen hoog.",
       "link": "https://hypotheken-update.nl/?p=1610",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/graafmachine-nieuwbouw.jpg"
     },
     {
       "kop": "Kinderen onterven?",
+      "categorie": "Schenken en familie",
       "tekst": "De waarde van de eigen woning is tegenwoordig vaak het belangrijkste vermogensonderdeel van een erfenis. Soms zijn er redenen waarom ouders een of meerdere kinderen willen onterven.",
       "link": "https://hypotheken-update.nl/?p=1612",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/spaarvarkens-wit-partnerpensioen.jpg"

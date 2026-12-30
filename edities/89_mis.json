@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Misverstanden rondom hypotheekrenteaftrek",
+    "categorie": "Belasting en aftrek",
     "tekst": "Wanneer je een hoog inkomen hebt, betaal je – deels – een hogere inkomstenbelasting. Tot een inkomen van €75.518 betaal je in 2024 36,97% belasting.",
     "link": "https://hypotheken-update.nl/?p=3019",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/rekenmachine-en-papieren-bureau.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Stiekem woning verhuren? Niet doen!",
+      "categorie": "Woning kopen",
       "tekst": "Er is een groot tekort aan woonruimte. Dat geldt voor woningen die te koop zijn maar net zo goed voor huurwoningen.",
       "link": "https://hypotheken-update.nl/?p=3021",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/pand-verhuurd-rode-gevel.jpg"
     },
     {
       "kop": "Woning verbouwen? Overweeg BouwGarant",
+      "categorie": "Woning kopen",
       "tekst": "Wanneer je overweegt een woning te gaan bouwen of verbouwen ga je een periode tegemoet waarin er veel gaat gebeuren.",
       "link": "https://hypotheken-update.nl/?p=3023",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/graafmachine-nieuwbouw.jpg"
     },
     {
       "kop": "Aantal huurwoningen neemt in snel tempo af",
+      "categorie": "Woning kopen",
       "tekst": "Het woningaanbod in de vrije huursector daalt flink. Het exacte aantal woningen dat te huur staat is niet centraal geregistreerd.",
       "link": "https://hypotheken-update.nl/?p=3025",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huren-of-kopen-twijfel.jpg"

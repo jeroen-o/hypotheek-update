@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Leenstelsel afschaffen en gevolgen voor hypotheek",
+    "categorie": "Lenen en toetsing",
     "tekst": "De afschaffing van het leenstelsel zal iets zijn waarover het nieuwe kabinet moet beslissen. Het heeft hoe dan ook grote gevolgen voor afgestudeerde jongeren bij het kopen van een woning.",
     "link": "https://hypotheken-update.nl/?p=1757",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/geld-huissleutels-en-rekenmachine.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Steeds meer mensen kiezen ervoor om aflossing hypotheek uit te stellen",
+      "categorie": "Aflossen",
       "tekst": "Een hypotheek is niets meer of minder dan een geldlening die op enig moment moet worden terugbetaald. Misschien kom je wel eens de term “aflosvrije hypotheek” tegen.",
       "link": "https://hypotheken-update.nl/?p=1759",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/munten-stapels-aflopend-hand.jpg"
     },
     {
       "kop": "Er zijn echt grote verschillen tussen hypotheken",
+      "categorie": "Rente",
       "tekst": "Een hypothecair krediet ga je vaak aan voor een lange periode. Natuurlijk is de rente die je over de lening moet betalen belangrijk.",
       "link": "https://hypotheken-update.nl/?p=1761",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/hypotheek-goedgekeurd-met-sleutel-en-rekenmachine.jpg"
     },
     {
       "kop": "Je mag met een hypotheek niet zomaar je woning gaan verhuren",
+      "categorie": "Woning kopen",
       "tekst": "Er is een klik en er ontstaat een relatie. Een tijdje later besluit je te gaan samenwonen. Die ander heeft ook een woning.",
       "link": "https://hypotheken-update.nl/?p=1763",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/pand-verhuurd-rode-gevel.jpg"

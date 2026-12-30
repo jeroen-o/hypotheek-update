@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Aflosvrije hypotheek minder vanzelfsprekend: wees voorbereid op veranderend acceptatiebeleid",
+    "categorie": "Aflossen",
     "tekst": "Jarenlang kozen veel huiseigenaren voor een aflosvrije hypotheek vanwege de lage lasten. Strengere eisen van geldverstrekkers veranderen dat beeld.",
     "link": "https://hypotheken-update.nl/?p=3651",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/munten-stapels-aflopend-hand.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Let bij aankoop woning ook op klimaatrisico's: funderingsschade kan grote gevolgen hebben",
+      "categorie": "Woning kopen",
       "tekst": "Bij de aankoop van een woning draait het vaak om locatie, onderhoud en financiering. Toch spelen ook klimaatrisico's een steeds grotere rol.",
       "link": "https://hypotheken-update.nl/?p=3653",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/scheur-in-gevel-fundering.jpg"
     },
     {
       "kop": "Hypotheek aanvragen? Consumptieve leningen hebben invloed",
+      "categorie": "Lenen en toetsing",
       "tekst": "Bij het aanvragen van een hypotheek wordt vaak gekeken naar inkomen en rente, maar bestaande leningen spelen minstens zo'n grote rol.",
       "link": "https://hypotheken-update.nl/?p=3655",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/stel-rekent-samen.jpg"
     },
     {
       "kop": "De familielening: helpen met een woning vraagt om goede voorbereiding",
+      "categorie": "Schenken en familie",
       "tekst": "Steeds meer ouders ondersteunen hun kind bij de aankoop van een woning met een familielening. Door de hoge huizenprijzen is dat vaak welkom.",
       "link": "https://hypotheken-update.nl/?p=3657",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huisje-groen-handen-familie.jpg"

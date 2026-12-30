@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Veel ontwikkelingen op de woningmarkt",
+    "categorie": "Woning kopen",
     "tekst": "De hypotheekrente bevindt zich nog steeds op een historisch laag niveau.",
     "link": "https://hypotheken-update.nl/?p=173",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/monopoly-kanskaart-huisjes.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Wordt het verkrijgen van een hypotheek moeilijker?",
+      "categorie": "Rente",
       "tekst": "De hypotheekrente is op dit moment zeer laag. Een lage hypotheekrente leidt ertoe, dat banken hierover een lagere marge (winst) behalen.",
       "link": "https://hypotheken-update.nl/?p=176",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huis-papier-met-munten-en-rekenmachine.jpg"
     },
     {
       "kop": "Neem de tijd om over uw hypotheek te praten",
+      "categorie": "Lenen en toetsing",
       "tekst": "De wijze waarop u de aankoop van uw woning financiert, heeft voor vele jaren invloed op het deel van uw inkomen dat u dagelijks naar eigen keuze kunt besteden.",
       "link": "https://hypotheken-update.nl/?p=178",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/stel-tekent-contract-bij-adviseur.jpg"
     },
     {
       "kop": "Wij zijn onafhankelijk",
+      "categorie": "Samen en scheiden",
       "tekst": "Ons kantoor is onafhankelijk. Dat betekent dat geen enkele bank of verzekeringsmaatschappij kan bepalen welke hypotheek wij u adviseren.",
       "link": "https://hypotheken-update.nl/?p=180",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/polis-bespreken-aan-tafel.jpg"

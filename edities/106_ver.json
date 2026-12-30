@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Verkopers van woningen hebben ook hun voorkeuren",
+    "categorie": "Woning kopen",
     "tekst": "Wanneer je op zoek bent naar een woning zal je voorkeuren hebben. Maar ook verkopers hebben hun voorkeuren.",
     "link": "https://hypotheken-update.nl/?p=3622",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/te-koop-bord.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Heb jij een hypotheek die (deels) aflosvrij is? Let dan op!",
+      "categorie": "Aflossen",
       "tekst": "Ongeveer de helft van de hypotheken in Nederland bestaat deels uit een aflosvrij gedeelte. Bezit je er ook een, let dan de komende tijd goed op.",
       "link": "https://hypotheken-update.nl/?p=3624",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/munten-aflopend-met-houten-huisje.jpg"
     },
     {
       "kop": "Relatie beëindigd? Financiële keuzes rond de woning vragen om goed advies",
+      "categorie": "Samen en scheiden",
       "tekst": "Bij het einde van een relatie komen emoties en praktische vragen samen. Beslissingen over de woning en de hypotheek spelen daarbij een grote rol.",
       "link": "https://hypotheken-update.nl/?p=3626",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/scheiding-ringen-en-papieren.jpg"
     },
     {
       "kop": "Samen een hypotheek: denk ook na over morgen",
+      "categorie": "Samen en scheiden",
       "tekst": "Wanneer je samen met je partner een woning koopt, is het goed vooruit te kijken. Een gezamenlijke hypotheek brengt ook gedeelde verplichtingen mee.",
       "link": "https://hypotheken-update.nl/?p=3628",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/geld-huissleutels-en-rekenmachine.jpg"

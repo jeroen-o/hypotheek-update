@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "De ene rente is de andere niet",
+    "categorie": "Rente",
     "tekst": "Je ziet ze op internet en in kranten en tijdschriften: tabellen waarin de rentes worden vermeld die de verschillende banken rekenen voor een hypotheek, met op één de bank met de “laagste” rente.",
     "link": "https://hypotheken-update.nl/?p=3281",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/procentteken-groen.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Meenemen van je hypotheekrente: let op, er zijn grote verschillen",
+      "categorie": "Rente",
       "tekst": "In de afgelopen jaren hebben veel consumenten een woning gekocht of gefinancierd tegen een lage rente.",
       "link": "https://hypotheken-update.nl/?p=3283",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/rekenmachine-en-cijfers-rente.jpg"
     },
     {
       "kop": "Schade aan de fundering van de woning : een niet te onderschatten probleem",
+      "categorie": "Fundering en risico",
       "tekst": "Onder meer, maar niet alleen daardoor, is het zeker dat een aanzienlijk aantal woningen in Nederland te maken heeft of in de toekomst te maken krijgt met schade aan de fundering.",
       "link": "https://hypotheken-update.nl/?p=3285",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/scheur-in-beton-fundering.jpg"
     },
     {
       "kop": "Huizenprijzen in 2024 weer fors gestegen",
+      "categorie": "Lenen en toetsing",
       "tekst": "Volgens recente cijfers van het CBS en het Kadaster zijn de huizenprijzen in bijna alle Nederlandse gemeenten gestegen tot en met het vierde kwartaal van 2024.",
       "link": "https://hypotheken-update.nl/?p=3287",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huiswaarde-woning-euro-vraagteken.jpg"

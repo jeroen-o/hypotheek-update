@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Aandacht in media voor naheffing bij spaarhypotheek",
+    "categorie": "Rente",
     "tekst": "In Nederland werd tot 2013 de spaarhypotheek aangeboden. Simpel gezegd gaat het bij deze hypotheek feitelijk om twee producten.",
     "link": "https://hypotheken-update.nl/?p=233",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/spaarvarken-met-munten.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Ook ondernemers komen steeds vaker in aanmerking voor een hypotheek",
+      "categorie": "Lenen en toetsing",
       "tekst": "Een geldverstrekker die een lening verstrekt, wil zo veel mogelijk zekerheid dat de lening ook wordt terugbetaald.",
       "link": "https://hypotheken-update.nl/?p=239",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/zzper-achter-laptop.jpg"
     },
     {
       "kop": "Voor 14 juli 2016 betaalde boeterente",
+      "categorie": "Aflossen",
       "tekst": "Indien u een hypotheek eerder aflost dan met de geldverstrekker was afgesproken, dan kan het voorkomen dat u een boete moet betalen.",
       "link": "https://hypotheken-update.nl/?p=241",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/geld-verscheuren-lichte-achtergrond.jpg"
     },
     {
       "kop": "DNB: Hypotheekrente stabiliseert",
+      "categorie": "Rente",
       "tekst": "De Nederlandsche Bank heeft recent bekend gemaakt dat de hypotheekrente in Nederland stabiliseert.",
       "link": "https://hypotheken-update.nl/?p=243",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/procentteken-groen.jpg"

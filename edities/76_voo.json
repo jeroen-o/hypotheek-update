@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Voorbehoud maken bij aankoop woning? Verstandig!",
+    "categorie": "Woning kopen",
     "tekst": "Wanneer je een bod uitbrengt op een woning en de verkoper dit bod aanvaardt, wordt er een koopovereenkomst opgesteld.",
     "link": "https://hypotheken-update.nl/?p=2516",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/houten-huisje-sleutels-contract.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "“Meetekenen” ouders op hypotheek? Wat is dat?",
+      "categorie": "Schenken en familie",
       "tekst": "Er zijn verschillende manieren om starters op de woningmarkt een financieel steuntje in de rug te geven bij de aankoop van een woning.",
       "link": "https://hypotheken-update.nl/?p=2518",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huisje-groen-handen-familie.jpg"
     },
     {
       "kop": "Wat kan de huiseigenaar in de toekomst verwachten?",
+      "categorie": "Woning kopen",
       "tekst": "Wanneer je een woning koopt, doe je dat vaak in de verwachting langere tijd in die woning te blijven wonen.",
       "link": "https://hypotheken-update.nl/?p=2520",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huisje-in-hand-huiseigenaar.jpg"
     },
     {
       "kop": "Nieuwbouw? Niet zonder zorgen of risico’s",
+      "categorie": "Verzekeren",
       "tekst": "Je eigen woning ontwerpen? Of intekenen op een nieuwbouwproject waarbij je elke dag de bouw van jouw nieuwe woning ziet vorderen?",
       "link": "https://hypotheken-update.nl/?p=2522",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/rekenmachine-met-geld-bij-nieuwbouwhuis.jpg"

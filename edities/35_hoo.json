@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Hoofdelijk aansprakelijkheid niet altijd even eerlijk",
+    "categorie": "Samen en scheiden",
     "tekst": "Wanneer twee mensen samen een woning kopen en hiervoor een hypotheek afsluiten, zal de geldverstrekker bijna altijd bepalen dat beide partners “hoofdelijk aansprakelijk” zijn.",
     "link": "https://hypotheken-update.nl/?p=1112",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huwelijksaanzoek-stel-knuffelt.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Nationale Hypotheek Garantie is geen garantie op een uitkering bij betalingsproblemen!",
+      "categorie": "Lenen en toetsing",
       "tekst": "Een hypotheek met een Nationale Hypotheek Garantie, NHG, biedt een belangrijk extra vangnet voor als in de toekomst betalingsproblemen ontstaan.",
       "link": "https://hypotheken-update.nl/?p=1118",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huis-met-paraplu-en-munten.jpg"
     },
     {
       "kop": "Nieuwe regels voor partneralimentatie",
+      "categorie": "Samen en scheiden",
       "tekst": "Als er sprake is van een huwelijk of geregistreerd partnerschap kan, wanneer deze relatie eindigt, recht ontstaan op alimentatie.",
       "link": "https://hypotheken-update.nl/?p=1120",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/koppel-hand-in-hand.jpg"
     },
     {
       "kop": "Uw woning heeft al een energielabel. Maar is dit het juiste?",
+      "categorie": "Verduurzamen",
       "tekst": "Wanneer u ooit uw woning wilt verkopen moet uw woning een “energie-label” hebben. Op dit moment heeft uw woning een “voorlopig” energielabel.",
       "link": "https://hypotheken-update.nl/?p=1122",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/energielabel-huis-a-tot-g.jpg"

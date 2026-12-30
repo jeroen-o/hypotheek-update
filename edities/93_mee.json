@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Meer kansen op een koopwoning voor uitzendkrachten",
+    "categorie": "Lenen en toetsing",
     "tekst": "Wanneer je bij een bank een lening aanvraagt voor de aanschaf van een woning, wil de bank voldoende zekerheid hebben dat je de rente en aflossing op de langere termijn kan betalen.",
     "link": "https://hypotheken-update.nl/?p=3177",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/handdruk-sollicitatie-loonstijging.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Financiële steun en advies voor verduurzaming van woningen met laag energielabel",
+      "categorie": "Verduurzamen",
       "tekst": "Het energielabel van een woning geeft aan hoe energiezuinig een huis is. Dit label loopt van A (zeer energiezuinig) tot G (minst energiezuinig).",
       "link": "https://hypotheken-update.nl/?p=3179",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/energielabel-huis-a-tot-g.jpg"
     },
     {
       "kop": "Wanneer jouw salaris stijgt dan…",
+      "categorie": "Lenen en toetsing",
       "tekst": "Naarmate jij een hoger inkomen krijgt, kan je ook een hoger bedrag bij de bank lenen voor de financiering van de aankoop van een woning.",
       "link": "https://hypotheken-update.nl/?p=3181",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/formulier-invullen-klembord.jpg"
     },
     {
       "kop": "Oversluiten van je hypotheek zinvol? Laat je adviseren!",
+      "categorie": "Rente",
       "tekst": "De rente op hypotheken is de laatste tijd weer aan het dalen.",
       "link": "https://hypotheken-update.nl/?p=3183",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/procenttekens-met-vergrootglas.jpg"

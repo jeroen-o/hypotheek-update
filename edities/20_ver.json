@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Verstandig besluit: Duurzaam maken van uw woning",
+    "categorie": "Verduurzamen",
     "tekst": "Het duurzaam maken van uw woning is een verstandig besluit. De maatregelen komen de waarde van uw woning ten goede en u bespaart kosten die in de komende jaren steeds hoger zullen worden.",
     "link": "https://hypotheken-update.nl/?p=700",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huis-met-sjaal-isolatie.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Hypotheek vervroegd aflossen? Verder kijken dan alleen de hypotheek",
+      "categorie": "Aflossen",
       "tekst": "Veel mensen besluiten vrijwillig om een deel van hun hypotheekschuld vervroegd af te lossen.",
       "link": "https://hypotheken-update.nl/?p=706",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/munten-stapelen-aflossen.jpg"
     },
     {
       "kop": "De Nationale Hypotheek Garantie: vangnet maar geen hangmat",
+      "categorie": "Lenen en toetsing",
       "tekst": "De Nationale Hypotheek Garantie is een initiatief van het Waarborgfonds Eigen Woningen en bestaat sinds 1993. Het is een voortzetting van de daarvoor bestaande “gemeentegarantie”.",
       "link": "https://hypotheken-update.nl/?p=708",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/poppetje-beschermd-door-handen.jpg"
     },
     {
       "kop": "Optie: Van dure regio naar goedkope regio verhuizen",
+      "categorie": "Woning kopen",
       "tekst": "Niet in alle delen van Nederland is er woningschaarste. Een voorbeeld uit de praktijk.",
       "link": "https://hypotheken-update.nl/?p=710",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/stel-tussen-verhuisdozen.jpg"

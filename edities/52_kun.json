@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Niet kunnen kopen? Dan maar verbouwen",
+    "categorie": "Woning kopen",
     "tekst": "De vraag naar koopwoningen is al lange tijd veel groter dan het aanbod. Daardoor zijn de prijzen hoog.",
     "link": "https://hypotheken-update.nl/?p=1634",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/dak-bouwen-houten-huis.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Steeds meer mensen kiezen voor aflosvrij",
+      "categorie": "Aflossen",
       "tekst": "Vrijwel iedereen die een woning koopt moet hiervoor een lening afsluiten. In het overgrote deel van de gevallen wordt deze lening (hypotheek) aangegaan voor een periode van 30 jaar.",
       "link": "https://hypotheken-update.nl/?p=1636",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/munten-stapelen-aflossen.jpg"
     },
     {
       "kop": "Het zal je maar gebeuren",
+      "categorie": "Verzekeren",
       "tekst": "In Valkenburg hebben we kunnen zien hoe verwoestend water kan zijn. Rond de Maas in Limburg is het erg spannend geweest of de dijken het zouden houden.",
       "link": "https://hypotheken-update.nl/?p=1638",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/verkeersbord-overstroming-klimaat.jpg"
     },
     {
       "kop": "Aandachtspunten bij uw autoverzekeringen",
+      "categorie": "Verzekeren",
       "tekst": "Wist u dat de gemiddelde leeftijd van kopers van een nieuwe auto inmiddels boven de 61 jaar ligt? Er is een opmerkelijke ontwikkeling te zien.",
       "link": "https://hypotheken-update.nl/?p=1640",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/autosleutel-op-contract-autolease.jpg"

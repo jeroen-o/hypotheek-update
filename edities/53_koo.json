@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Wat als de koop niet kan doorgaan?",
+    "categorie": "Woning kopen",
     "tekst": "Wanneer een woning onder voorbehoud is verkocht gaan koper en verkoper er vanzelfsprekend van uit dat de koop ook daadwerkelijk plaats gaat vinden en er een moment gaat komen van overdracht.",
     "link": "https://hypotheken-update.nl/?p=1691",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/houten-huisje-sleutels-contract.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Vervroegd aflossen op hypotheek? Verstandig om eerst even te overleggen!",
+      "categorie": "Aflossen",
       "tekst": "Uiteindelijk moet een hypothecaire lening altijd worden afgelost. Tegenwoordig gebeurt dat vaak doordat de consument elke maand een bedrag betaalt voor rente en aflossing.",
       "link": "https://hypotheken-update.nl/?p=1693",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/munten-aflopend-met-houten-huisje.jpg"
     },
     {
       "kop": "Welk gewicht kan uw dak dragen?",
+      "categorie": "Verzekeren",
       "tekst": "Bij de bouw van de woning heeft de architect berekend welk gewicht het dak moet kunnen dragen. Op die berekening is de constructie gemaakt.",
       "link": "https://hypotheken-update.nl/?p=1695",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huisje-in-hand-huiseigenaar.jpg"
     },
     {
       "kop": "Kritiek op “jubelton” groeit",
+      "categorie": "Schenken en familie",
       "tekst": "In 2017 is de politiek akkoord gegaan met een fiscale maatregel waarbij onder bepaalde voorwaarden een groot bedrag mag worden geschonken voor de aankoop van een woning zonder dat de ontvanger van deze schenking hierover belasting hoeft te betalen.",
       "link": "https://hypotheken-update.nl/?p=1697",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/geld-geven-familielening.jpg"

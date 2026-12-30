@@ -110,7 +110,7 @@ ul.gewoon { margin: 0; padding-left: 20px; max-width: 72ch; display: flex; flex-
 <header class="kop">
   <div class="kop-binnen">
     <p class="merk">Hypotheken<b>.Update</b> — nieuw design</p>
-    <p class="sub">Ontwerpvoorstel voor een modernere en toegankelijkere nieuwsbrief</p>
+    <p class="sub">Het ontwerp van de nieuwsbrief, met onderbouwing en toegankelijkheidstoets</p>
     <nav aria-label="Hoofdnavigatie">
       <a href="site/">Home</a>
       <a href="./">Nieuwsbrief</a>
@@ -126,8 +126,8 @@ ul.gewoon { margin: 0; padding-left: 20px; max-width: 72ch; display: flex; flex-
 
 <main id="inhoud">
   <section aria-labelledby="t-intro">
-    <h1 id="t-intro">Voorstel: een moderner design voor de nieuwsbrief</h1>
-    <p class="lead">Dezelfde huisstijl en dezelfde inhoud, maar rustiger, beter leesbaar op een telefoon en ontworpen langs WCAG 2.2 niveau A en AA. Het voorbeeld hieronder is editie 117. Er verandert nog niets aan de echte edities: dit is alleen een voorstel.</p>
+    <h1 id="t-intro">Een moderner design voor de nieuwsbrief</h1>
+    <p class="lead">Dezelfde huisstijl en dezelfde inhoud, maar rustiger, beter leesbaar op een telefoon en ontworpen langs WCAG 2.2 niveau A en AA. Het voorbeeld hieronder is editie 117. Dit ontwerp is doorgevoerd in de generator en in alle edities.</p>
   </section>
 
   <section aria-labelledby="t-voorbeeld">
@@ -136,7 +136,7 @@ ul.gewoon { margin: 0; padding-left: 20px; max-width: 72ch; display: flex; flex-
       <fieldset class="groep"><legend>Ontwerp</legend>
         <div class="keuzes" data-groep="ontwerp">
           <button type="button" data-waarde="nieuw" aria-pressed="true">Nieuw</button>
-          <button type="button" data-waarde="huidig" aria-pressed="false">Huidig</button>
+          <button type="button" data-waarde="huidig" aria-pressed="false">Vorige</button>
           <button type="button" data-waarde="beide" aria-pressed="false">Naast elkaar</button>
         </div>
       </fieldset>
@@ -152,7 +152,7 @@ ul.gewoon { margin: 0; padding-left: 20px; max-width: 72ch; display: flex; flex-
           <button type="button" data-waarde="donker" aria-pressed="false">Donker</button>
         </div>
       </fieldset>
-      <a class="los" href="voorstel/nieuwsbrief-nieuw.html" target="_blank" rel="noopener">Open het nieuwe ontwerp in een nieuw tabblad</a>
+      <a class="los" href="dist/hypnwkr/117_fun/index.html" target="_blank" rel="noopener">Open editie 117 in een nieuw tabblad</a>
     </div>
     <div class="podium" id="podium" data-breedte="desktop">
       <figure class="venster" id="v-nieuw">
@@ -160,8 +160,8 @@ ul.gewoon { margin: 0; padding-left: 20px; max-width: 72ch; display: flex; flex-
         <div class="lijst"><iframe id="f-nieuw" src="voorstel/nieuwsbrief-nieuw.html" title="Voorbeeld van editie 117 in het nieuwe ontwerp"></iframe></div>
       </figure>
       <figure class="venster" id="v-huidig" hidden>
-        <figcaption>Huidige opmaak</figcaption>
-        <div class="lijst"><iframe id="f-huidig" data-src="dist/hypnwkr/117_fun/index.html" title="Editie 117 in de huidige opmaak"></iframe></div>
+        <figcaption>Vorige opmaak</figcaption>
+        <div class="lijst"><iframe id="f-huidig" data-src="voorstel/nieuwsbrief-oud.html" title="Editie 117 in de vorige opmaak"></iframe></div>
       </figure>
     </div>
   </section>
@@ -182,11 +182,11 @@ ul.gewoon { margin: 0; padding-left: 20px; max-width: 72ch; display: flex; flex-
 
   <section aria-labelledby="t-wcag">
     <h2 id="t-wcag">Toegankelijkheid: WCAG 2.2 A en AA</h2>
-    <p>EN 301 549 verwijst voor webinhoud naar de WCAG-succescriteria op niveau A en AA. Hieronder staat per relevant criterium hoe de huidige opmaak en het voorstel ermee omgaan.</p>
+    <p>EN 301 549 verwijst voor webinhoud naar de WCAG-succescriteria op niveau A en AA. Hieronder staat per relevant criterium hoe de vorige opmaak en het nieuwe ontwerp ermee omgaan.</p>
     <div class="tabel-rol" tabindex="0" role="region" aria-labelledby="c-wcag">
     <table>
       <caption id="c-wcag">Toets per succescriterium</caption>
-      <thead><tr><th scope="col">Criterium</th><th scope="col">Huidige opmaak</th><th scope="col">Voorstel</th></tr></thead>
+      <thead><tr><th scope="col">Criterium</th><th scope="col">Vorige opmaak</th><th scope="col">Nieuw ontwerp</th></tr></thead>
       <tbody>
         <tr><th scope="row">1.1.1 Niet-tekstuele content</th><td>Foto's hebben een lege alt-tekst, wat klopt voor sfeerbeeld. De deeliconen hebben alleen de naam van het netwerk.</td><td><span class="ok">Voldoet</span> Sfeerfoto's blijven leeg, het logo krijgt de kantoornaam en de iconen zeggen wat ze doen: “Deel via WhatsApp”.</td></tr>
         <tr><th scope="row">1.3.1 Info en relaties</th><td><span class="nok">Voldoet niet</span> De koppen van de drie teasers zijn vetgedrukte alinea's en geen koppen. Opmaaktabellen zijn niet als opmaak gemarkeerd.</td><td><span class="ok">Voldoet</span> Eén h1 voor de editie, een h2 per artikel en voor het contactblok. Alle opmaaktabellen hebben <code>role="presentation"</code>.</td></tr>
@@ -206,7 +206,7 @@ ul.gewoon { margin: 0; padding-left: 20px; max-width: 72ch; display: flex; flex-
 
     <div class="tabel-rol" tabindex="0" role="region" aria-labelledby="c-nieuw">
     <table>
-      <caption id="c-nieuw">Gemeten kleurcontrast in het voorstel</caption>
+      <caption id="c-nieuw">Gemeten kleurcontrast in het nieuwe ontwerp</caption>
       <thead><tr><th scope="col">Onderdeel</th><th scope="col">Kleuren</th><th scope="col" class="num">Gemeten</th><th scope="col" class="num">Eis AA</th><th scope="col">Oordeel</th></tr></thead>
       <tbody>
 <tr><th scope="row">Lopende tekst</th><td><span class="staaltje" style="background:#ffffff;" aria-hidden="true"><i style="background:#1f2a3c;"></i></span> <code>#1f2a3c</code> op <code>#ffffff</code></td><td class="num">14,4:1</td><td class="num">4,5:1</td><td><span class="ok">Voldoet</span></td></tr>
@@ -215,15 +215,15 @@ ul.gewoon { margin: 0; padding-left: 20px; max-width: 72ch; display: flex; flex-
 <tr><th scope="row">Kop op introvlak</th><td><span class="staaltje" style="background:#fbf6e6;" aria-hidden="true"><i style="background:#003664;"></i></span> <code>#003664</code> op <code>#fbf6e6</code></td><td class="num">11,3:1</td><td class="num">4,5:1</td><td><span class="ok">Voldoet</span></td></tr>
 <tr><th scope="row">Voettekst en disclaimer</th><td><span class="staaltje" style="background:#ffffff;" aria-hidden="true"><i style="background:#4a5568;"></i></span> <code>#4a5568</code> op <code>#ffffff</code></td><td class="num">7,5:1</td><td class="num">4,5:1</td><td><span class="ok">Voldoet</span></td></tr>
 <tr><th scope="row">Afmeldregel op achtergrond</th><td><span class="staaltje" style="background:#f3f5f8;" aria-hidden="true"><i style="background:#4a5568;"></i></span> <code>#4a5568</code> op <code>#f3f5f8</code></td><td class="num">6,9:1</td><td class="num">4,5:1</td><td><span class="ok">Voldoet</span></td></tr>
-<tr><th scope="row">Categorielabel</th><td><span class="staaltje" style="background:#e6eef6;" aria-hidden="true"><i style="background:#003664;"></i></span> <code>#003664</code> op <code>#e6eef6</code></td><td class="num">10,5:1</td><td class="num">4,5:1</td><td><span class="ok">Voldoet</span></td></tr>
+<tr><th scope="row">Categorielabel</th><td><span class="staaltje" style="background:#e6ebf0;" aria-hidden="true"><i style="background:#1f2a3c;"></i></span> <code>#1f2a3c</code> op <code>#e6ebf0</code></td><td class="num">12,0:1</td><td class="num">4,5:1</td><td><span class="ok">Voldoet</span></td></tr>
 <tr><th scope="row">Knoptekst op knop</th><td><span class="staaltje" style="background:#003664;" aria-hidden="true"><i style="background:#ffffff;"></i></span> <code>#ffffff</code> op <code>#003664</code></td><td class="num">12,3:1</td><td class="num">4,5:1</td><td><span class="ok">Voldoet</span></td></tr>
 <tr><th scope="row">Woordmerk &quot;.Update&quot; (grote tekst)</th><td><span class="staaltje" style="background:#003664;" aria-hidden="true"><i style="background:#ddb743;"></i></span> <code>#ddb743</code> op <code>#003664</code></td><td class="num">6,4:1</td><td class="num">3,0:1</td><td><span class="ok">Voldoet</span></td></tr>
 <tr><th scope="row">Knoprand tegen wit (niet-tekst)</th><td><span class="staaltje" style="background:#ffffff;" aria-hidden="true"><i style="background:#003664;"></i></span> <code>#003664</code> op <code>#ffffff</code></td><td class="num">12,3:1</td><td class="num">3,0:1</td><td><span class="ok">Voldoet</span></td></tr>
 <tr><th scope="row">Donker: lopende tekst</th><td><span class="staaltje" style="background:#19202a;" aria-hidden="true"><i style="background:#e8ecf2;"></i></span> <code>#e8ecf2</code> op <code>#19202a</code></td><td class="num">13,8:1</td><td class="num">4,5:1</td><td><span class="ok">Voldoet</span></td></tr>
 <tr><th scope="row">Donker: voettekst</th><td><span class="staaltje" style="background:#19202a;" aria-hidden="true"><i style="background:#b4bdcb;"></i></span> <code>#b4bdcb</code> op <code>#19202a</code></td><td class="num">8,6:1</td><td class="num">4,5:1</td><td><span class="ok">Voldoet</span></td></tr>
-<tr><th scope="row">Donker: links en knoprand</th><td><span class="staaltje" style="background:#19202a;" aria-hidden="true"><i style="background:#9ccbff;"></i></span> <code>#9ccbff</code> op <code>#19202a</code></td><td class="num">9,7:1</td><td class="num">4,5:1</td><td><span class="ok">Voldoet</span></td></tr>
+<tr><th scope="row">Donker: links en knoprand</th><td><span class="staaltje" style="background:#222a36;" aria-hidden="true"><i style="background:#a9bbcb;"></i></span> <code>#a9bbcb</code> op <code>#222a36</code></td><td class="num">7,3:1</td><td class="num">4,5:1</td><td><span class="ok">Voldoet</span></td></tr>
 <tr><th scope="row">Donker: knoptekst op gouden knop</th><td><span class="staaltje" style="background:#ddb743;" aria-hidden="true"><i style="background:#10151c;"></i></span> <code>#10151c</code> op <code>#ddb743</code></td><td class="num">9,5:1</td><td class="num">4,5:1</td><td><span class="ok">Voldoet</span></td></tr>
-<tr><th scope="row">Donker: categorielabel</th><td><span class="staaltje" style="background:#24344a;" aria-hidden="true"><i style="background:#cfe3fa;"></i></span> <code>#cfe3fa</code> op <code>#24344a</code></td><td class="num">9,6:1</td><td class="num">4,5:1</td><td><span class="ok">Voldoet</span></td></tr>
+<tr><th scope="row">Donker: categorielabel</th><td><span class="staaltje" style="background:#222a36;" aria-hidden="true"><i style="background:#e8ecf2;"></i></span> <code>#e8ecf2</code> op <code>#222a36</code></td><td class="num">12,2:1</td><td class="num">4,5:1</td><td><span class="ok">Voldoet</span></td></tr>
 <tr><th scope="row">Donker: afmeldregel</th><td><span class="staaltje" style="background:#0f141b;" aria-hidden="true"><i style="background:#b4bdcb;"></i></span> <code>#b4bdcb</code> op <code>#0f141b</code></td><td class="num">9,8:1</td><td class="num">4,5:1</td><td><span class="ok">Voldoet</span></td></tr>
       </tbody>
     </table>
@@ -231,7 +231,7 @@ ul.gewoon { margin: 0; padding-left: 20px; max-width: 72ch; display: flex; flex-
 
     <div class="tabel-rol" tabindex="0" role="region" aria-labelledby="c-oud">
     <table>
-      <caption id="c-oud">Ter vergelijking: de huidige opmaak</caption>
+      <caption id="c-oud">Ter vergelijking: de vorige opmaak</caption>
       <thead><tr><th scope="col">Onderdeel</th><th scope="col">Kleuren</th><th scope="col" class="num">Gemeten</th><th scope="col" class="num">Eis AA</th><th scope="col">Oordeel</th></tr></thead>
       <tbody>
 <tr><th scope="row">Disclaimer en registerregels, 11 px</th><td><span class="staaltje" style="background:#ffffff;" aria-hidden="true"><i style="background:#8d8d8d;"></i></span> <code>#8d8d8d</code> op <code>#ffffff</code></td><td class="num">3,3:1</td><td class="num">4,5:1</td><td><span class="nok">Voldoet niet</span></td></tr>
@@ -244,23 +244,24 @@ ul.gewoon { margin: 0; padding-left: 20px; max-width: 72ch; display: flex; flex-
   </section>
 
   <section aria-labelledby="t-grenzen">
-    <h2 id="t-grenzen">Wat dit voorstel niet aantoont</h2>
+    <h2 id="t-grenzen">Wat dit niet aantoont</h2>
     <div class="let-op">
       <h3>Let op: dit is geen formele audit</h3>
       <p>Het ontwerp is langs de criteria gelegd en de contrasten zijn berekend, maar er is niet getest met een schermlezer en niet in de verschillende mailprogramma's. Gebruik daarom geen uitspraak als “voldoet aan WCAG” of “digitaal toegankelijk” in communicatie naar klanten zolang er geen onafhankelijke toets is gedaan. Of de Europese toegankelijkheidswet op jouw dienstverlening van toepassing is, is een juridische vraag die dit voorstel niet beantwoordt.</p>
     </div>
     <ul class="gewoon">
-      <li>Een geautomatiseerde controle met axe-core op de regels voor WCAG 2.0 tot en met 2.2, niveau A en AA, vindt in het voorstel geen overtredingen, in licht en donker. In de huidige opmaak vindt dezelfde controle vier soorten: contrast, ontbrekende taal, een link die alleen door kleur herkenbaar is en te kleine aanwijsgebieden. Zo'n controle vindt maar een deel van de problemen; de rest vraagt handwerk.</li>
+      <li>Een geautomatiseerde controle met axe-core op de regels voor WCAG 2.0 tot en met 2.2, niveau A en AA, vindt in het nieuwe ontwerp geen overtredingen, in licht en donker. In de vorige opmaak vond dezelfde controle vier soorten: contrast, ontbrekende taal, een link die alleen door kleur herkenbaar is en te kleine aanwijsgebieden. Zo'n controle vindt maar een deel van de problemen; de rest vraagt handwerk.</li>
       <li>Mailprogramma's verschillen: afgeronde hoeken, de eigen focusrand en de donkere kleurenset worden niet overal getoond. De opmaak blijft dan leesbaar, maar ziet er eenvoudiger uit.</li>
       <li>Toegankelijkheid hangt ook af van de inhoud: begrijpelijke taal, betekenisvolle linkteksten in de artikelen zelf, en een alt-tekst zodra een afbeelding informatie bevat, zoals een grafiek.</li>
-      <li>Kantoren kiezen eigen kleuren. De generator bewaakt nu al het contrast van links; voor knoppen en labels moet dat erbij komen.</li>
-      <li>In het voorbeeld is de slotoproep herschreven van “u” naar “je”, zodat de aanspreekvorm gelijk is aan die in de artikelen. Dat is een tekstkeuze die je zelf moet maken.</li>
+      <li>Kantoren kiezen eigen kleuren. De generator verdonkert de hoofdkleur automatisch tot die minstens 4,5:1 haalt op wit, en gebruikt die voor koppen, links en knoppen.</li>
+      <li>De slotoproep spreekt de lezer nog met “u” aan, terwijl de artikelen “je” gebruiken. De tekst is niet aangepast; dat is een keuze voor de redactie.</li>
+      <li>De schakelaar voor de donkere modus hierboven werkt op een voorbeeldbestand. In de echte edities volgt de donkere modus de instelling van het apparaat of de mailapp.</li>
     </ul>
   </section>
 
   <section aria-labelledby="t-vervolg">
-    <h2 id="t-vervolg">Vervolg</h2>
-    <p>Als het voorstel bevalt, verwerk ik het in de generator en in <code>build.py</code>, zodat beide dezelfde uitkomst blijven geven, en bouw ik alle edities opnieuw. Aanpassingen aan het ontwerp zijn eerst hier in het voorbeeld te beoordelen.</p>
+    <h2 id="t-vervolg">Stand van zaken</h2>
+    <p>Het ontwerp is verwerkt in de generator en in <code>build.py</code>, en alle edities zijn opnieuw gebouwd. Elk artikel kan een onderwerplabel krijgen; in de generator is daar een veld voor.</p>
   </section>
 </main>
 

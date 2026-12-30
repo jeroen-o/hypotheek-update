@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Meer appartementen, minder ruimte",
+    "categorie": "Woning kopen",
     "tekst": "In 2026 zijn er 69.000 nieuwbouwwoningen opgeleverd, waarvan ongeveer de helft appartementen.",
     "link": "https://hypotheken-update.nl/?p=3742",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/voordeur-modern-met-planten.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Alleen kopen? Je positie blijft kwetsbaar",
+      "categorie": "Woning kopen",
       "tekst": "Onderzoek laat zien dat alleenstaande starters hun kansen op de woningmarkt nog steeds laag inschatten.",
       "link": "https://hypotheken-update.nl/?p=3744",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/gezin-betreedt-nieuwe-woning.jpg"
     },
     {
       "kop": "Funderingsrisico zichtbaar in taxatie: dit betekent het voor jou",
+      "categorie": "Fundering en risico",
       "tekst": "De verplichting funderingsrisico's op te nemen in het taxatierapport klinkt als vooruitgang, maar de timing wringt.",
       "link": "https://hypotheken-update.nl/?p=3746",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/scheur-in-witte-muur.jpg"
     },
     {
       "kop": "Beter energielabel verhoogt de waarde van je woning",
+      "categorie": "Verduurzamen",
       "tekst": "Er zijn meerdere redenen om je woning te verduurzamen. Je draagt bij aan het beperken van klimaatschade, en veel maatregelen verlagen je lasten.",
       "link": "https://hypotheken-update.nl/?p=3748",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/energielabel-huisjes-op-munten.jpg"

@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Wel hoge huur, maar geen lage hypotheek?",
+    "categorie": "Lenen en toetsing",
     "tekst": "Banken houden zich strikt aan de wet die banken verbiedt om aan consumenten een hogere hypotheek te verlenen dan op grond van iemands inkomen gerechtvaardigd is.",
     "link": "https://hypotheken-update.nl/?p=1136",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/pand-verhuurd-rode-gevel.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Rente 1%! Laten we maar eens gaan rekenen.",
+      "categorie": "Rente",
       "tekst": "De rente voor hypothecair krediet is in de afgelopen weken opnieuw gedaald.",
       "link": "https://hypotheken-update.nl/?p=1141",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/doos-met-euro-en-procent.jpg"
     },
     {
       "kop": "Te belangrijk om niet te doen: de overlijdensrisicoverzekering",
+      "categorie": "Verzekeren",
       "tekst": "Veel gezinnen betalen voor hun woning een hoge huur of hypotheeklasten. Deze lasten kunnen worden opgebracht doordat één of beide partners inkomen uit werk hebben.",
       "link": "https://hypotheken-update.nl/?p=1143",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/gezin-onder-paraplu.jpg"
     },
     {
       "kop": "Kijk eens naar de duurzaamheid van uw eigen woning",
+      "categorie": "Verduurzamen",
       "tekst": "De overheid heeft samen met Milieu Centraal een site gemaakt waarop u door het invullen van enkele gegevens een goed beeld krijgt van de mate van duurzaamheid van uw woning.",
       "link": "https://hypotheken-update.nl/?p=1145",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huis-met-sjaal-isolatie.jpg"

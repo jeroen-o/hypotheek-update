@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Het belang van een overlijdensrisicoverzekering bij een hypotheek",
+    "categorie": "Verzekeren",
     "tekst": "“Dat komt later nog wel”. Bij veel consumenten komt deze gedachte op wanneer ze het onderwerp “overlijdensrisicoverzekering” voorbij zien komen.",
     "link": "https://hypotheken-update.nl/?p=930",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/polis-bespreken-aan-tafel.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Huis verkopen met recht om te blijven wonen?",
+      "categorie": "Woning kopen",
       "tekst": "In het buitenland komt het vaker voor dan in Nederland: ouderen die hun woning verkopen met het recht om in de woning te blijven wonen zolang ze leven.",
       "link": "https://hypotheken-update.nl/?p=936",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/verkocht-bord.jpg"
     },
     {
       "kop": "Kijk ook onder de grond!",
+      "categorie": "Taxatie en waarde",
       "tekst": "Is er dubbel glas? Zijn er vochtplekken in het plafond? Zit de buitenkant goed in de verf? Veel kunt u zelf zien wanneer u overweegt een woning te kopen.",
       "link": "https://hypotheken-update.nl/?p=938",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/spaarvarkens-wit-partnerpensioen.jpg"
     },
     {
       "kop": "Let op: Wel aansprakelijk voor hypotheek maar geen eigenaar woning",
+      "categorie": "Woning kopen",
       "tekst": "Het aangaan van een schuld in het kader van een hypotheek maakt iemand nog geen mede-eigenaar van een woning. Weest u zich hiervan bewust als u of uw kinderen hiermee te maken krijgen.",
       "link": "https://hypotheken-update.nl/?p=940",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huisje-in-hand-huiseigenaar.jpg"

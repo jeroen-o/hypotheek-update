@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Overdrachtsbelasting gaat veranderen",
+    "categorie": "Belasting en aftrek",
     "tekst": "De Tweede Kamer is al akkoord gegaan. De verwachting is dat ook de Eerste Kamer deze wijzigingen in de overdrachtsbelasting zal accepteren.",
     "link": "https://hypotheken-update.nl/?p=1409",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/website-belastingdienst.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Voorzichtig zijn bij calculeren financieel voordeel verduurzamen woning",
+      "categorie": "Verduurzamen",
       "tekst": "In de voorlichting over verduurzaming, die door de overheid en commerciële partijen wordt gegeven, worden vaak voorbeelden gegeven waaruit zou moeten blijken dat de investeringen die u nu doet binnen enkele jaren worden terugverdiend.",
       "link": "https://hypotheken-update.nl/?p=1411",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huis-met-sjaal-isolatie.jpg"
     },
     {
       "kop": "Laat u niet bij de notaris verrassen door de hoogte van de boeterente",
+      "categorie": "Aflossen",
       "tekst": "Wanneer u een hypotheek oversluit gaat u in het algemeen niet over een nacht ijs.",
       "link": "https://hypotheken-update.nl/?p=1413",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/geld-verscheuren-lichte-achtergrond.jpg"
     },
     {
       "kop": "Ouders en grootouders helpen bij financiering woning",
+      "categorie": "Schenken en familie",
       "tekst": "Steeds vaker zien we dat ouders en grootouders kinderen of kleinkinderen financieel bijspringen bij de aankoop van een woning.",
       "link": "https://hypotheken-update.nl/?p=1415",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/teddybeer-met-50-euro-schenken.jpg"

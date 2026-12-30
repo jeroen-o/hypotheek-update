@@ -25,25 +25,63 @@ DIST_DIR = ROOT / "dist" / "hypnwkr"
 BASIS = "https://hypotheken-update.nl/hypnwkr/"
 PAGES = "https://jeroen-o.github.io/hypotheek-update/"
 
-STIJL = """body { margin:0; padding:0; -webkit-text-size-adjust:100%; }
-  img { border:0; outline:none; text-decoration:none; display:block; }
-  table { border-collapse:collapse !important; }
-  a { text-decoration:none; }
-  h1 { margin:0 0 14px 0; font-family:Helvetica,Arial,sans-serif; font-size:28px; line-height:36px; font-weight:normal; color:#2c384e; text-transform:uppercase; }
-  h2 { margin:0 0 12px 0; font-family:Helvetica,Arial,sans-serif; font-size:22px; line-height:29px; font-weight:normal; color:#2c384e; text-transform:uppercase; }
-  p { margin:0 0 14px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; line-height:21px; color:#333333; }
-  @media only screen and (max-width:700px) {
-    .container { width:100% !important; }
-    .stack { display:block !important; width:100% !important; max-width:100% !important; }
-    .stack img { width:100% !important; height:auto !important; }
-    .pad { padding-left:18px !important; padding-right:18px !important; }
-    h1 { font-size:23px !important; line-height:30px !important; }
-    h2 { font-size:19px !important; line-height:25px !important; }
-  }"""
+LETTER = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"
+INKT = "#1f2a3c"
+ZACHT = "#4a5568"
+LIJN = "#d5dbe3"
+VLAK = "#f3f5f8"
+MERK_BLAUW = "#003664"
+MERK_GOUD = "#ddb743"
+DONKER = {"bg": "#0f141b", "kaart": "#19202a", "inkt": "#e8ecf2", "zacht": "#b4bdcb",
+          "tint": "#222a36", "lijn": "#333d4b", "knop_tekst": "#10151c"}
+
+
+def stijl(pal) -> str:
+    d = DONKER
+    return "\n  ".join([
+        f"body {{ margin:0; padding:0; background-color:{VLAK}; -webkit-text-size-adjust:100%; }}",
+        "img { border:0; outline:none; text-decoration:none; }",
+        "table { border-collapse:collapse; }",
+        f"td, p, h1, h2 {{ font-family:{LETTER}; }}",
+        f"p {{ margin:0 0 14px 0; font-size:16px; line-height:26px; color:{INKT}; }}",
+        f"a {{ color:{pal['link']}; text-decoration:underline; }}",
+        f"a:focus-visible {{ outline:3px solid {pal['link']}; outline-offset:3px; }}",
+        ".kopbalk a:focus-visible, .cta a:focus-visible { outline-color:#ffffff; }",
+        "@media only screen and (max-width:620px) {",
+        "  .wrap { width:100% !important; }",
+        "  .pad { padding-left:20px !important; padding-right:20px !important; }",
+        "  .stack { display:block !important; width:100% !important; box-sizing:border-box; text-align:left !important; }",
+        "  .foto { padding:24px 0 0 0 !important; }",
+        "  .foto img, .hoofdfoto img { width:100% !important; max-width:100% !important; }",
+        "  .tekst { padding:16px 0 24px 0 !important; }",
+        "  .hoofdfoto { padding:0 0 18px 0 !important; }",
+        "  .rechts { padding-top:10px !important; }",
+        "  .rechts p { text-align:left !important; }",
+        "  h1 { font-size:24px !important; line-height:31px !important; }",
+        "}",
+        "@media (prefers-color-scheme: dark) {",
+        f"  body, .bg {{ background-color:{d['bg']} !important; }}",
+        f"  .kaart {{ background-color:{d['kaart']} !important; }}",
+        f"  p, td {{ color:{d['inkt']} !important; }}",
+        f"  h1, h2 {{ color:{d['inkt']} !important; }}",
+        f"  a {{ color:{pal['donker_link']} !important; }}",
+        f"  a:focus-visible {{ outline-color:{pal['donker_link']}; }}",
+        f"  .zacht, .voet p, .voet td {{ color:{d['zacht']} !important; }}",
+        f"  .intro {{ background-color:{d['tint']} !important; }}",
+        f"  .label span {{ background-color:{d['tint']} !important; color:{d['inkt']} !important; }}",
+        f"  .lijn {{ border-color:{d['lijn']} !important; }}",
+        f"  .knop {{ background-color:{pal['donker_knop']} !important; }}",
+        f"  .knop a {{ color:{d['knop_tekst']} !important; }}",
+        f"  .knop-rand {{ border-color:{pal['donker_link']} !important; }}",
+        "  .kopbalk p, .cta p, .cta h2, .cta a { color:#ffffff !important; }",
+        f"  .cta .knop-wit a {{ color:{pal['kop']} !important; }}",
+        "  .logovlak { background-color:#ffffff; border-radius:6px; padding:6px 8px; }",
+        "}",
+    ])
 
 TOEGESTAAN = ("strong", "em", "b", "i")
 
-STANDAARD_KLEUREN = {"primair": "#2c384e", "accent": "#ddb743"}
+STANDAARD_KLEUREN = {"primair": "#003664", "accent": "#ddb743"}
 
 
 def _rgb(hexkleur):
@@ -87,19 +125,28 @@ def _leesbaar_op_wit(rgb):
     return uit
 
 
+def _leesbaar_op_donker(rgb, tegen, eis):
+    uit, stap = list(rgb), 0
+    while _contrast(uit, tegen) < eis and stap < 24:
+        uit = _meng(uit, [255, 255, 255], 0.08)
+        stap += 1
+    return uit
+
+
 def palet(data):
     k = data.get("kleuren") or {}
     primair = _rgb(k.get("primair")) or _rgb(STANDAARD_KLEUREN["primair"])
     accent = _rgb(k.get("accent")) or _rgb(STANDAARD_KLEUREN["accent"])
     wit = [255, 255, 255]
+    leesbaar = _leesbaar_op_wit(primair)
     return {
-        "kop": _hex(primair),
-        "link": _hex(_leesbaar_op_wit(primair)),
+        "kop": _hex(leesbaar),
+        "link": _hex(leesbaar),
         "accent": _hex(accent),
         "accent_zacht": _hex(_meng(accent, wit, 0.82)),
-        "lijn": _hex(accent),
-        "knop_tekst": "#ffffff" if _contrast(accent, wit) >= 3.2 else "#2c384e",
-        "kantoor_naam": _hex(primair),
+        "label_vlak": _hex(_meng(primair, wit, 0.9)),
+        "donker_link": _hex(_leesbaar_op_donker(primair, _rgb(DONKER["tint"]), 7.0)),
+        "donker_knop": _hex(_leesbaar_op_donker(accent, _rgb(DONKER["knop_tekst"]), 4.5)),
     }
 
 
@@ -125,29 +172,18 @@ def abs_url(src, data) -> str:
 
 
 def img(src, breedte, label="") -> str:
-    maat = "100%" if breedte == 700 else f"{breedte}px"
-    stijl = f"width:{maat}; max-width:{breedte}px; height:auto; display:block;"
-    return f'<img src="{attr(src)}" width="{breedte}" alt="{attr(label)}" style="{stijl}" />'
+    stijl_ = f"width:{breedte}px; max-width:100%; height:auto; display:block; border-radius:8px;"
+    return f'<img src="{attr(src)}" width="{breedte}" alt="{attr(label)}" style="{stijl_}" />'
 
 
 ICOON = "https://jeroen-o.github.io/hypotheek-update/assets/deel/"
 
-# Zet op True zodra assets/deel/ de officiële kanaaliconen bevat (48x48 png).
-GEBRUIK_ICONEN = True
-
-KANALEN = {
-    "whatsapp": {"naam": "WhatsApp", "vul": "", "tekst": "#2c384e", "rand": "#d4d9e1"},
-    "linkedin": {"naam": "LinkedIn", "vul": "", "tekst": "#2c384e", "rand": "#d4d9e1"},
-    "facebook": {"naam": "Facebook", "vul": "", "tekst": "#2c384e", "rand": "#d4d9e1"},
-    "email": {"naam": "E-mail", "vul": "", "tekst": "#2c384e", "rand": "#d4d9e1"},
-}
-
 
 def deel_knop(sleutel, href, naam) -> str:
-    return (f'<td style="padding:0 7px 0 0;">'
-            f'<a href="{href}" title="Delen via {attr(naam)}">'
-            f'<img src="{ICOON}{sleutel}@2x.png" width="26" height="26" alt="{attr(naam)}" '
-            'style="width:26px; height:26px; display:block; border:0;" /></a></td>')
+    return (f'<td style="padding:0 8px 0 0;">'
+            f'<a href="{href}" title="{attr(naam)}">'
+            f'<img src="{ICOON}{sleutel}@2x.png" width="32" height="32" alt="{attr(naam)}" '
+            'style="width:32px; height:32px; display:block; border:0; border-radius:4px;" /></a></td>')
 
 
 def deel_regel(artikel, data, pal) -> str:
@@ -160,23 +196,53 @@ def deel_regel(artikel, data, pal) -> str:
 
     cellen = ""
     if aan.get("whatsapp"):
-        cellen += deel_knop("whatsapp", f"https://wa.me/?text={kplus}", "WhatsApp")
+        cellen += deel_knop("whatsapp", f"https://wa.me/?text={kplus}", "Deel via WhatsApp")
     if aan.get("linkedin"):
-        cellen += deel_knop("linkedin", f"https://www.linkedin.com/sharing/share-offsite/?url={u}", "LinkedIn")
+        cellen += deel_knop("linkedin", f"https://www.linkedin.com/sharing/share-offsite/?url={u}", "Deel via LinkedIn")
     if aan.get("facebook"):
-        cellen += deel_knop("facebook", f"https://www.facebook.com/sharer/sharer.php?u={u}", "Facebook")
+        cellen += deel_knop("facebook", f"https://www.facebook.com/sharer/sharer.php?u={u}", "Deel via Facebook")
     if aan.get("instagram"):
-        cellen += deel_knop("instagram", attr(k.get("instagram") or "https://www.instagram.com/"), "Instagram")
+        cellen += deel_knop("instagram", attr(k.get("instagram") or "https://www.instagram.com/"), "Bekijk ons op Instagram")
     if aan.get("email"):
-        cellen += deel_knop("email", f"mailto:?subject={kenc}&amp;body={u}", "E-mail")
+        cellen += deel_knop("email", f"mailto:?subject={kenc}&amp;body={u}", "Deel via e-mail")
 
     if not cellen:
         return ""
 
-    return ('<table cellpadding="0" cellspacing="0" border="0" style="margin-top:14px;"><tr>'
-            '<td style="padding:0 10px 0 0; font-family:Arial,Helvetica,sans-serif; font-size:12.5px; '
-            'font-weight:bold; color:#2c384e; white-space:nowrap;">Delen</td>'
+    return (f'<p class="zacht" style="margin:18px 0 6px 0; font-size:14px; line-height:20px; color:{ZACHT};">Deel dit artikel</p>'
+            '<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>'
             + cellen + "</tr></table>")
+
+
+def label(tekst, pal) -> str:
+    if not str(tekst or "").strip():
+        return ""
+    return ('<p class="label" style="margin:0 0 10px 0;"><span style="display:inline-block; '
+            f'background-color:{pal["label_vlak"]}; color:{INKT}; font-size:13px; line-height:20px; font-weight:600; '
+            f'padding:3px 10px; border-radius:20px;">{esc(tekst)}</span></p>')
+
+
+def knop(href, tekst, naam, soort, pal) -> str:
+    """soort: 'vol' (gevuld), 'rand' (omlijnd) of 'wit' (wit op het contactblok)."""
+    aria = f' aria-label="{attr(naam)}"' if naam else ""
+    if soort == "rand":
+        vak = f'class="knop-rand" style="border:2px solid {pal["kop"]}; border-radius:8px;"'
+        kleur, dikte, pad = pal["kop"], "600", "11px 20px"
+    elif soort == "wit":
+        vak = 'class="knop-wit" bgcolor="#ffffff" style="background-color:#ffffff; border-radius:8px;"'
+        kleur, dikte, pad = pal["kop"], "700", "13px 24px"
+    else:
+        vak = f'class="knop" bgcolor="{pal["kop"]}" style="background-color:{pal["kop"]}; border-radius:8px;"'
+        kleur, dikte, pad = "#ffffff", "700", "13px 24px"
+    return ('<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;"><tr>'
+            f'<td {vak}><a href="{href}"{aria} style="display:inline-block; padding:{pad}; font-family:{LETTER}; '
+            f'font-size:16px; line-height:26px; font-weight:{dikte}; color:{kleur}; text-decoration:none;">{esc(tekst)}</a></td>'
+            '</tr></table>')
+
+
+def tel_link(nummer) -> str:
+    cijfers = "".join(c for c in str(nummer or "") if c.isdigit() or c == "+")
+    return f"tel:{cijfers}"
 
 
 def kantoor_balk(data, mc, pal) -> str:
@@ -184,19 +250,24 @@ def kantoor_balk(data, mc, pal) -> str:
     if not k.get("naam") and not k.get("logo"):
         return ""
     if k.get("logo"):
-        links = (f'<img src="{attr(k["logo"])}" alt="{attr(k.get("naam", ""))}" '
-                 'style="max-width:180px; height:auto; display:block;" />')
+        links = (f'<span class="logovlak" style="display:inline-block;"><img src="{attr(k["logo"])}" alt="{attr(k.get("naam", ""))}" '
+                 'style="max-width:180px; height:auto; display:block;" /></span>')
     else:
-        links = ('<p style="margin:0; font-family:Arial,Helvetica,sans-serif; font-size:18px; '
-                 f'line-height:24px; color:#003664;"><strong>{esc(k["naam"])}</strong></p>')
-    rechts = "<br />".join(esc(x) for x in (k.get("telefoon"), k.get("email")) if x)
+        links = (f'<p style="margin:0; font-size:18px; line-height:24px; color:{pal["kop"]};">'
+                 f'<strong>{esc(k["naam"])}</strong></p>')
+    regels = []
+    if k.get("telefoon"):
+        regels.append(f'<a href="{tel_link(k["telefoon"])}">{esc(k["telefoon"])}</a>')
+    if k.get("email"):
+        regels.append(f'<a href="mailto:{attr(k["email"])}">{esc(k["email"])}</a>')
+    rechts = "<br />".join(regels)
     bewerk = ' mc:edit="kantoor"' if mc else ""
-    return f"""    <tr><td class="pad"{bewerk} style="padding:18px 30px 14px 30px; border-bottom:1px solid #e6e8ec;">
-      <table width="100%" cellpadding="0" cellspacing="0" border="0">
+    return f"""    <tr><td class="pad lijn"{bewerk} style="padding:18px 32px; border-bottom:1px solid {LIJN};">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
         <tr>
           <td class="stack" valign="middle">{links}</td>
-          <td class="stack" valign="middle" align="right">
-            <p style="margin:0; font-family:Arial,Helvetica,sans-serif; font-size:12px; line-height:18px; color:#5b6677; text-align:right;">{rechts}</p>
+          <td class="stack rechts" valign="middle" align="right">
+            <p style="margin:0; font-size:15px; line-height:24px; text-align:right;">{rechts}</p>
           </td>
         </tr>
       </table>
@@ -211,7 +282,7 @@ def register_regels(data) -> str:
     if k.get("kvk"):
         regels.append(f"KvK-nummer {esc(k['kvk'])}")
     regels.append("Aangesloten bij KiFiD" + (f" onder nummer {esc(k['kifid'])}" if k.get("kifid") else ""))
-    return "<br /><br />".join(regels)
+    return "<br />".join(regels)
 
 
 def kantoor_footer(data, pal) -> str:
@@ -225,35 +296,32 @@ def kantoor_footer(data, pal) -> str:
     if plaats:
         regels.append(esc(plaats))
     if k.get("telefoon"):
-        regels.append(esc(k["telefoon"]))
+        regels.append(f'<a href="{tel_link(k["telefoon"])}">{esc(k["telefoon"])}</a>')
     if k.get("email"):
-        regels.append(f'<a href="mailto:{attr(k["email"])}" style="color:{pal["link"]};">{esc(k["email"])}</a>')
+        regels.append(f'<a href="mailto:{attr(k["email"])}">{esc(k["email"])}</a>')
     if k.get("website"):
         kort = str(k["website"]).replace("https://", "").replace("http://", "")
-        regels.append(f'<a href="{attr(k["website"])}" style="color:{pal["link"]};">{esc(kort)}</a>')
+        regels.append(f'<a href="{attr(k["website"])}">{esc(kort)}</a>')
     if not regels:
         return ""
-    return ('<p style="font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:17px; '
-            f'color:#5b6677; margin:0 0 12px 0;">{"<br />".join(regels)}</p>')
+    return (f'<p style="font-size:14px; line-height:26px; color:{ZACHT}; margin:0;">'
+            f'{"<br />".join(regels)}</p>')
 
 
 def teaser_html(t, data, mc, nr, pal) -> str:
     bron = abs_url(t.get("afbeelding"), data) if mc else t.get("afbeelding")
     bewerk = f' mc:edit="teaser{nr}"' if mc else ""
-    return f"""    <tr><td class="pad"{bewerk} style="padding:20px 30px 0 30px;">
-      <table width="100%" cellpadding="0" cellspacing="0" border="0">
+    return f"""    <tr><td class="pad"{bewerk} style="padding:0 32px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="lijn" style="border-top:1px solid {LIJN};">
         <tr>
-          <td class="stack" valign="top" width="212" style="width:212px; padding:0 20px 0 0;">
-            {img(bron, 212)}
+          <td class="stack foto" valign="top" width="176" style="width:176px; padding:28px 24px 28px 0;">
+            {img(bron, 176)}
           </td>
-          <td class="stack" valign="top">
-            <p style="margin:0 0 10px 0; font-family:Arial,Helvetica,sans-serif; font-size:20px; line-height:26px; color:#333333;"><strong>{esc(t.get('kop'))}</strong></p>
-            <p style="margin:0 0 8px 0;">{esc(t.get('tekst'))}</p>
-            <table cellpadding="0" cellspacing="0" border="0" style="margin:2px 0 0 0;">
-              <tr><td align="center" style="border:1px solid {pal['kop']}; border-radius:3px; padding:8px 18px;">
-                <a href="{attr(t.get('link'))}" style="font-family:Arial,Helvetica,sans-serif; font-size:13.5px; font-weight:bold; color:{pal['kop']}; display:inline-block; line-height:1.3; white-space:nowrap;">Lees verder</a>
-              </td></tr>
-            </table>
+          <td class="stack tekst" valign="top" style="padding:28px 0;">
+            {label(t.get('categorie'), pal)}
+            <h2 style="margin:0 0 8px 0; font-size:20px; line-height:27px; font-weight:700; color:{pal['kop']};">{esc(t.get('kop'))}</h2>
+            <p style="margin:0 0 16px 0;">{esc(t.get('tekst'))}</p>
+            {knop(attr(t.get('link')), 'Lees verder', 'Lees verder: ' + str(t.get('kop') or ''), 'rand', pal)}
             {deel_regel(t, data, pal)}
           </td>
         </tr>
@@ -265,50 +333,53 @@ def body(data, mc) -> str:
     pal = palet(data)
     k = data.get("kantoor") or {}
     cta = data.get("cta") or {}
-    intro = "\n".join(f"          <p>{esc(a)}</p>" for a in data["intro"]["alineas"])
-    header = abs_url(data.get("header_src"), data) if mc else data.get("header_src")
+    intro = "\n".join(f"      <p>{esc(a)}</p>" for a in data["intro"]["alineas"])
     hoofd = data["hoofdartikel"]
     hoofd_img = abs_url(hoofd.get("afbeelding"), data) if mc else hoofd.get("afbeelding")
+    hoofd_label = "Uitgelicht" + (f" · {hoofd['categorie']}" if str(hoofd.get("categorie") or "").strip() else "")
     teasers = "\n".join(teaser_html(t, data, mc, i + 1, pal) for i, t in enumerate(data["teasers"]))
     afmeld = "*|UNSUB|*" if mc else attr(data.get("afmeld_link"))
+    editie = f"Editie {esc(data.get('editie'))}" if data.get("editie") else ""
+    cta_zin = (str(cta.get("linktekst") or "") + str(cta.get("na") or "")).strip()
+    cta_zin = f'\n      <p style="margin:0 0 18px 0; color:#ffffff;">{esc(cta_zin)}</p>' if cta_zin else ""
+    bel = (f'\n      <p style="margin:16px 0 0 0; font-size:15px; color:#ffffff;">Of bel '
+           f'<a href="{tel_link(k["telefoon"])}" style="color:#ffffff;">{esc(k["telefoon"])}</a></p>') if k.get("telefoon") else ""
 
     def bewerk(naam):
         return f' mc:edit="{naam}"' if mc else ""
 
-    return f"""<table class="body" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f9f9f9;">
-<tr><td align="center" style="padding:0;">
+    return f"""<table role="presentation" class="bg" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:{VLAK};">
+<tr><td align="center" style="padding:24px 12px 40px 12px;">
 
-  <table class="container" width="700" cellpadding="0" cellspacing="0" border="0" style="width:700px; max-width:700px; background-color:#ffffff;">
+  <table role="presentation" class="wrap kaart" width="640" cellpadding="0" cellspacing="0" border="0" style="width:640px; max-width:640px; background-color:#ffffff;">
 
-    <tr><td align="center" style="padding:0; line-height:0;">
-      {img(header, 700, "Hypotheken Update")}
-    </td></tr>
-
-{kantoor_balk(data, mc, pal)}
-    <tr><td style="padding:0;">
-      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:{pal['accent_zacht']};">
-        <tr><td class="pad"{bewerk('intro')} style="padding:28px 30px 16px 30px;">
-          <h1 style="color:{pal['kop']};">{esc(data['intro']['kop'])}</h1>
-{intro}
-        </td></tr>
+    <tr><td class="pad kopbalk" bgcolor="{MERK_BLAUW}" style="background-color:{MERK_BLAUW}; padding:22px 32px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td class="stack" valign="middle"><p style="margin:0; font-size:24px; line-height:30px; font-weight:700; color:#ffffff;">Hypotheken<span style="color:{MERK_GOUD};">.Update</span></p></td>
+          <td class="stack rechts" valign="middle" align="right"><p style="margin:0; font-size:14px; line-height:20px; color:#ffffff; text-align:right;">{editie}</p></td>
+        </tr>
       </table>
     </td></tr>
 
-    <tr><td class="pad"{bewerk('hoofdartikel')} style="padding:30px 30px 10px 30px;">
-      <table width="100%" cellpadding="0" cellspacing="0" border="0">
+{kantoor_balk(data, mc, pal)}
+    <tr><td class="pad intro"{bewerk('intro')} bgcolor="{pal['accent_zacht']}" style="background-color:{pal['accent_zacht']}; padding:32px 32px 22px 32px;">
+      <h1 style="margin:0 0 14px 0; font-size:28px; line-height:35px; font-weight:700; color:{pal['kop']};">{esc(data['intro']['kop'])}</h1>
+{intro}
+    </td></tr>
+
+    <tr><td class="pad"{bewerk('hoofdartikel')} style="padding:32px 32px 30px 32px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
         <tr>
-          <td class="stack" valign="top" width="370" style="width:370px; padding:0 20px 0 0;">
-            <h2 style="color:{pal['kop']};">{esc(hoofd.get('kop'))}</h2>
-            <p>{esc(hoofd.get('tekst'))}</p>
-            <table cellpadding="0" cellspacing="0" border="0" style="margin-top:14px;">
-              <tr><td align="center" bgcolor="{pal['accent']}" style="background-color:{pal['accent']}; padding:11px 26px;">
-                <a href="{attr(hoofd.get('link'))}" style="font-family:Helvetica,Arial,sans-serif; font-size:16px; color:{pal['knop_tekst']}; display:inline-block;">Lees verder</a>
-              </td></tr>
-            </table>
-            {deel_regel(hoofd, data, pal)}
+          <td class="stack hoofdfoto" valign="top" width="248" style="width:248px; padding:0 28px 0 0;">
+            {img(hoofd_img, 248)}
           </td>
-          <td class="stack" valign="top" width="200" style="width:200px;">
-            {img(hoofd_img, 200)}
+          <td class="stack" valign="top">
+            {label(hoofd_label, pal)}
+            <h2 style="margin:0 0 10px 0; font-size:24px; line-height:31px; font-weight:700; color:{pal['kop']};">{esc(hoofd.get('kop'))}</h2>
+            <p style="margin:0 0 18px 0;">{esc(hoofd.get('tekst'))}</p>
+            {knop(attr(hoofd.get('link')), 'Lees het hele artikel', 'Lees het hele artikel: ' + str(hoofd.get('kop') or ''), 'vol', pal)}
+            {deel_regel(hoofd, data, pal)}
           </td>
         </tr>
       </table>
@@ -316,38 +387,30 @@ def body(data, mc) -> str:
 
 {teasers}
 
-    <tr><td style="height:26px; line-height:26px; font-size:0;">&nbsp;</td></tr>
-
-    <tr><td class="pad"{bewerk('afsluiting')} style="padding:24px 30px 6px 30px; border-top:1px solid {pal['lijn']};">
-      <p style="margin:0;">{esc(cta.get('voor'))} <a href="mailto:{attr(k.get('email'))}" style="color:{pal['link']};">{esc(cta.get('linktekst'))}</a>{esc(cta.get('na'))}</p>
+    <tr><td class="pad cta"{bewerk('afsluiting')} bgcolor="{pal['kop']}" style="background-color:{pal['kop']}; padding:30px 32px;">
+      <h2 style="margin:0 0 8px 0; font-size:22px; line-height:29px; font-weight:700; color:#ffffff;">{esc(cta.get('voor'))}</h2>{cta_zin}
+      {knop('mailto:' + attr(k.get('email')), 'Neem contact met ons op', '', 'wit', pal)}{bel}
     </td></tr>
 
-    <tr><td class="pad"{bewerk('footer')} style="padding:26px 30px 24px 30px;">
-      <table width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td class="pad voet"{bewerk('footer')} style="padding:26px 32px 28px 32px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
         <tr>
-          <td class="stack" valign="top" width="55%" style="width:55%;">
+          <td class="stack" valign="top" width="50%" style="width:50%; padding:0 16px 14px 0;">
             {kantoor_footer(data, pal)}
-            <p style="font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:16px; color:#8d8d8d; margin:0;">
-              <span style="text-decoration:underline;">Disclaimer</span><br />
-              {esc(data.get('disclaimer'))}
-            </p>
           </td>
-          <td class="stack" valign="top" width="45%" align="right" style="width:45%;">
-            <p style="font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:16px; color:#8d8d8d; margin:0; text-align:right;">
-              {register_regels(data)}
-            </p>
+          <td class="stack" valign="top" width="50%" style="width:50%; padding:0 0 14px 0;">
+            <p style="font-size:14px; line-height:22px; color:{ZACHT}; margin:0;">{register_regels(data)}</p>
           </td>
         </tr>
       </table>
+      <p style="font-size:14px; line-height:22px; color:{ZACHT}; margin:6px 0 0 0;"><strong>Disclaimer</strong><br />{esc(data.get('disclaimer'))}</p>
     </td></tr>
 
   </table>
 
-  <table class="container" width="700" cellpadding="0" cellspacing="0" border="0" style="width:700px; max-width:700px;">
-    <tr><td align="center" style="padding:18px 20px 30px 20px;">
-      <p style="margin:0; font-family:Arial,Helvetica,sans-serif; font-size:12px; color:#00588c; text-align:center;">
-        <a href="{afmeld}" style="color:{pal['link']};">Afmelden voor de nieuwskrant</a>
-      </p>
+  <table role="presentation" class="wrap" width="640" cellpadding="0" cellspacing="0" border="0" style="width:640px; max-width:640px;">
+    <tr><td align="center" style="padding:20px 20px 0 20px;">
+      <p class="zacht" style="margin:0; font-size:14px; line-height:22px; color:{ZACHT}; text-align:center;"><a href="{afmeld}" style="display:inline-block; padding:6px 0;">Afmelden voor deze nieuwsbrief</a></p>
     </td></tr>
   </table>
 
@@ -357,8 +420,8 @@ def body(data, mc) -> str:
 
 def volledige_html(data, mc=False) -> str:
     titel = "*|MC:SUBJECT|*" if mc else esc(data.get("titel", ""))
-    html_open = ('<html xmlns="http://www.w3.org/1999/xhtml" xmlns:mc="http://www.mailchimp.com/ns/mc.xsd">'
-                 if mc else '<html xmlns="http://www.w3.org/1999/xhtml">')
+    html_open = ('<html lang="nl" xmlns="http://www.w3.org/1999/xhtml" xmlns:mc="http://www.mailchimp.com/ns/mc.xsd">'
+                 if mc else '<html lang="nl" xmlns="http://www.w3.org/1999/xhtml">')
     og = ""
     if not mc:
         omschrijving = (data["intro"]["alineas"][0][:200] if data["intro"]["alineas"] else "")
@@ -377,12 +440,14 @@ def volledige_html(data, mc=False) -> str:
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="light dark" />
+<meta name="supported-color-schemes" content="light dark" />
 <title>{titel}</title>
 {og}<style type="text/css">
-  {STIJL}
+  {stijl(palet(data))}
 </style>
 </head>
-<body style="margin:0; padding:0; background-color:#f9f9f9;">
+<body style="margin:0; padding:0; background-color:{VLAK};">
 
 {body(data, mc)}
 

@@ -27,6 +27,7 @@
   },
   "hoofdartikel": {
     "kop": "Wanneer verandert de rente van jouw hypotheek?",
+    "categorie": "Rente",
     "tekst": "Een huis kopen is een grote financiële stap. Voor de meeste mensen is een hypotheek nodig om de aankoop te financieren.",
     "link": "https://hypotheken-update.nl/?p=0000",
     "afbeelding": "foto's/img1.jpg"
@@ -34,18 +35,21 @@
   "teasers": [
     {
       "kop": "Klopt de hypotheekakte bij de notaris niet of is er iets anders aan de hand?",
+      "categorie": "Lenen en toetsing",
       "tekst": "Je hebt je droomwoning gevonden en de financiering is geregeld. Alles lijkt klaar voor de aankoop, totdat je de documenten van de notaris ontvangt. Daarin ontdek je iets wat je niet had verwacht.",
       "link": "https://hypotheken-update.nl/?p=0000",
       "afbeelding": "foto's/img2.jpg"
     },
     {
       "kop": "Inkomen na pensionering wordt belangrijker",
+      "categorie": "Senioren en pensioen",
       "tekst": "Bij het aanvragen van een hypotheek kijken banken niet alleen naar je huidige inkomen, maar ook steeds kritischer naar je toekomstige pensioeninkomen.",
       "link": "https://hypotheken-update.nl/?p=0000",
       "afbeelding": "foto's/img3.jpg"
     },
     {
       "kop": "Goed advies is belangrijk bij het vrijmaken van overwaarde",
+      "categorie": "Overwaarde",
       "tekst": "Veel woningeigenaren hebben in de loop der jaren een flinke overwaarde opgebouwd. Vooral bij ouderen is de woning vaak veel meer waard dan de resterende hypotheekschuld.",
       "link": "https://hypotheken-update.nl/?p=0000",
       "afbeelding": "foto's/img4.jpg"

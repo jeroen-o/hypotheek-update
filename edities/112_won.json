@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "De woningmarkt biedt meer keuze, maar wat kun jij betalen?",
+    "categorie": "Woning kopen",
     "tekst": "Ben je op zoek naar een koopwoning? Dan is er voorzichtig goed nieuws. Er staan meer woningen te koop dan de afgelopen jaren gebruikelijk was.",
     "link": "https://hypotheken-update.nl/?p=3817",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/stel-tekent-contract-bij-adviseur.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Nieuwe pensioenregels: weet wat jouw partner overhoudt",
+      "categorie": "Senioren en pensioen",
       "tekst": "Nederland gaat de komende jaren over op een nieuw pensioenstelsel. Daarbij verandert niet alleen de manier waarop je pensioen wordt opgebouwd.",
       "link": "https://hypotheken-update.nl/?p=3819",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/koppel-hand-in-hand.jpg"
     },
     {
       "kop": "Extra aflossen op jouw hypotheek? Zet de consequenties goed op een rij",
+      "categorie": "Aflossen",
       "tekst": "Heb je een aflossingsvrije hypotheek en beschik je over spaargeld? Dan kan het aantrekkelijk lijken om een deel van je hypotheek alvast af te lossen.",
       "link": "https://hypotheken-update.nl/?p=3821",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/munten-stapelen-aflossen.jpg"
     },
     {
       "kop": "Bij de aankoop van een woning kun je niet alles lenen",
+      "categorie": "Woning kopen",
       "tekst": "Veel starters denken dat ze de volledige aankoop van een woning kunnen financieren met een hypotheek. In de praktijk ligt dat anders.",
       "link": "https://hypotheken-update.nl/?p=3823",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/munten-en-huisje-sparen-voor-woning.jpg"

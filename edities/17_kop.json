@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Kopen of verkopen. Nu of nog even wachten?",
+    "categorie": "Woning kopen",
     "tekst": "De prijzen van woningen blijven nog een tijdje stijgen. Althans dat is de verwachting van de economische afdelingen van veel banken.",
     "link": "https://hypotheken-update.nl/?p=603",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/te-koop-bord.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Heeft u ook nog een (gedeeltelijk) aflossingsvrije hypotheek?",
+      "categorie": "Aflossen",
       "tekst": "Op dit moment bestaat ongeveer de helft van de hypotheken in Nederland uit “aflosvrije“ hypotheken.",
       "link": "https://hypotheken-update.nl/?p=610",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/munten-aflopend-met-houten-huisje.jpg"
     },
     {
       "kop": "Voorbeelden van wat u met een hypotheek niet mag doen",
+      "categorie": "Lenen en toetsing",
       "tekst": "Wanneer u een hypotheek afsluit om de aankoop van een woning te financieren, dan maakt de bank een overeenkomst.",
       "link": "https://hypotheken-update.nl/?p=614",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/geld-huissleutels-en-rekenmachine.jpg"
     },
     {
       "kop": "NHG nu gemakkelijker voor ondernemers",
+      "categorie": "Lenen en toetsing",
       "tekst": "Ondernemers die langer dan 12 maanden actief zijn, komen sinds kort in aanmerking voor een hypotheek met de Nationale Hypotheek Garantie (NHG).",
       "link": "https://hypotheken-update.nl/?p=617",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/nhg-huisje-en-sleutel.jpg"

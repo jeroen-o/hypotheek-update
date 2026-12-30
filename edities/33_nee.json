@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Neem de tijd. Bij een hypotheek speelt meer dan alleen de rente",
+    "categorie": "Rente",
     "tekst": "Snel inparkeren. Snel naar binnen. En dan snel met een keurig voorverpakte hypotheek weer naar buiten. Dat lijkt soms de wens van nieuwe relaties die bij ons kantoor komen om “een hypotheek af te sluiten”.",
     "link": "https://hypotheken-update.nl/?p=1051",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/procentteken-groen.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Verborgen gebreken",
+      "categorie": "Verzekeren",
       "tekst": "“Wanneer u nú niet beslist “gun” ik het huis aan een ander.” Het komt in de praktijk helaas voor.. U wilt en bod uitbrengen op een woning en u neemt de tijd voor een gedegen onderzoek naar de bouwkundige staat.",
       "link": "https://hypotheken-update.nl/?p=1057",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huissleutel-overhandigen.jpg"
     },
     {
       "kop": "Veel voetangels en klemmen bij kopen om te verhuren",
+      "categorie": "Woning kopen",
       "tekst": "In het zoeken naar rendement over eigen vermogen overwegen steeds meer mensen om een woning te kopen om deze vervolgens te verhuren.",
       "link": "https://hypotheken-update.nl/?p=1059",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/verkoopbord-te-huur.jpg"
     },
     {
       "kop": "Lenen of investeren?",
+      "categorie": "Lenen en toetsing",
       "tekst": "Het aanbrengen van dubbel glas, dakisolatie en misschien zonnepanelen kost geld. In dit korte artikel attenderen wij u op een stichting die u bij het duurzaam maken van de woning goed kan helpen.",
       "link": "https://hypotheken-update.nl/?p=1061",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/stel-rekent-samen.jpg"

@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Bedenktijd bij kopen woning",
+    "categorie": "Woning kopen",
     "tekst": "De woningmarkt is overspannen. Er is veel meer vraag naar woningen dan dat er aanbod is. Het gevolg is dat veel woningen voor meer dan de vraagprijs worden gekocht.",
     "link": "https://hypotheken-update.nl/?p=1537",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huissleutel-overhandigen.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Zullen wij uw hypotheek eens nader bekijken?",
+      "categorie": "Rente",
       "tekst": "Gedurende de looptijd van een hypotheek (meestal 30 jaar) kunnen er veranderingen optreden.",
       "link": "https://hypotheken-update.nl/?p=1539",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/klok-met-sleutels.jpg"
     },
     {
       "kop": "Hypotheekschuld na overlijden toenemend probleem",
+      "categorie": "Verzekeren",
       "tekst": "Uit de statistieken van het CBS blijkt dat in 2018 30.500 mensen overleden die bij hun overlijden een totale hypotheekschuld van 2,4 miljard nalieten.",
       "link": "https://hypotheken-update.nl/?p=1541",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/kaars-in-handen-overlijden.jpg"
     },
     {
       "kop": "Verduurzamen? De ene woning is de andere niet",
+      "categorie": "Verduurzamen",
       "tekst": "In onze adviespraktijk merken wij dat veel woningeigenaren interesse hebben om hun woning te verduurzamen. Maatregelen die bij het ene type woning passen, zijn minder geschikt voor een ander type woning.",
       "link": "https://hypotheken-update.nl/?p=1543",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huis-groen-met-procentteken.jpg"

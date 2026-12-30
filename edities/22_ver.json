@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Vervroegd hypotheek aflossen? Eerst advies vragen!",
+    "categorie": "Aflossen",
     "tekst": "In het verleden hebben veel huiseigenaren een zogenaamde “aflossingsvrije hypotheek” afgesloten. Banken stimuleren op dit moment deze eigenaren te starten met vrijwillige aflossingen.",
     "link": "https://hypotheken-update.nl/?p=752",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/munten-stapels-aflopend-hand.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Jong ondernemer? Dan soms toch Nationale Hypotheek Garantie mogelijk",
+      "categorie": "Lenen en toetsing",
       "tekst": "Ook mensen die onlangs gestart zijn als ondernemer kunnen in aanmerking komen voor een Nationale Hypotheek Garantie.",
       "link": "https://hypotheken-update.nl/?p=758",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/zzper-achter-laptop.jpg"
     },
     {
       "kop": "Werkgeversverklaring steeds vaker digitaal",
+      "categorie": "Lenen en toetsing",
       "tekst": "Als u in loondienst werkt en u wilt een hypotheek afsluiten dan zal de bank een verklaring willen ontvangen van uw werkgever waarin deze verklaart wat uw inkomen is.",
       "link": "https://hypotheken-update.nl/?p=760",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/salarisverschil-munt-en-biljetten.jpg"
     },
     {
       "kop": "Wilt u ons vertellen wanneer wij iets beter kunnen doen?",
+      "categorie": "Lenen en toetsing",
       "tekst": "Ons kantoor heeft niet, zoals grote banken, een aparte afdeling die de hele dag onderzoek doet hoe klanten onze dienstverleningen ervaren.",
       "link": "https://hypotheken-update.nl/?p=762",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/rekenmachine-op-notitieblok.jpg"

@@ -27,6 +27,7 @@
   },
   "hoofdartikel": {
     "kop": "Kwaliteit van de fundering van de woning wordt steeds belangrijker",
+    "categorie": "Fundering en risico",
     "tekst": "Koop of verkoop je binnenkort een woning? Dan krijg je steeds vaker te maken met vragen over de fundering. Ook als je al jaren in je huis woont, kan dat gevolgen hebben.",
     "link": "https://hypotheken-update.nl/?p=0000",
     "afbeelding": "foto's/img1.jpg"
@@ -34,18 +35,21 @@
   "teasers": [
     {
       "kop": "Regeling einde relatie krijgt nog steeds te weinig aandacht",
+      "categorie": "Samen en scheiden",
       "tekst": "Koop je samen een huis, dan denk je liever niet na over wat er gebeurt als jullie relatie eindigt. Toch bespreek je die vraag beter vooraf dan achteraf.",
       "link": "https://hypotheken-update.nl/?p=0000",
       "afbeelding": "foto's/img2.jpg"
     },
     {
       "kop": "Verduurzamen meefinancieren wordt standaard bij een slecht energielabel",
+      "categorie": "Verduurzamen",
       "tekst": "Koop je een huis met energielabel E, F of G? Vanaf 1 januari 2027 zit er in een hypotheek met NHG standaard € 20.000 voor energiebesparende maatregelen.",
       "link": "https://hypotheken-update.nl/?p=0000",
       "afbeelding": "foto's/img3.jpg"
     },
     {
       "kop": "Denk twee keer na over het gebruik van de overwaarde van je woning",
+      "categorie": "Overwaarde",
       "tekst": "Steeds meer bedrijven bieden aan om de overwaarde van je woning te verzilveren. Er is alle reden om daar voorzichtig mee te zijn.",
       "link": "https://hypotheken-update.nl/?p=0000",
       "afbeelding": "foto's/img4.jpg"

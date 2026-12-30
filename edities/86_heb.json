@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Heb jij een aflosvrije hypotheek? Let dan op!",
+    "categorie": "Aflossen",
     "tekst": "Veel kopers van een woning hebben in het verleden een zogenaamd “aflosvrij” hypothecair krediet afgesloten. Heb jij ook zo’n hypotheek, of is een deel van jouw hypotheek aflosvrij?",
     "link": "https://hypotheken-update.nl/?p=2900",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/munten-stapelen-aflossen.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Wat als het onvoorstelbare toch gebeurt?",
+      "categorie": "Verzekeren",
       "tekst": "Sommige situaties lijken zo onwaarschijnlijk dat je denkt dat die nooit zullen gebeuren. Je leest en ziet in de media dat die onvoorstelbare zaken soms toch plaatsvinden.",
       "link": "https://hypotheken-update.nl/?p=2902",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/stel-op-bank-met-laptop.jpg"
     },
     {
       "kop": "Overbruggingslening met variabele rente is een risico",
+      "categorie": "Verzekeren",
       "tekst": "Je hebt een fijne woning. Maar je krijgt de kans om de woning van jouw dromen te kopen. Er is echter een probleem.",
       "link": "https://hypotheken-update.nl/?p=2904",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/polis-bespreken-aan-tafel.jpg"
     },
     {
       "kop": "Leugentje om bestwil? Niet bij hypotheken",
+      "categorie": "Lenen en toetsing",
       "tekst": "Er is een groot tekort aan beschikbare woonruimte.",
       "link": "https://hypotheken-update.nl/?p=2906",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/geld-huissleutels-en-rekenmachine.jpg"

@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Meeneemregeling: Vraag tijdig advies",
+    "categorie": "Woning kopen",
     "tekst": "Een paar jaar geleden heb je jouw woning gekocht. Voor de financiering heb je een hypotheek afgesloten. De rente was laag en daarom koos je ervoor om de rente voor maar liefst 30 jaar vast te zetten.",
     "link": "https://hypotheken-update.nl/?p=2325",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/verhuisdoos-sleutel-met-pijl-euro-procent.jpg"
@@ -33,6 +34,7 @@
   "teasers": [
     {
       "kop": "De centrale bank verhoogt rente",
+      "categorie": "Rente",
       "tekst": "De Europese Centrale Bank heeft opnieuw de rente met 0,5% verhoogd. Aangegeven is dat rekening moet worden gehouden met verdere verhogingen.",
       "link": "https://hypotheken-update.nl/?p=2327",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/procentteken-groen.jpg"
@@ -45,6 +47,7 @@
     },
     {
       "kop": "Maar ik ben al zo lang klant…",
+      "categorie": "Rente",
       "tekst": "Verschil maken tussen nieuwe en bestaande klanten, dat mag niet meer.",
       "link": "https://hypotheken-update.nl/?p=2331",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/stel-met-tablet-en-laptop.jpg"

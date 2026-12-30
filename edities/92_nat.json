@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Wat is de Nationale Hypotheek Garantie (NHG) voor huiseigenaren?",
+    "categorie": "Lenen en toetsing",
     "tekst": "De Nationale Hypotheek Garantie (NHG) is een vangnet dat huiseigenaren extra zekerheid biedt wanneer ze een hypotheek afsluiten.",
     "link": "https://hypotheken-update.nl/?p=3140",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huis-met-paraplu-en-munten.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Alternatieven voor de Jubelton: belastingvrij Schenken voor Huis en Hypotheek",
+      "categorie": "Schenken en familie",
       "tekst": "Tot 2023 konden ouders een groot bedrag belastingvrij schenken aan hun kinderen voor de aankoop van een eigen woning.",
       "link": "https://hypotheken-update.nl/?p=3142",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/geld-geven-familielening.jpg"
     },
     {
       "kop": "Alles of Niets: De Risico’s van kopen Zonder Voorbehoud",
+      "categorie": "Verzekeren",
       "tekst": "De huizenmarkt in Nederland is al enkele jaren zeer competitief, waardoor kopers vaak niet-gebruikelijke maatregelen overwegen om hun kansen te vergroten.",
       "link": "https://hypotheken-update.nl/?p=3144",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/stel-bekijkt-papieren-verzekeren.jpg"
     },
     {
       "kop": "Bescherm je woning: Tips voor natte en koude maanden",
+      "categorie": "Woning kopen",
       "tekst": "Met de herfst en winter voor de deur is het slim om je woning goed voor te bereiden op regen, wind en kou.",
       "link": "https://hypotheken-update.nl/?p=3146",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/gezin-onder-paraplu.jpg"

@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Jubelton gaat verdwijnen",
+    "categorie": "Schenken en familie",
     "tekst": "Op dit moment bestaat er nog een regeling waarmee ouders hun kinderen op een fiscaal aantrekkelijke wijze kunnen helpen de aankoop van een woning te financieren en eventueel een stukje erfbelasting te voorkomen.",
     "link": "https://hypotheken-update.nl/?p=1966",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/teddybeer-met-50-euro-schenken.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Investeer in energiezuiniger maken van de woning",
+      "categorie": "Verduurzamen",
       "tekst": "De kosten van energie zijn, mede als gevolg van de oorlog in Oekraïne, fors gestegen. Voor veel huishoudens maken de energielasten inmiddels een fors deel uit van de totale woonlasten.",
       "link": "https://hypotheken-update.nl/?p=1968",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/radiatorknop-energie.jpg"
     },
     {
       "kop": "Belastingaangifte 2021",
+      "categorie": "Belasting en aftrek",
       "tekst": "De meeste van ons zullen ook dit jaar weer proberen voor 1 mei 2022 de aangifte inkomstenbelasting 2021 af te ronden.",
       "link": "https://hypotheken-update.nl/?p=1970",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/rekenmachine-en-papieren-bureau.jpg"
     },
     {
       "kop": "Rente volop in beweging",
+      "categorie": "Rente",
       "tekst": "Het is in deze tijd waarin de rente snel aan het stijgen is extra belangrijk om bij veranderingen rondom je hypotheek goed te weten over welke rente je het hebt.",
       "link": "https://hypotheken-update.nl/?p=1972",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/procenttekens-gekleurde-ballen.jpg"

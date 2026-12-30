@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Huis kopen? Let op fundering!",
+    "categorie": "Fundering en risico",
     "tekst": "Een groot deel van onze woningen rust op heipalen die in de grond zijn geslagen tot een niveau waar er steviger grond is dan de bovenste laag die meestal van klei of veen is.",
     "link": "https://hypotheken-update.nl/?p=1375",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/scheur-in-beton-fundering.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Liquide maken overwaarde woning door ouderen zal vaker gaan plaatsvinden",
+      "categorie": "Senioren en pensioen",
       "tekst": "Veel ouderen beschikken over een eigen woning waarbij de actuele waarde van de woning veel hoger is dan de eventuele hypotheekschuld die nog op deze woning rust.",
       "link": "https://hypotheken-update.nl/?p=1377",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/ouder-stel-met-tablet-aow.jpg"
     },
     {
       "kop": "Maximale bedragen die geleend kunnen worden voor hypotheek in 2021 iets ruimer",
+      "categorie": "Lenen en toetsing",
       "tekst": "In Nederland gelden er grenzen aan wat banken maximaal mogen lenen aan mensen die overwegen een woning te kopen, bedoeld om te voorkomen dat mensen meer lenen dan zij in de praktijk kunnen dragen.",
       "link": "https://hypotheken-update.nl/?p=1379",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/hypotheek-goedgekeurd-met-sleutel-en-rekenmachine.jpg"
     },
     {
       "kop": "Problemen met betalen hypotheek? Maak het snel bespreekbaar",
+      "categorie": "Verzekeren",
       "tekst": "Met het voortduren van het coronavirus komen steeds meer mensen in financiële problemen. De hypotheeklast zal dan al snel als een molensteen om de nek worden gevoeld.",
       "link": "https://hypotheken-update.nl/?p=1381",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/geld-huissleutels-en-rekenmachine.jpg"

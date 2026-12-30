@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Berichtgeving over aflossingsvrije hypotheek verdient enige nuancering",
+    "categorie": "Aflossen",
     "tekst": "De teneur van veel van de berichtgeving over de aflossingsvrije hypotheek is dat, als op het eind van de looptijd niet wordt afgelost, de bank de consument uit zijn huis zet om de woning vervolgens “leeg” te verkopen.",
     "link": "https://hypotheken-update.nl/?p=482",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/munten-stapelen-aflossen.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Oppassen met huis kopen om te verhuren",
+      "categorie": "Woning kopen",
       "tekst": "Wij zien dat steeds meer mensen besluiten om een woning te kopen om deze vervolgens te verhuren. Wij adviseren u zich goed te oriënteren voordat u hiertoe besluit.",
       "link": "https://hypotheken-update.nl/?p=488",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/pand-verhuurd-rode-gevel.jpg"
     },
     {
       "kop": "Senioren kunnen makkelijker een hypotheek afsluiten",
+      "categorie": "Senioren en pensioen",
       "tekst": "Vanaf 17 juni 2018 veranderen de regels die gelden voor de voor banken verplichte toetsing van de financiële draagkracht van de hypotheekaanvrager.",
       "link": "https://hypotheken-update.nl/?p=490",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/ouder-stel-met-tablet-aow.jpg"
     },
     {
       "kop": "Huurbeding: hoe gaan geldverstrekkers ermee om?",
+      "categorie": "Schenken en familie",
       "tekst": "In vrijwel alle hypotheekovereenkomsten die in het verleden werden afgesloten, verbood de geldverstrekker de huiseigenaar om zonder voorafgaande toestemming van deze geldverstrekker de woning geheel of gedeeltelijk te verhuren.",
       "link": "https://hypotheken-update.nl/?p=492",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huren-of-kopen-twijfel.jpg"

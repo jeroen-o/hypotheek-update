@@ -20,18 +20,21 @@
   "teasers": [
     {
       "kop": "Je kind helpen met een schenking voor een huis",
+      "categorie": "Schenken en familie",
       "tekst": "Wil je je kind een steuntje in de rug geven bij het kopen van een eerste huis? Dan ben je niet de enige. Veel ouders schenken hun kind geld, juist voor de aankoop van een woning.",
       "link": "https://hypotheken-update.nl/?p=3966",
       "afbeelding": "foto's/img2.jpg"
     },
     {
       "kop": "Huis kopen rond de jaarwisseling? Let op de nieuwe NHG-grens",
+      "categorie": "Woning kopen",
       "tekst": "Sta je op het punt een huis te kopen en ligt de prijs tussen de € 470.000 en € 500.000? Dan kan het moment waarop je hypotheek rondkomt meer uitmaken dan je denkt.",
       "link": "https://hypotheken-update.nl/?p=3967",
       "afbeelding": "foto's/img3.jpg"
     },
     {
       "kop": "Weet jij wat je straks aan pensioen krijgt?",
+      "categorie": "Senioren en pensioen",
       "tekst": "Bijna driekwart van de werknemers weet niet hoeveel zijn of haar werkgever elke maand aan pensioen inlegt. Dat blijkt uit de Pensioenmonitor 2026 van Wijzer in geldzaken.",
       "link": "https://hypotheken-update.nl/?p=3968",
       "afbeelding": "foto's/img4.jpg"

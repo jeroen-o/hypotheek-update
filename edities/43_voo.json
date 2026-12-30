@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Voorstel verlaging overdrachtsbelasting “starters”",
+    "categorie": "Belasting en aftrek",
     "tekst": "Op Prinsjesdag kondigde het Kabinet een “cadeautje” aan voor jonge mensen die na 1 januari 2021 een woning kopen.",
     "link": "https://hypotheken-update.nl/?p=1341",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/rekenmachine-en-papieren-bureau.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Woning voor kind kopen? Onderzoek mogelijkheid schenkingsvrijstelling",
+      "categorie": "Schenken en familie",
       "tekst": "Het Kabinet heeft het voornemen om met ingang van 1 januari 2021 de regeling met betrekking tot de overdrachtsbelasting aan te passen.",
       "link": "https://hypotheken-update.nl/?p=1343",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/geld-geven-familielening.jpg"
     },
     {
       "kop": "WOZ-waarde van uw woning gestegen?",
+      "categorie": "Taxatie en waarde",
       "tekst": "De letters WOZ staan voor Wet waardering onroerende zaken. In het kader van deze wet worden elk jaar alle woningen in Nederland getaxeerd.",
       "link": "https://hypotheken-update.nl/?p=1345",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huiswaarde-woning-euro-vraagteken.jpg"
     },
     {
       "kop": "Nationale Hypotheek Garantie verder verhoogd",
+      "categorie": "Lenen en toetsing",
       "tekst": "Indien u een hypothecaire lening aangaat kunt u, indien de totale lening binnen bepaalde maxima blijft, in bepaalde situaties een Nationale Hypotheek Garantie afsluiten.",
       "link": "https://hypotheken-update.nl/?p=1347",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/nhg-huisje-en-sleutel.jpg"

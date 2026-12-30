@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Hypotheek aanvragen? Let op je BKR-registratie",
+    "categorie": "Lenen en toetsing",
     "tekst": "Wanneer je een hypotheek wilt afsluiten, ben je afhankelijk van de bank. De bank bepaalt zelf of zij jou een lening wil verstrekken.",
     "link": "https://hypotheken-update.nl/?p=3686",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/bkr-logo.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Hypotheek met bouwdepot: handig, maar let goed op de regels en kosten",
+      "categorie": "Woning kopen",
       "tekst": "Wanneer je een woning gaat bouwen of een grote verbouwing wilt uitvoeren, krijg je vaak te maken met een hypotheek met bouwdepot.",
       "link": "https://hypotheken-update.nl/?p=3688",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/graafmachine-nieuwbouw.jpg"
     },
     {
       "kop": "Rentevaste periode: kies bewust en voorkom verrassingen",
+      "categorie": "Rente",
       "tekst": "Veel huiseigenaren sluiten een hypotheek af voor een lange looptijd, maar staan er niet bij stil dat de rente niet voor die hele periode vastligt.",
       "link": "https://hypotheken-update.nl/?p=3690",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/procenttekens-gekleurde-ballen.jpg"
     },
     {
       "kop": "Overlijdensrisicoverzekering: onmisbaar bij het afsluiten van je hypotheek",
+      "categorie": "Verzekeren",
       "tekst": "Een hypotheek afsluiten is voor veel mensen een van de grootste financiële beslissingen in hun leven.",
       "link": "https://hypotheken-update.nl/?p=3692",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/gezin-onder-paraplu.jpg"

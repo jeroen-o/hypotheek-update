@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Dit jaar nog boetevrij aflossen? Start ruim voor 1 december!",
+    "categorie": "Aflossen",
     "tekst": "Bij vrijwel elke hypothecaire lening is het mogelijk om jaarlijks zonder boete een deel van de lening af te lossen.",
     "link": "https://hypotheken-update.nl/?p=677",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/rekenmachine-met-vergrootglas-cijfers.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Nationale Hypotheek Garantie per 1 januari 2019",
+      "categorie": "Lenen en toetsing",
       "tekst": "Met ingang van 1 januari 2019 wordt de grens waarvoor een Nationale Hypotheek Garantie kan worden aangevraagd, verhoogd.",
       "link": "https://hypotheken-update.nl/?p=683",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huis-met-paraplu-en-munten.jpg"
     },
     {
       "kop": "Hypotheekrenteaftrek gaat dalen",
+      "categorie": "Belasting en aftrek",
       "tekst": "In de komende jaren gaat de hypotheekrenteaftrek dalen. In 2023 mag de hypotheekrente nog maar tegen 37,05% worden afgetrokken.",
       "link": "https://hypotheken-update.nl/?p=685",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/website-belastingdienst.jpg"
     },
     {
       "kop": "Advies: Kijk hoe u bij het BKR geregistreerd staat",
+      "categorie": "Lenen en toetsing",
       "tekst": "Ruim 10 miljoen Nederlanders staan geregistreerd bij Stichting Bureau Kredietregistratie, BKR. Sinds kort kunt u kosteloos opvragen of en zo ja hoe u in dit systeem bent opgenomen.",
       "link": "https://hypotheken-update.nl/?p=687",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/bkr-logo.jpg"

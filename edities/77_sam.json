@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Samenwonen? Regel het goed",
+    "categorie": "Samen en scheiden",
     "tekst": "Het is misschien wel het laatste waar je aan denkt: Hoe regelen we het financieel. Je hebt al genoeg aan je hoofd.",
     "link": "https://hypotheken-update.nl/?p=2553",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huwelijksaanzoek-stel-knuffelt.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Gefeliciteerd: Jouw huis heeft een “overwaarde”. En nu?",
+      "categorie": "Overwaarde",
       "tekst": "Je woning heeft een overwaarde wanneer de actuele verkoopwaarde van de woning hoger is dan de resterende hypotheekschuld.",
       "link": "https://hypotheken-update.nl/?p=2555",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huisje-op-stapels-munten.jpg"
     },
     {
       "kop": "Verduurzaamde woning doet het beter",
+      "categorie": "Verduurzamen",
       "tekst": "In de praktijk is te zien dat woningen die verduurzaamd zijn door kopers aantrekkelijker worden gevonden dan minder verduurzaamde woning.",
       "link": "https://hypotheken-update.nl/?p=2557",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/radiatorknop-energie.jpg"
     },
     {
       "kop": "Advies: Controleer (aanwezigheid van) Overlijdensrisicoverzekering",
+      "categorie": "Verzekeren",
       "tekst": "Wanneer je een overlijdensrisicoverzekering afsluit spreek je met de verzekeringsmaatschappij een bedrag af dat de maatschappij moet uitkeren wanneer jij of jouw partner voor een bepaalde datum komt te overlijden.",
       "link": "https://hypotheken-update.nl/?p=2559",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/gezin-onder-paraplu.jpg"

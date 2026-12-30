@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Prijzen van woningen stijgen door",
+    "categorie": "Woning kopen",
     "tekst": "Het zal u niet zijn ontgaan dat de woningprijs al geruime tijd in de lift zit. Een aantal gevolgen en ontwikkelingen lichten wij voor u uit.",
     "link": "https://hypotheken-update.nl/?p=543",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huizenprijzen-stijgen-rood-huis.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Bank mag vooruitbetalen hypotheekrente weigeren",
+      "categorie": "Rente",
       "tekst": "Een bank hoeft niet akkoord te gaan met het verzoek van een consument om de hypotheekrente vooruit te betalen.",
       "link": "https://hypotheken-update.nl/?p=550",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/procenttekens-gekleurde-ballen.jpg"
     },
     {
       "kop": "Ondernemers en senioren weer welkom voor hypotheek",
+      "categorie": "Senioren en pensioen",
       "tekst": "Veel ondernemers hebben in de afgelopen jaren gemerkt dat het voor hen lastig was een hypothecair krediet af te sluiten.",
       "link": "https://hypotheken-update.nl/?p=552",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/zzper-achter-laptop.jpg"
     },
     {
       "kop": "Wij vertellen u graag hoe wij omgaan met uw vertrouwelijke gegevens",
+      "categorie": "Samen en scheiden",
       "tekst": "Eigenlijk best wel gek…. wanneer wij contact met elkaar hebben, stellen we vaak vragen over onderwerpen die u niet snel met anderen zult willen delen.",
       "link": "https://hypotheken-update.nl/?p=554",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/samenwonen-stel-op-bank.jpg"

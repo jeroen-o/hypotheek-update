@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Boete omdat u uw hypotheekschuld eerder wilt aflossen?",
+    "categorie": "Aflossen",
     "tekst": "Wanneer u uw hypotheekschuld eerder wilt aflossen dan met de bank was afgesproken, kunt u te maken krijgen met een “boete”.",
     "link": "https://hypotheken-update.nl/?p=1191",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/geld-verscheuren-lichte-achtergrond.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Testament, volmacht en levenstestament: wat is het verschil?",
+      "categorie": "Verzekeren",
       "tekst": "Notarissen zien een verhoogde belangstelling van mensen die zaken “voor als” willen regelen. Drie belangrijke mogelijkheden zijn het testament, de volmacht en het levenstestament.",
       "link": "https://hypotheken-update.nl/?p=1197",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/kaars-in-handen-overlijden.jpg"
     },
     {
       "kop": "Besparen op kosten energie",
+      "categorie": "Verduurzamen",
       "tekst": "De kosten van uw woning worden voor een fors deel bepaald door de kosten van een hypotheek of de huur die u maandelijks moet betalen.",
       "link": "https://hypotheken-update.nl/?p=1200",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huis-groen-met-procentteken.jpg"
     },
     {
       "kop": "Zullen wij eens naar alle onderdelen van uw hypotheek kijken?",
+      "categorie": "Rente",
       "tekst": "We weten allemaal dat we door met enige regelmaat onderhoud aan onze auto te laten uitvoeren voorkomen dat we op het moment dat het net even niet uitkomt stilstaan of dat we geconfronteerd worden met reparaties die veel duurder zijn dan de…",
       "link": "https://hypotheken-update.nl/?p=1202",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/geld-huissleutels-en-rekenmachine.jpg"

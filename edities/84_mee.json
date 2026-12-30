@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Meenemen van hypotheek naar volgende woning: bron van misverstanden",
+    "categorie": "Woning kopen",
     "tekst": "Veel banken hebben in het verleden in hun hypotheekvoorwaarden een “meeneemregeling” opgenomen. Dit recht kan voor jou vele jarenlang een belangrijk financieel voordeel opleveren.",
     "link": "https://hypotheken-update.nl/?p=2818",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huissleutel-overhandigen.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Hoe lang heb jij nog recht op hypotheekrenteaftrek",
+      "categorie": "Belasting en aftrek",
       "tekst": "Sinds 2001 mag de rente op een hypotheek die voor de eigen woning is aangegaan, maximaal 30 jaar lang in mindering worden gebracht op de inkomstenbelasting.",
       "link": "https://hypotheken-update.nl/?p=2820",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/website-belastingdienst.jpg"
     },
     {
       "kop": "Sterke stijging WOZ-Waarde",
+      "categorie": "Taxatie en waarde",
       "tekst": "Elke eigenaar of huurder van een onroerende zaak krijgt elk jaar een WOZ-beschikking. In deze beschikking stelt de gemeente de waarde van de betreffende woning of gebouw vast.",
       "link": "https://hypotheken-update.nl/?p=2822",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/laptop-met-woning-euro-vraagteken.jpg"
     },
     {
       "kop": "Einde aan tijdelijke huurcontracten",
+      "categorie": "Lenen en toetsing",
       "tekst": "Naar verwachting worden op 1 juli 2024 tijdelijke huurcontracten afgeschaft. Dit geeft huurders, zeker in deze periode van grote schaarste aan woonruimte, meer zekerheid.",
       "link": "https://hypotheken-update.nl/?p=2824",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/salarisverschil-munt-en-biljetten.jpg"

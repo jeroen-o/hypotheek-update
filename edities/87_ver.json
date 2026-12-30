@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Verhuizen of verbouwen?",
+    "categorie": "Woning kopen",
     "tekst": "De vraag naar woningen is vele malen groter dan het aanbod. Heb je al een woning, dan kan in plaats van aankoop van een andere woning ook het verbouwen van je bestaande woning een optie zijn.",
     "link": "https://hypotheken-update.nl/?p=2944",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/stel-tussen-verhuisdozen.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Plannen voor nieuwbouw? Kom tijdig met ons praten",
+      "categorie": "Woning kopen",
       "tekst": "Wanneer zich de gelegenheid voordoet een stuk grond te kopen waarop gebouwd mag worden hebben wij niet alleen gesprekken over de financiering van de aankoop van de grond, maar ook over de woning die je op dit stuk grond wil bouwen.",
       "link": "https://hypotheken-update.nl/?p=2946",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/rekenmachine-met-geld-bij-nieuwbouwhuis.jpg"
     },
     {
       "kop": "Het is verstandig om er tóch over te praten",
+      "categorie": "Samen en scheiden",
       "tekst": "Het is geen gemakkelijk onderwerp om bespreekbaar te maken. Toch is het verstandig om dit wel te doen. Wat is de situatie van beide partners indien de relatie eindigt?",
       "link": "https://hypotheken-update.nl/?p=2948",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/samenwonen-stel-op-bank.jpg"
     },
     {
       "kop": "Laten wij eens kijken of jouw hypotheek nog steeds bij je past",
+      "categorie": "Lenen en toetsing",
       "tekst": "Wij adviseren altijd om regelmatig te controleren of de hypotheek die je in het verleden hebt afgesloten nog wel goed aansluit bij jouw actuele situatie.",
       "link": "https://hypotheken-update.nl/?p=2950",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huis-papier-met-munten-en-rekenmachine.jpg"

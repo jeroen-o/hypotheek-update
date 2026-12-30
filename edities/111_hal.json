@@ -33,18 +33,21 @@
   "teasers": [
     {
       "kop": "Extra aflossen op je hypotheek: verstandig of niet?",
+      "categorie": "Aflossen",
       "tekst": "Veel huiseigenaren lossen iedere maand een deel van hun hypotheek af. Het doel is duidelijk: aan het einde van de looptijd is de lening afgelost.",
       "link": "https://hypotheken-update.nl/?p=3779",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/stapels-euromunten.jpg"
     },
     {
       "kop": "Een eigen woning met hulp van je ouders",
+      "categorie": "Schenken en familie",
       "tekst": "Voor veel starters is het kopen van een woning een grote uitdaging. De vraag naar woningen is nog altijd groter dan het aanbod.",
       "link": "https://hypotheken-update.nl/?p=3781",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/handen-geven-en-ontvangen.jpg"
     },
     {
       "kop": "Veranderende woningmarkt vraagt om nieuwe afwegingen",
+      "categorie": "Woning kopen",
       "tekst": "Uit recente cijfers blijkt dat het aantal woningtransacties nog altijd hoger ligt dan een jaar geleden. Ook het aanbod van woningen neemt toe.",
       "link": "https://hypotheken-update.nl/?p=3783",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/orientatiegesprek-man-en-vrouw.jpg"

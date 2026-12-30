@@ -34,18 +34,21 @@
   "teasers": [
     {
       "kop": "Woning kopen of verkopen: Fundering wordt steeds belangrijker",
+      "categorie": "Woning kopen",
       "tekst": "Hypotheek",
       "link": "https://hypotheken-update.nl/?p=0000",
       "afbeelding": "foto's/img2.jpg"
     },
     {
       "kop": "Wat verstaat de bank onder inkomen?",
+      "categorie": "Lenen en toetsing",
       "tekst": "Wil je een woning kopen, dan kijk je misschien eerst op een website hoeveel je maximaal kunt lenen.",
       "link": "https://hypotheken-update.nl/?p=0000",
       "afbeelding": "foto's/img3.jpg"
     },
     {
       "kop": "Zenuwachtig door stijgende rente? Praat met ons",
+      "categorie": "Rente",
       "tekst": "De rente voor hypothecaire leningen is in de afgelopen maanden snel en fors gestegen. Niemand kan met zekerheid zeggen hoe de rente zich in de komende maanden verder gaat ontwikkelen.",
       "link": "https://hypotheken-update.nl/?p=0000",
       "afbeelding": "foto's/img4.jpg"

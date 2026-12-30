@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Samen woning kopen? Samen aansprakelijk",
+    "categorie": "Samen en scheiden",
     "tekst": "Wanneer je samen met een partner een woning koopt en daarvoor bij de bank een hypothecair krediet afsluit, dan worden jullie samen aansprakelijk voor de totale schuld.",
     "link": "https://hypotheken-update.nl/?p=2708",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/samenwonen-stel-op-bank.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Goed nieuws: hogere grens voor Nationale Hypotheek Garantie",
+      "categorie": "Lenen en toetsing",
       "tekst": "Zoals elk jaar veranderen veel regelingen en bedragen met ingang van het nieuwe jaar. 2024 is daarop geen uitzondering.",
       "link": "https://hypotheken-update.nl/?p=2710",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/nhg-huisje-en-sleutel.jpg"
     },
     {
       "kop": "Hoe stevig staat jouw (toekomstige) woning op de grond?",
+      "categorie": "Woning kopen",
       "tekst": "De Autoriteit Financiële Markten heeft afgelopen maand een stevige waarschuwing gepubliceerd: Nederland telt ongeveer 1 miljoen woningen die nu al funderingsproblemen hebben of gaan ontwikkelen.",
       "link": "https://hypotheken-update.nl/?p=2712",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/gezin-betreedt-nieuwe-woning.jpg"
     },
     {
       "kop": "Aflossingsvrij betekent niet dat je niet hoeft af te lossen",
+      "categorie": "Aflossen",
       "tekst": "Er zijn verschillende varianten hypothecair krediet die banken aanbieden. Een daarvan is de “aflossingsvrije” hypotheek.",
       "link": "https://hypotheken-update.nl/?p=2714",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/stapels-euromunten.jpg"

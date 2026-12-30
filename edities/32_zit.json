@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Hoe zit het met uw hypotheek na uw pensioendatum?",
+    "categorie": "Senioren en pensioen",
     "tekst": "Bij veel van de mensen die op dit moment een hypotheek hebben, zal de datum waarop ze met pensioen gaan eerder ingaan dan het moment waarop de lening is afgelost.",
     "link": "https://hypotheken-update.nl/?p=1009",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/ouder-stel-met-tablet-aow.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "De rente is laag. Wat kunt u daarvan merken?",
+      "categorie": "Rente",
       "tekst": "Vanaf het jaar 1700 is de rente in Nederland nooit onder de 2,5% geweest. Op dit moment bieden banken over spaargeld 0,01%!",
       "link": "https://hypotheken-update.nl/?p=1011",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/procenttekens-blauwe-kubussen.jpg"
     },
     {
       "kop": "Woning kopen of verbouwen:  Denkt u ook aan duurzaamheid?",
+      "categorie": "Verduurzamen",
       "tekst": "De een zal de woning duurzamer willen maken om daarmee bij te dragen aan een beter klimaat. De ander zal misschien vooral op het oog hebben de woonlasten te verlagen.",
       "link": "https://hypotheken-update.nl/?p=1013",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/thermostaatknop-radiator.jpg"
     },
     {
       "kop": "Hoe zit het met uw rente-opslag",
+      "categorie": "Rente",
       "tekst": "Iedereen die een hypotheek heeft weet dat hij over het geleende bedrag rente betaalt. Maar dat er misschien in deze rente een opslag zit weten weinigen.",
       "link": "https://hypotheken-update.nl/?p=1015",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/procenttekens-gekleurde-ballen.jpg"

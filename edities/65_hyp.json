@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Hypotheek afgelost en toch nog registratie?",
+    "categorie": "Lenen en toetsing",
     "tekst": "Het klinkt misschien wat raar. Maar wanneer je jouw hypotheek volledig hebt afgelost dan kan het toch zo maar gebeuren dat in het openbare register de hypotheek geregistreerd blijft staan.",
     "link": "https://hypotheken-update.nl/?p=2110",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/bkr-logo.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Verduurzamen woning: ook goed voor de waarde van jouw woning",
+      "categorie": "Verduurzamen",
       "tekst": "Het verduurzamen van jouw woning leidt niet alleen tot verlaging van de energiekosten, maar ook tot een stijging van de waarde van de woning.",
       "link": "https://hypotheken-update.nl/?p=2112",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/sleutel-in-hand-groen-label.jpg"
     },
     {
       "kop": "Verschuiving voorkeur voor rentevast periode",
+      "categorie": "Rente",
       "tekst": "De rente is aan het stijgen, maar in vergelijking met het iets verdere verleden is deze nog steeds laag. Toch leidt de stijging tot andere keuzes van consumenten dan pak weg een jaar geleden.",
       "link": "https://hypotheken-update.nl/?p=2114",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/rekenmachine-en-cijfers-rente.jpg"
     },
     {
       "kop": "Repareren of vervangen?",
+      "categorie": "Verzekeren",
       "tekst": "Wanneer je schade hebt en je bent daarvoor verzekerd, is vervanging vaak het eerste waar je aan denkt. Bij onherstelbare schade ligt dat ook voor de hand.",
       "link": "https://hypotheken-update.nl/?p=2116",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/stel-bekijkt-papieren-verzekeren.jpg"

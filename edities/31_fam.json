@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "De familie-hypotheek: Aantrekkelijk alternatief mits goed geregeld",
+    "categorie": "Schenken en familie",
     "tekst": "Voor jongeren is het op dit moment heel lastig om de financiering voor de aankoop van een woning rond te krijgen.",
     "link": "https://hypotheken-update.nl/?p=987",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/teddybeer-met-50-euro-schenken.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Nationale Hypotheek Garantie verhoogd",
+      "categorie": "Lenen en toetsing",
       "tekst": "Met ingang van 1 januari 2020 kunt u voor een hypotheek tot €310.000 een Nationale Hypotheek Garantie aanschaffen.",
       "link": "https://hypotheken-update.nl/?p=993",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/nhg-huisje-en-sleutel.jpg"
     },
     {
       "kop": "Geef uw hypotheek regelmatig aandacht",
+      "categorie": "Verzekeren",
       "tekst": "Er is een grote kans dat sinds het moment waarop u in het verleden uw hypotheek afsloot, de fiscale regels zijn veranderd.",
       "link": "https://hypotheken-update.nl/?p=995",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/hypotheek-goedgekeurd-met-sleutel-en-rekenmachine.jpg"
     },
     {
       "kop": "Klaas Knot: rente blijft duurzaam laag",
+      "categorie": "Verduurzamen",
       "tekst": "De rente die banken rekenen voor een hypothecair krediet is op dit moment historisch laag.",
       "link": "https://hypotheken-update.nl/?p=997",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huis-groen-met-procentteken.jpg"

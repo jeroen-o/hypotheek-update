@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Kopen zonder financieringsvoorbehoud",
+    "categorie": "Woning kopen",
     "tekst": "De hitte op onze woningmarkt leidt ertoe dat verkopers van een woning vaak kunnen kiezen uit meerdere kandidaat-kopers.",
     "link": "https://hypotheken-update.nl/?p=2853",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/houten-huisje-sleutels-contract.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Waarom lossen mensen hun hypotheek eerder af dan nodig is?",
+      "categorie": "Aflossen",
       "tekst": "Veel mensen lossen vrijwillig een deel van hun hypotheekschuld eerder af dan met de bank is afgesproken. Waarom zij dat doen?",
       "link": "https://hypotheken-update.nl/?p=2855",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/hypotheek-goedgekeurd-met-sleutel-en-rekenmachine.jpg"
     },
     {
       "kop": "Klimaatrisico’s en de eigen woning",
+      "categorie": "Verzekeren",
       "tekst": "De risico’s van klimaatverandering kunnen voor woningbezitters aanzienlijk zijn. Het positieve verhaal is dat deze breed onderkend worden.",
       "link": "https://hypotheken-update.nl/?p=2857",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/verkeersbord-onder-water-overstroming.jpg"
     },
     {
       "kop": "Hoe lang heb jij nog recht op hypotheekrenteaftrek?",
+      "categorie": "Belasting en aftrek",
       "tekst": "Wat de meeste hypotheekbezitters niet beseffen is dat de hypotheekrente-aftrek “tijdelijk” is. 2031 wordt in dit opzicht voor een aantal hypotheekbezitters een belangrijk jaar.",
       "link": "https://hypotheken-update.nl/?p=2859",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/rekenmachine-geld-rode-markeerstift.jpg"

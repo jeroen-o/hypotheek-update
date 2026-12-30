@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Op het gebied van hypotheken gaat veel veranderen",
+    "categorie": "Lenen en toetsing",
     "tekst": "In bepaalde situaties kunt u een Nationale Hypotheek Garantie afsluiten.",
     "link": "https://hypotheken-update.nl/?p=283",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/geld-huissleutels-en-rekenmachine.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Advies: Denk na over de aflossing van uw aflossingsvrije hypotheek",
+      "categorie": "Aflossen",
       "tekst": "Nadenken over de wijze waarop een aflossingsvrije hypotheek wordt afgelost? Dat klinkt raar. Toch is het belangrijk om dit te doen, wanneer u een aflossingsvrije hypotheek bezit.",
       "link": "https://hypotheken-update.nl/?p=290",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/munten-stapelen-aflossen.jpg"
     },
     {
       "kop": "Groot aantal woningen verkocht",
+      "categorie": "Woning kopen",
       "tekst": "In het derde kwartaal van 2017 zijn ruim 61 duizend bestaande woningen verkocht. Dat blijkt uit de meest recente cijfers van het Bureau voor de Statistiek, CBS.",
       "link": "https://hypotheken-update.nl/?p=294",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/verkocht-bord.jpg"
     },
     {
       "kop": "Huurders doen er verstandig aan om na te denken over kopen van een woning",
+      "categorie": "Woning kopen",
       "tekst": "De huren zijn de afgelopen jaren sterk gestegen. Ook in de komende jaren zullen veel huren verder stijgen.",
       "link": "https://hypotheken-update.nl/?p=301",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/pand-verhuurd-rode-gevel.jpg"

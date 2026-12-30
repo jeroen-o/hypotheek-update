@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Even controleren: andere WOZ-waarde, andere rente hypotheek?",
+    "categorie": "Taxatie en waarde",
     "tekst": "De Wet Waardering onroerende zaken, WOZ, stelt één keer per jaar de waarde van onroerende zaken vast. Deze vastgestelde waarde wordt vervolgens gebruikt als grondslag voor andere belastingen en heffingen.",
     "link": "https://hypotheken-update.nl/?p=1921",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huizenprijzen-stijgen-rood-huis.jpg"
@@ -33,12 +34,14 @@
   "teasers": [
     {
       "kop": "Wij helpen bij de financiering van het energiezuinig maken van jouw woning",
+      "categorie": "Verduurzamen",
       "tekst": "Iedereen heeft te maken met sterk gestegen kosten van energie voor de verwarming van de woning. Zelfs nu de winter nog “zacht” was, worden veel bewoners geconfronteerd met veel hogere kosten.",
       "link": "https://hypotheken-update.nl/?p=1923",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huis-groen-met-procentteken.jpg"
     },
     {
       "kop": "Het is tijd om naar jouw hypotheek te kijken",
+      "categorie": "Rente",
       "tekst": "Op hypotheekgebied vinden momenteel veel veranderingen plaats.",
       "link": "https://hypotheken-update.nl/?p=1925",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/klok-met-sleutels.jpg"

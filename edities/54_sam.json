@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Samen woning kopen? Leg de wensen goed vast",
+    "categorie": "Samen en scheiden",
     "tekst": "Wanneer je samen met je partner een woning gaat kopen is dat een mooie, maar ook spannende tijd. Lukt de financiering?",
     "link": "https://hypotheken-update.nl/?p=1722",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huwelijksaanzoek-stel-knuffelt.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Kun je ook jouw hypotheek verhuizen?",
+      "categorie": "Woning kopen",
       "tekst": "Vrijwel iedereen die een woning koopt, financiert dit met een hypotheek.",
       "link": "https://hypotheken-update.nl/?p=1724",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/stel-tussen-verhuisdozen.jpg"
     },
     {
       "kop": "Niet kopen maar verbouwen",
+      "categorie": "Woning kopen",
       "tekst": "Uiteraard kost ook het verbouwen van een woning geld. Kleinere verbouwingen kunnen misschien vanuit het aanwezige spaargeld worden gefinancierd.",
       "link": "https://hypotheken-update.nl/?p=1726",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/rekenmachine-met-geld-bij-nieuwbouwhuis.jpg"
     },
     {
       "kop": "Wat zien we in onze kristallen bol?",
+      "categorie": "Schenken en familie",
       "tekst": "Wonen is op dit moment een groot maatschappelijk probleem. Ook de politiek is zich hiervan bewust.",
       "link": "https://hypotheken-update.nl/?p=1728",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/stembiljet-in-stembus-verkiezingen.jpg"

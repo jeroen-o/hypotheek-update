@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Hypotheek voor een deel vrijwillig aflossen? Overleg eerst met ons",
+    "categorie": "Aflossen",
     "tekst": "Je hebt een financiële meevaller. Is het dan verstandig om een extra aflossing te doen op je hypotheek? Het antwoord is minder eenvoudig dan je misschien denkt.",
     "link": "https://hypotheken-update.nl/?p=3248",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/munten-stapelen-aflossen.jpg"
@@ -33,12 +34,14 @@
   "teasers": [
     {
       "kop": "Je hypotheekrente lang of kort vastzetten?",
+      "categorie": "Rente",
       "tekst": "Je hebt de keuze: zet je de rente voor je hypotheek 10 jaar of 20 jaar vast? Welke keuze maak je en op basis waarvan?",
       "link": "https://hypotheken-update.nl/?p=3250",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/procenttekens-gekleurde-ballen.jpg"
     },
     {
       "kop": "Gaat het dan toch lukken? Meer woonruimte",
+      "categorie": "Schenken en familie",
       "tekst": "Op dit moment is er een grote schaarste aan betaalbare huur- en koopwoningen. Deze schaarste zal nog geruime tijd aanhouden, maar er zijn ook voorzichtig positieve ontwikkelingen te melden.",
       "link": "https://hypotheken-update.nl/?p=3252",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/pand-verhuurd-rode-gevel.jpg"

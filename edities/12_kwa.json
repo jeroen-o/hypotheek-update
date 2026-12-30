@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Al 18 kwartalen op rij stijgen de prijzen van woningen",
+    "categorie": "Woning kopen",
     "tekst": "De prijzen van woningen stijgen al geruime tijd. Toch blijft het kopen van een woning voor veel mensen aantrekkelijker dan het huren van een woning.",
     "link": "https://hypotheken-update.nl/?p=425",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huiswaarde-woning-euro-vraagteken.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Klachten over boeterentes",
+      "categorie": "Aflossen",
       "tekst": "Er zijn veel klachten over de kosten die banken rekenen wanneer consumenten eerder dan was afgesproken hun lening aflossen.",
       "link": "https://hypotheken-update.nl/?p=431",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/rekenmachine-met-vergrootglas-cijfers.jpg"
     },
     {
       "kop": "Aandachtspunten wanneer u een nieuwe woning gaat bouwen",
+      "categorie": "Woning kopen",
       "tekst": "In de komende jaren zullen de inspanningen om nieuwe woningen te bouwen sterk worden opgevoerd. Misschien een goed moment u te laten informeren over wat er allemaal bij komt kijken als u een woning laat bouwen.",
       "link": "https://hypotheken-update.nl/?p=433",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/graafmachine-nieuwbouw.jpg"
     },
     {
       "kop": "Terecht verbod op reclame voor snelheid bij hypotheek",
+      "categorie": "Samen en scheiden",
       "tekst": "Het is belangrijk dat u zich bij de keuze van een hypotheek goed laat informeren. Want de lasten van een hypotheek zullen decennialang een belangrijk onderdeel uitmaken van uw besteedbaar inkomen.",
       "link": "https://hypotheken-update.nl/?p=435",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huis-papier-met-munten-en-rekenmachine.jpg"

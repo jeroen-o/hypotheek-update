@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Huis kopen om te verhuren? Laat u goed adviseren!",
+    "categorie": "Woning kopen",
     "tekst": "Als financieel adviseur krijgen wij de vraag steeds vaker: kunnen we in plaats van ons spaargeld tegen lage rente op een spaarrekening te hebben staan beter een woning kopen en deze vervolgens verhuren?",
     "link": "https://hypotheken-update.nl/?p=860",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/pand-verhuurd-rode-gevel.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Chronische ziekte? Extra aandacht bij aanvraag hypotheek",
+      "categorie": "Lenen en toetsing",
       "tekst": "Het is niet eerlijk, maar de werkelijkheid is dat wie lijdt aan een chronische ziekte of kanker, moeilijk een hypothecaire lening kan krijgen.",
       "link": "https://hypotheken-update.nl/?p=865",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/bloeddrukmeter-zorgkosten.jpg"
     },
     {
       "kop": "Het klimaatakkoord en uw woning",
+      "categorie": "Woning kopen",
       "tekst": "In het Regeerakkoord is het doel opgenomen om in 2030 49 procent minder broeikasgassen uit te stoten dan in 1990.",
       "link": "https://hypotheken-update.nl/?p=867",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/verkeersbord-overstroming-klimaat.jpg"
     },
     {
       "kop": "Woningmarkt lijkt tot rust te komen",
+      "categorie": "Woning kopen",
       "tekst": "De markt van koop- en verkoop van woningen is op veel plaatsen in Nederland de afgelopen periode “overspannen” geweest met veel woningen die boven de vraagprijs werden verkocht en kopers die zonder financieringsvoorbehoud tegen elkaar opboden.",
       "link": "https://hypotheken-update.nl/?p=869",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/te-koop-bord.jpg"

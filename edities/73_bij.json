@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Bijzonder Beheer bij de bank? Doemscenario?",
+    "categorie": "Lenen en toetsing",
     "tekst": "Het verstrekken van een lening voor de financiering van een woning of een verbouwing gebeurt altijd onder voorwaarden.",
     "link": "https://hypotheken-update.nl/?p=2410",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/bakstenen-bouwtekening-verbouw.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Lenen aan eigen kinderen fiscaal minder aantrekkelijk",
+      "categorie": "Schenken en familie",
       "tekst": "Met ingang van 2023 zijn de fiscale regels gewijzigd. Deze wijziging kan leiden tot extra lasten aan de kant van (groot-) ouders die een lening hebben verstrekt.",
       "link": "https://hypotheken-update.nl/?p=2412",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/teddybeer-met-50-euro-schenken.jpg"
     },
     {
       "kop": "Energiezuiniger maken woning: een goede investering!",
+      "categorie": "Verduurzamen",
       "tekst": "Verlaging van de maandelijkse woonlasten doordat de kosten van gas en elektriciteit lager worden",
       "link": "https://hypotheken-update.nl/?p=2414",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/sleutel-in-hand-groen-label.jpg"
     },
     {
       "kop": "Keep to let: Wat is dat nu weer?",
+      "categorie": "Schenken en familie",
       "tekst": "Een nieuwe term in ons vakgebied is “keep to let”. Misschien toch interessant om even te kijken welke ontwikkeling hierachter schuilgaat.",
       "link": "https://hypotheken-update.nl/?p=2416",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/stel-op-bank-met-laptop.jpg"

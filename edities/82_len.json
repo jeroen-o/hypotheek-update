@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Lenen bij familie: komt vaker voor dan gedacht",
+    "categorie": "Schenken en familie",
     "tekst": "De Nederlandsche Bank, DNB, heeft onlangs berekend dat op dit moment ongeveer 10% van de totale hypotheekschuld in Nederland leningen betreft die eigenaren van woningen bij familieleden hebben afgesloten.",
     "link": "https://hypotheken-update.nl/?p=2755",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/geld-geven-familielening.jpg"
@@ -33,6 +34,7 @@
   "teasers": [
     {
       "kop": "Warmtepomp en subsidie",
+      "categorie": "Verduurzamen",
       "tekst": "Met ingang van 1 januari 2024 is de subsidie voor warmtepompen aangepast. De regeling is beperkter dan vóór 1 januari 2024.",
       "link": "https://hypotheken-update.nl/?p=2757",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/warmtepomp-buitenunit.jpg"
@@ -45,6 +47,7 @@
     },
     {
       "kop": "Rente hypotheken in 2023 gestegen en weer gedaald",
+      "categorie": "Rente",
       "tekst": "De rente voor hypothecaire leningen heeft in 2023 een grillig verloop gehad. Wat de rente in 2024 gaat doen weet niemand.",
       "link": "https://hypotheken-update.nl/?p=2761",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/procenttekens-blauwe-kubussen.jpg"

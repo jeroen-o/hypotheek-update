@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Hypotheek niet per maand aflossen? Dit is soms (deels) mogelijk",
+    "categorie": "Aflossen",
     "tekst": "Je hypotheek los je normaal gesproken maandelijks in kleine delen af, maar soms is het mogelijk te kiezen voor een hypotheek waarbij je een deel (bijvoorbeeld de helft) van de lening niet elke maand aflost.",
     "link": "https://hypotheken-update.nl/?p=2475",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/stapels-euromunten.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Ouder worden doe je het liefst in je eigen huis",
+      "categorie": "Woning kopen",
       "tekst": "Sommigen geven, wanneer ze ouder worden, de voorkeur aan een andere woning, anderen blijven liever in het huis waar ze wonen.",
       "link": "https://hypotheken-update.nl/?p=2477",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huissleutel-overhandigen.jpg"
     },
     {
       "kop": "Wel of niet verduurzamen woning: grote invloed op waarde woning",
+      "categorie": "Verduurzamen",
       "tekst": "Het energiezuiniger maken van woningen krijgt op dit moment veel aandacht.",
       "link": "https://hypotheken-update.nl/?p=2479",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/thermostaatknop-radiator.jpg"
     },
     {
       "kop": "Eerst eigen huis verkopen en dan pas andere woning kopen?",
+      "categorie": "Woning kopen",
       "tekst": "Onder “doorstromers” verstaan wij eigenaren van een woning die hun eigen woning verkopen en een andere woning kopen, bijvoorbeeld omdat zij werk in een ander deel van Nederland gaan verrichten.",
       "link": "https://hypotheken-update.nl/?p=2481",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/verkocht-bord.jpg"

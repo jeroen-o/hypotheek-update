@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Wees zorgvuldig bij beantwoording van de vragen van de bank",
+    "categorie": "Lenen en toetsing",
     "tekst": "Vrijwel iedereen die een woning wil kopen zal hiervoor een lening, hypotheek, afsluiten bij een bank. Voordat de bank besluit om jou de lening te verstrekken stelt de bank veel vragen.",
     "link": "https://hypotheken-update.nl/?p=2036",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/medicijnen-pillen-thermometer.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Vragen of vertellen: wat zegt de wet?",
+      "categorie": "Verzekeren",
       "tekst": "Na de aankoop van een woning kan de koper ontdekken dat de woning ernstige gebreken vertoont.",
       "link": "https://hypotheken-update.nl/?p=2038",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/gezin-betreedt-nieuwe-woning.jpg"
     },
     {
       "kop": "Verduurzamen eigen woning ook financieel steeds interessanter",
+      "categorie": "Verduurzamen",
       "tekst": "De prijzen van energie zijn door verschillende oorzaken de afgelopen periode sterk gestegen.",
       "link": "https://hypotheken-update.nl/?p=2040",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/thermostaatknop-radiator.jpg"
     },
     {
       "kop": "Je hebt nu lagere rente dan marktrente. Toch oversluiten?",
+      "categorie": "Rente",
       "tekst": "In de afgelopen jaren was de rente voor hypotheken historisch laag. Voor veel mensen was dit reden om hun “dure” hypotheek over te sluiten naar een hypotheek met een lage rente.",
       "link": "https://hypotheken-update.nl/?p=2042",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/verhuisdoos-sleutel-met-pijl-euro-procent.jpg"

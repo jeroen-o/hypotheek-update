@@ -26,6 +26,7 @@
   },
   "hoofdartikel": {
     "kop": "Hoofdelijk aansprakelijk. Wat is dat?",
+    "categorie": "Samen en scheiden",
     "tekst": "Wanneer u een hypothecair krediet afsluit komt u meestal in de voorwaarden het onderwerp “hoofdelijke aansprakelijkheid” tegen.",
     "link": "https://hypotheken-update.nl/?p=1572",
     "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/rekenmachine-op-notitieblok.jpg"
@@ -33,18 +34,21 @@
   "teasers": [
     {
       "kop": "Nu tijd om rente lang vast te zetten",
+      "categorie": "Rente",
       "tekst": "Dat veel consumenten momenteel hun hypotheek oversluiten is niet zonder reden.",
       "link": "https://hypotheken-update.nl/?p=1574",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/procentteken-groen.jpg"
     },
     {
       "kop": "Kunt u blijven wonen waar u woont, wanneer…",
+      "categorie": "Samen en scheiden",
       "tekst": "Of u nu een woning huurt of een eigen woning bezit. Maandelijks zal een fors deel van het inkomen worden gebruikt om de lasten van het wonen te betalen.",
       "link": "https://hypotheken-update.nl/?p=1576",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/huren-of-kopen-twijfel.jpg"
     },
     {
       "kop": "Wordt de DUO lening zichtbaar voor de bank?",
+      "categorie": "Lenen en toetsing",
       "tekst": "De toezichthouder op financiële instellingen, Autoriteit Financiële Markten AFM, heeft bij de Minister van Financiën bepleit het voor banken mogelijk te maken te controleren of jongeren die een lening willen afsluiten voor een woning wel…",
       "link": "https://hypotheken-update.nl/?p=1578",
       "afbeelding": "https://jeroen-o.github.io/hypotheek-update/assets/fotobank/laptop-met-grafieken-studieschuld.jpg"
