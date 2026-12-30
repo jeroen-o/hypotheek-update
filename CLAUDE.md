@@ -36,7 +36,7 @@ build.py            bouwt edities vanaf de opdrachtregel
 edities/*.json      contentbestanden per editie
 edities/<nr>_<code>/foto's/  img1.jpg t/m img4.jpg
 artikelen/*.json    artikelen per editie plus archief.json
-assets/             logo, favicon, deelafbeelding, kantoorlogo, deeliconen
+assets/             logo, favicon, deelafbeelding, kantoorlogo, deeliconen, fotobank
 dist/hypnwkr/       bouwresultaat, wordt meegecommit zodat Pages het serveert
 ```
 
@@ -102,10 +102,12 @@ via Mammoth styleMap.
   (opgehaald via `?rest_route=/wp/v2/posts`), met categorie, lead en trefwoorden.
   De categorieën van de artikelen vóór editie 102 zijn automatisch toegekend.
 - De edities 1 tot en met 101 zijn automatisch herbouwd uit dat archief: koppen,
-  leads, links en datums zijn origineel, de intro is een standaardtekst en de
-  foto's zijn geleend van de edities 102 tot en met 117 (zelfde categorie waar
-  mogelijk). Ze hebben geen eigen fotomap.
+  leads, links en datums zijn origineel, de intro is een standaardtekst. De
+  foto's komen uit de eigen fotobank (`assets/fotobank/`, 424×282), op onderwerp
+  gekozen aan de hand van de bestandsnaam. Ze hebben geen eigen fotomap.
 - De editienummering is afgeleid door terug te tellen vanaf 114, 115 en 116. Het
   archief telt precies 101 groepen van vier artikelen vóór editie 102, wat de
   nummering ondersteunt. Controleer dit tegen de eigen administratie.
-- Een willekeurige keuze uit een eigen fotobank zit er nog niet in.
+- De fotobank staat in Google Drive (map "Hypotheek-update.nl", 346 foto's);
+  in `assets/fotobank/` staan alleen de 103 die nu gebruikt worden. De edities
+  102 tot en met 113 gebruiken nog hun gereconstrueerde foto's.
