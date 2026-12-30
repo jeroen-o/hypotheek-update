@@ -17,6 +17,7 @@ naast het JSON-bestand staan).
 ## Mappenstructuur
 
 ```
+index.html                de nieuwsbrieftool (GitHub Pages)
 templates/editie.html     volledige editiepagina met {{PLACEHOLDERS}}
 templates/teaser.html     herhaalblok voor de drie teasers
 edities/116_nty.json      content van editie 116
@@ -78,8 +79,9 @@ editie blijven staan.
 
 ## Nieuwsbrieftool (browser)
 
-`tool/nieuwsbrief-generator.html` is een standalone HTML-bestand: openen in een
-browser, geen installatie of build-step nodig. Je vult de editie in, ziet links
+De tool draait live op **https://jeroen-o.github.io/hypotheek-update/** en staat
+als `index.html` in de root van deze repo: één standalone HTML-bestand, geen
+installatie of build-step nodig. Je vult de editie in, ziet links
 het formulier en rechts een live preview, en kopieert daarna de volledige
 `index.html` of het JSON-contentbestand voor `build.py`.
 
