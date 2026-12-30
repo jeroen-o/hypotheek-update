@@ -96,8 +96,8 @@ via Mammoth styleMap.
 
 ## Open punten
 
-- De foto's en intro's van de edities 102 tot en met 113 zijn gereconstrueerd,
-  niet origineel. De originelen staan op hypotheken-update.nl.
+- De intro's van de edities 102 tot en met 113 zijn gereconstrueerd, niet
+  origineel; de foto's komen uit de eigen fotobank. De originelen staan op hypotheken-update.nl.
 - `artikelen/archief.json` bevat alle 470 artikelen van hypotheken-update.nl
   (opgehaald via `?rest_route=/wp/v2/posts`), met categorie, lead en trefwoorden.
   De categorieën van de artikelen vóór editie 102 zijn automatisch toegekend.
@@ -109,5 +109,5 @@ via Mammoth styleMap.
   archief telt precies 101 groepen van vier artikelen vóór editie 102, wat de
   nummering ondersteunt. Controleer dit tegen de eigen administratie.
 - De fotobank staat in Google Drive (map "Hypotheek-update.nl", 346 foto's);
-  in `assets/fotobank/` staan alleen de 103 die nu gebruikt worden. De edities
-  102 tot en met 113 gebruiken nog hun gereconstrueerde foto's.
+  in `assets/fotobank/` staan alleen de 108 die nu gebruikt worden, in de
+  edities 1 tot en met 113. Alleen 114 tot en met 117 hebben een eigen fotomap.
