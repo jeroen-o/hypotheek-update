@@ -132,6 +132,31 @@ def img(src, breedte, label="") -> str:
 
 ICOON = "https://jeroen-o.github.io/hypotheek-update/assets/deel/"
 
+# Zet op True zodra assets/deel/ de officiële kanaaliconen bevat (48x48 png).
+GEBRUIK_ICONEN = False
+
+KANALEN = {
+    "whatsapp": {"naam": "WhatsApp", "vul": "#25D366", "tekst": "#ffffff", "rand": "#25D366"},
+    "linkedin": {"naam": "LinkedIn", "vul": "", "tekst": "#2c384e", "rand": "#d4d9e1"},
+    "facebook": {"naam": "Facebook", "vul": "", "tekst": "#2c384e", "rand": "#d4d9e1"},
+    "email": {"naam": "E-mail", "vul": "", "tekst": "#2c384e", "rand": "#d4d9e1"},
+}
+
+
+def deel_knop(sleutel, href) -> str:
+    kan = KANALEN[sleutel]
+    vul = kan["vul"] or "#ffffff"
+    icoon = (f'<img src="{ICOON}{sleutel}.png" width="15" height="15" alt="" '
+             'style="width:15px; height:15px; display:inline-block; border:0; '
+             'vertical-align:middle; margin-right:6px;" />') if GEBRUIK_ICONEN else ""
+    return (f'<td style="padding:0 8px 0 0;">'
+            '<table cellpadding="0" cellspacing="0" border="0"><tr>'
+            f'<td align="center" bgcolor="{vul}" style="background-color:{vul}; '
+            f'border:1px solid {kan["rand"]}; border-radius:17px; padding:7px 15px;">'
+            f'<a href="{href}" style="font-family:Arial,Helvetica,sans-serif; font-size:12.5px; '
+            f'font-weight:bold; color:{kan["tekst"]}; display:inline-block; line-height:1.3; '
+            f'white-space:nowrap;">{icoon}{esc(kan["naam"])}</a></td></tr></table></td>')
+
 
 def deel_regel(artikel, data, pal) -> str:
     aan = data.get("delen") or {}
@@ -142,25 +167,20 @@ def deel_regel(artikel, data, pal) -> str:
     u, k = quote(url, safe=""), quote(kop, safe="")
     kplus = quote(f"{kop} {url}", safe="")
 
-    links = []
+    cellen = ""
     if aan.get("whatsapp"):
-        links.append(("WhatsApp", f"https://wa.me/?text={kplus}", "whatsapp"))
+        cellen += deel_knop("whatsapp", f"https://wa.me/?text={kplus}")
     if aan.get("linkedin"):
-        links.append(("LinkedIn", f"https://www.linkedin.com/sharing/share-offsite/?url={u}", "linkedin"))
+        cellen += deel_knop("linkedin", f"https://www.linkedin.com/sharing/share-offsite/?url={u}")
     if aan.get("facebook"):
-        links.append(("Facebook", f"https://www.facebook.com/sharer/sharer.php?u={u}", "facebook"))
+        cellen += deel_knop("facebook", f"https://www.facebook.com/sharer/sharer.php?u={u}")
     if aan.get("email"):
-        links.append(("E-mail", f"mailto:?subject={k}&amp;body={u}", "email"))
+        cellen += deel_knop("email", f"mailto:?subject={k}&amp;body={u}")
 
-    cellen = "".join(
-        f'<td style="padding:0 6px 0 0;"><a href="{x[1]}" title="Delen via {attr(x[0])}">'
-        f'<img src="{ICOON}{x[2]}.png" width="24" height="24" alt="{attr(x[0])}" '
-        'style="width:24px; height:24px; display:block; border:0;" /></a></td>'
-        for x in links
-    )
-    return ('<table cellpadding="0" cellspacing="0" border="0" style="margin-top:10px;"><tr>'
-            '<td style="padding:0 8px 0 0; font-family:Arial,Helvetica,sans-serif; '
-            'font-size:12px; color:#8d8d8d;">Delen:</td>' + cellen + "</tr></table>")
+    return ('<table cellpadding="0" cellspacing="0" border="0" style="margin-top:14px;"><tr>'
+            '<td style="padding:0 10px 0 0; font-family:Arial,Helvetica,sans-serif; font-size:12.5px; '
+            'font-weight:bold; color:#2c384e; white-space:nowrap;">Deel dit artikel</td>'
+            + cellen + "</tr></table>")
 
 
 def kantoor_balk(data, mc, pal) -> str:

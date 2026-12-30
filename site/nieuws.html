@@ -62,6 +62,20 @@
 .deelbalk { border-top: 1px solid var(--lijn); margin-top: 30px; padding-top: 18px;
   display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; font-size: 14px; color: var(--zacht); }
 .deelbalk a { font-weight: 700; }
+
+/* insluitmodus: zonder sitekop, met de balk van het kantoor */
+body.embed .vlag, body.embed nav.hoofd, body.embed .voet { display: none; }
+body.embed .kantoorbalk { display: block; }
+.kantoorbalk { display: none; background: var(--wit); border-bottom: 1px solid var(--lijn); }
+.kantoorbalk .binnen { padding-block: 14px; display: flex; flex-wrap: wrap; gap: 10px 20px;
+  align-items: center; justify-content: space-between; }
+.kantoorbalk img { max-height: 46px; width: auto; }
+.kantoorbalk .naam { font-weight: 700; color: var(--inkt); font-size: 18px; }
+.kantoorbalk .contact { font-size: 13.5px; color: var(--zacht); text-align: right; }
+.kantoorbalk .contact a { font-weight: 600; }
+body.embed .voetje { display: block; }
+.voetje { display: none; background: var(--vlak); border-top: 1px solid var(--lijn); }
+.voetje .binnen { padding-block: 16px 20px; font-size: 12.5px; color: var(--zacht); }
 </style>
 </head>
 <body>
@@ -70,6 +84,8 @@
   <div class="binnen"><a class="merk" href="./">Hypotheken<span>.UPDATE</span></a></div>
   <div class="claim"><div class="binnen">Blijf op de hoogte van de ontwikkelingen in de hypotheekmarkt</div></div>
 </header>
+
+<div class="kantoorbalk" id="kantoorbalk"></div>
 
 <nav class="hoofd">
   <div class="binnen">
@@ -87,6 +103,8 @@
 </section>
 
 <main id="main"></main>
+
+<div class="voetje" id="voetje"></div>
 
 <footer class="voet">
   <div class="binnen voet-rooster">
@@ -118,6 +136,15 @@
 
   var artikelen = window.NIEUWS || [];
   var staat = { zoek: "", thema: "" };
+
+  /* Insluiten op de site van een adviseur: kantoorgegevens komen uit de URL. */
+  var par = new URLSearchParams(location.search);
+  var kantoor = {
+    naam: par.get("kantoor") || "", logo: par.get("logo") || "", tel: par.get("tel") || "",
+    mail: par.get("mail") || "", web: par.get("web") || "",
+    kleur: par.get("kleur") || "", accent: par.get("accent") || ""
+  };
+  var ingesloten = par.get("embed") === "1";
 
   function esc(v) {
     return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -250,6 +277,38 @@
   });
 
   window.addEventListener("hashchange", toon);
+  function pasKantoorToe() {
+    if (kantoor.kleur && /^#?[0-9a-f]{3,6}$/i.test(kantoor.kleur)) {
+      var c = kantoor.kleur.charAt(0) === "#" ? kantoor.kleur : "#" + kantoor.kleur;
+      document.documentElement.style.setProperty("--navy", c);
+      document.documentElement.style.setProperty("--inkt", c);
+    }
+    if (kantoor.accent && /^#?[0-9a-f]{3,6}$/i.test(kantoor.accent)) {
+      var a = kantoor.accent.charAt(0) === "#" ? kantoor.accent : "#" + kantoor.accent;
+      document.documentElement.style.setProperty("--goud", a);
+    }
+    if (ingesloten) { document.body.classList.add("embed"); }
+
+    if (kantoor.naam || kantoor.logo) {
+      var links = kantoor.logo
+        ? '<img src="' + escAttr(kantoor.logo) + '" alt="' + escAttr(kantoor.naam) + '">'
+        : '<span class="naam">' + esc(kantoor.naam) + "</span>";
+      var rechts = [];
+      if (kantoor.tel) { rechts.push(esc(kantoor.tel)); }
+      if (kantoor.mail) { rechts.push('<a href="mailto:' + escAttr(kantoor.mail) + '">' + esc(kantoor.mail) + "</a>"); }
+      if (kantoor.web) {
+        rechts.push('<a href="' + escAttr(kantoor.web) + '" target="_blank" rel="noopener">' +
+          esc(String(kantoor.web).replace(/^https?:\/\//, "")) + "</a>");
+      }
+      document.getElementById("kantoorbalk").innerHTML =
+        '<div class="binnen"><div>' + links + '</div><div class="contact">' + rechts.join(" &nbsp;·&nbsp; ") + "</div></div>";
+      document.getElementById("voetje").innerHTML =
+        '<div class="binnen">Nieuws aangeboden door ' + esc(kantoor.naam || "uw adviseur") +
+        ". Het nieuws wordt met uiterste zorgvuldigheid opgesteld; aan de teksten kunnen geen rechten worden ontleend.</div>";
+    }
+  }
+
+  pasKantoorToe();
   tekenChips();
   toon();
 })();
