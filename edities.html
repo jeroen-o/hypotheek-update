@@ -50,6 +50,14 @@ nav a:hover { color: #fff; }
   display: flex; flex-direction: column; gap: 18px; }
 .inleiding { max-width: 72ch; color: var(--ink-soft); margin: 0; }
 
+.zoekbalk { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.zoekbalk input { flex: 1 1 280px; max-width: 460px; font: inherit; color: var(--ink); background: var(--panel);
+  border: 1px solid var(--line); border-radius: 3px; padding: 9px 12px; }
+.zoekbalk input:focus { outline: 2px solid var(--goud); outline-offset: 1px; }
+.zoekbalk .teller { color: var(--ink-soft); font-size: 13.5px; margin: 0; }
+.editie[hidden] { display: none; }
+.leeg { color: var(--ink-soft); margin: 0; }
+
 .raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; align-items: stretch; }
 
 .editie { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; display: flex; flex-direction: column; overflow: hidden; }
@@ -94,6 +102,11 @@ nav a:hover { color: #fff; }
 
 <div class="blad">
   <p class="inleiding">De edities zoals ze eruitzien in de nieuwe opmaak: effen diepblauwe header, kantoorbalk met logo en contactgegevens, deelknoppen onder elk artikel en kleuren die meebewegen met het kantoorlogo. Elke kaart toont een levende miniatuur; klik op “Open editie” voor de volledige pagina.</p>
+  <div class="zoekbalk">
+    <input type="search" id="zoek" placeholder="Zoek op onderwerp, kop, jaar of editienummer" aria-label="Zoek in de edities" autocomplete="off">
+    <p class="teller" id="teller" aria-live="polite"></p>
+  </div>
+  <p class="leeg" id="leeg" hidden>Geen edities gevonden. Probeer een andere zoekterm.</p>
   <div class="raster" id="raster"></div>
 </div>
 
@@ -102,6 +115,32 @@ nav a:hover { color: #fff; }
   "use strict";
 
   var EDITIES = [];
+  var EXTRA = {};   /* link -> lead en trefwoorden uit het archief */
+
+  function hooi(e) {
+    var delen = ["editie " + e.editie, e.code, e.datum, nlDatum(e.datum)];
+    (e.artikelen || []).forEach(function (a) {
+      delen.push(a.kop, a.categorie, EXTRA[a.link] || "");
+    });
+    return delen.join(" ").toLowerCase();
+  }
+
+  function filter() {
+    var termen = document.getElementById("zoek").value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    var kaarten = document.querySelectorAll("#raster .editie");
+    var zichtbaar = 0;
+    EDITIES.forEach(function (e, i) {
+      if (!kaarten[i]) { return; }
+      var nummer = termen.length === 1 && /^\d{1,3}$/.test(termen[0]);
+      var tekst = e._hooi || (e._hooi = hooi(e));
+      var past = nummer ? String(e.editie) === termen[0]
+        : termen.every(function (t) { return tekst.indexOf(t) !== -1; });
+      kaarten[i].hidden = !past;
+      if (past) { zichtbaar++; }
+    });
+    document.getElementById("teller").textContent = zichtbaar + " van " + EDITIES.length + " edities";
+    document.getElementById("leeg").hidden = zichtbaar > 0 || !EDITIES.length;
+  }
 
   function esc(v) {
     return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -142,10 +181,18 @@ nav a:hover { color: #fff; }
   fetch("edities/overzicht.json").then(function (r) { return r.json(); }).then(function (d) {
     EDITIES = d;
     teken();
+    filter();
+    fetch("artikelen/archief.json").then(function (r) { return r.json(); }).then(function (a) {
+      a.forEach(function (x) { EXTRA[x.link] = (x.lead || "") + " " + (x.trefwoorden || []).join(" "); });
+      EDITIES.forEach(function (e) { delete e._hooi; });
+      filter();
+    }).catch(function () {});
   }).catch(function () {
     document.getElementById("raster").innerHTML =
       '<p style="color:var(--ink-soft)">Het overzicht kon niet geladen worden.</p>';
   });
+
+  document.getElementById("zoek").addEventListener("input", filter);
 
 })();
 </script>
