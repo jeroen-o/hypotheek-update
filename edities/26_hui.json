@@ -1,0 +1,67 @@
+{
+  "editie": 26,
+  "code": "hui",
+  "titel": "Hypotheek update 26",
+  "header_src": "https://jeroen-o.github.io/hypotheek-update/assets/header-hypotheken-update@2x.png",
+  "kantoor": {
+    "naam": "Voorbeeld Hypotheekadvies",
+    "adres": "Marktstraat 12",
+    "postcode": "3861 AB",
+    "plaats": "Nijkerk",
+    "telefoon": "033 - 123 45 67",
+    "email": "info@voorbeeldadvies.nl",
+    "website": "https://www.voorbeeldadvies.nl",
+    "logo": "https://jeroen-o.github.io/hypotheek-update/assets/logo-voorbeeld-hypotheekadvies.png",
+    "afm": "12345678",
+    "kvk": "87654321",
+    "kifid": "",
+    "instagram": ""
+  },
+  "intro": {
+    "kop": "Hypotheeknieuws voor jouw situatie",
+    "alineas": [
+      "In deze editie zetten we vier onderwerpen voor je op een rij die vaker spelen dan je zou denken.",
+      "Wil je weten wat dit voor jouw situatie betekent? Plan gerust een gesprek met ons in, we denken graag met je mee."
+    ]
+  },
+  "hoofdartikel": {
+    "kop": "Huis kopen om te verhuren? Laat u goed adviseren!",
+    "tekst": "Als financieel adviseur krijgen wij de vraag steeds vaker: kunnen we in plaats van ons spaargeld tegen lage rente op een spaarrekening te hebben staan beter een woning kopen en deze vervolgens verhuren?",
+    "link": "https://hypotheken-update.nl/?p=860",
+    "afbeelding": "../112_won/foto's/img4.jpg"
+  },
+  "teasers": [
+    {
+      "kop": "Chronische ziekte? Extra aandacht bij aanvraag hypotheek",
+      "tekst": "Het is niet eerlijk, maar de werkelijkheid is dat wie lijdt aan een chronische ziekte of kanker, moeilijk een hypothecaire lening kan krijgen.",
+      "link": "https://hypotheken-update.nl/?p=865",
+      "afbeelding": "../108_hyp/foto's/img1.jpg"
+    },
+    {
+      "kop": "Het klimaatakkoord en uw woning",
+      "tekst": "In het Regeerakkoord is het doel opgenomen om in 2030 49 procent minder broeikasgassen uit te stoten dan in 1990.",
+      "link": "https://hypotheken-update.nl/?p=867",
+      "afbeelding": "../102_mee/foto's/img1.jpg"
+    },
+    {
+      "kop": "Woningmarkt lijkt tot rust te komen",
+      "tekst": "De markt van koop- en verkoop van woningen is op veel plaatsen in Nederland de afgelopen periode “overspannen” geweest met veel woningen die boven de vraagprijs werden verkocht en kopers die zonder financieringsvoorbehoud tegen elkaar opboden.",
+      "link": "https://hypotheken-update.nl/?p=869",
+      "afbeelding": "../105_won/foto's/img3.jpg"
+    }
+  ],
+  "delen": {
+    "whatsapp": true,
+    "linkedin": true,
+    "facebook": true,
+    "email": true,
+    "instagram": true
+  },
+  "cta": {
+    "voor": "Meer weten over uw persoonlijke situatie?",
+    "linktekst": "Neem dan contact met ons op",
+    "na": ", zodat wij u van een advies op maat kunnen voorzien."
+  },
+  "afmeld_link": "https://hypotheken-update.nl/afmelden",
+  "disclaimer": "Wij hebben de Hypotheken Update met veel zorg samengesteld. Wij houden ons echter niet aansprakelijk voor schade die is ontstaan als gevolg van onjuistheid of onvolledigheid van de verstrekte informatie en sluiten iedere aansprakelijkheid daarvoor uit."
+}

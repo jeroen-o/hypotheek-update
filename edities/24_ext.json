@@ -1,0 +1,67 @@
+{
+  "editie": 24,
+  "code": "ext",
+  "titel": "Hypotheek update 24",
+  "header_src": "https://jeroen-o.github.io/hypotheek-update/assets/header-hypotheken-update@2x.png",
+  "kantoor": {
+    "naam": "Voorbeeld Hypotheekadvies",
+    "adres": "Marktstraat 12",
+    "postcode": "3861 AB",
+    "plaats": "Nijkerk",
+    "telefoon": "033 - 123 45 67",
+    "email": "info@voorbeeldadvies.nl",
+    "website": "https://www.voorbeeldadvies.nl",
+    "logo": "https://jeroen-o.github.io/hypotheek-update/assets/logo-voorbeeld-hypotheekadvies.png",
+    "afm": "12345678",
+    "kvk": "87654321",
+    "kifid": "",
+    "instagram": ""
+  },
+  "intro": {
+    "kop": "Hypotheeknieuws voor jouw situatie",
+    "alineas": [
+      "In deze editie zetten we vier onderwerpen voor je op een rij die vaker spelen dan je zou denken.",
+      "Wil je weten wat dit voor jouw situatie betekent? Plan gerust een gesprek met ons in, we denken graag met je mee."
+    ]
+  },
+  "hoofdartikel": {
+    "kop": "Extra waakzaamheid vereist bij kopen appartement",
+    "tekst": "Indien u een appartement gaat kopen is het verstandig goed te onderzoeken of de Vereniging van Eigenaren, VvE voldoende reserves heeft opgebouwd voor noodzakelijk groot onderhoud.",
+    "link": "https://hypotheken-update.nl/?p=810",
+    "afbeelding": "../110_mee/foto's/img1.jpg"
+  },
+  "teasers": [
+    {
+      "kop": "Gestopt met roken? Kijk dan ook even naar uw OverlijdensRisicoVerzekering",
+      "tekst": "Wanneer u met succes bent gestopt met roken dan adviseren wij u te controleren of dit gevolgen heeft voor de overlijdensrisicoverzekering die u misschien in het verleden heeft afgesloten.",
+      "link": "https://hypotheken-update.nl/?p=813",
+      "afbeelding": "../108_hyp/foto's/img4.jpg"
+    },
+    {
+      "kop": "Woning verbouwen? Denk dan aan duurzaam maken",
+      "tekst": "Bij de meeste woningen die voor het jaar 2000 zijn gebouwd, kunnen relatief eenvoudige maatregelen worden getroffen die de woning energiezuiniger maken.",
+      "link": "https://hypotheken-update.nl/?p=818",
+      "afbeelding": "../110_mee/foto's/img4.jpg"
+    },
+    {
+      "kop": "Eigen woning en verzorgingstehuis",
+      "tekst": "Oude regelingen blijven lang in het collectieve geheugen hangen.",
+      "link": "https://hypotheken-update.nl/?p=820",
+      "afbeelding": "../112_won/foto's/img1.jpg"
+    }
+  ],
+  "delen": {
+    "whatsapp": true,
+    "linkedin": true,
+    "facebook": true,
+    "email": true,
+    "instagram": true
+  },
+  "cta": {
+    "voor": "Meer weten over uw persoonlijke situatie?",
+    "linktekst": "Neem dan contact met ons op",
+    "na": ", zodat wij u van een advies op maat kunnen voorzien."
+  },
+  "afmeld_link": "https://hypotheken-update.nl/afmelden",
+  "disclaimer": "Wij hebben de Hypotheken Update met veel zorg samengesteld. Wij houden ons echter niet aansprakelijk voor schade die is ontstaan als gevolg van onjuistheid of onvolledigheid van de verstrekte informatie en sluiten iedere aansprakelijkheid daarvoor uit."
+}

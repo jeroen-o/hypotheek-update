@@ -1,0 +1,67 @@
+{
+  "editie": 2,
+  "code": "won",
+  "titel": "Hypotheek update 2",
+  "header_src": "https://jeroen-o.github.io/hypotheek-update/assets/header-hypotheken-update@2x.png",
+  "kantoor": {
+    "naam": "Voorbeeld Hypotheekadvies",
+    "adres": "Marktstraat 12",
+    "postcode": "3861 AB",
+    "plaats": "Nijkerk",
+    "telefoon": "033 - 123 45 67",
+    "email": "info@voorbeeldadvies.nl",
+    "website": "https://www.voorbeeldadvies.nl",
+    "logo": "https://jeroen-o.github.io/hypotheek-update/assets/logo-voorbeeld-hypotheekadvies.png",
+    "afm": "12345678",
+    "kvk": "87654321",
+    "kifid": "",
+    "instagram": ""
+  },
+  "intro": {
+    "kop": "Hypotheeknieuws voor jouw situatie",
+    "alineas": [
+      "In deze editie zetten we vier onderwerpen voor je op een rij die vaker spelen dan je zou denken.",
+      "Wil je weten wat dit voor jouw situatie betekent? Plan gerust een gesprek met ons in, we denken graag met je mee."
+    ]
+  },
+  "hoofdartikel": {
+    "kop": "Woningmarkt raakt overspannen",
+    "tekst": "In steeds grotere delen van Nederland raakt de woningmarkt “overspannen”. Het aantal te koop staande woningen is in een relatief korte periode sterk gedaald.",
+    "link": "https://hypotheken-update.nl/?p=69",
+    "afbeelding": "../102_mee/foto's/img1.jpg"
+  },
+  "teasers": [
+    {
+      "kop": "Boeterente: Wat is er aan de hand?",
+      "tekst": "Indien u met een geldverstrekker een hypotheekovereenkomst afsluit, spreekt u af voor welke periode u de rente wilt vastzetten.",
+      "link": "https://hypotheken-update.nl/?p=73",
+      "afbeelding": "../103_aan/foto's/img2.jpg"
+    },
+    {
+      "kop": "Check tussentijds uw hypotheeksituatie",
+      "tekst": "Indien u voor de financiering van uw woning in het verleden een hypotheek heeft afgesloten, dan adviseren wij u om ons periodiek te vragen om te beoordelen of bepaalde aanpassingen wenselijk zijn.",
+      "link": "https://hypotheken-update.nl/?p=75",
+      "afbeelding": "../109_hyp/foto's/img1.jpg"
+    },
+    {
+      "kop": "Houd bij woonlasten rekening met periodieke bijdrage VvE",
+      "tekst": "Ons kantoor adviseert dagelijks klanten over de financiering van hun woning. Wij zien kopers vooral kijken naar de koopprijs van de woning en de kosten van de hypotheek.",
+      "link": "https://hypotheken-update.nl/?p=116",
+      "afbeelding": "../108_hyp/foto's/img4.jpg"
+    }
+  ],
+  "delen": {
+    "whatsapp": true,
+    "linkedin": true,
+    "facebook": true,
+    "email": true,
+    "instagram": true
+  },
+  "cta": {
+    "voor": "Meer weten over uw persoonlijke situatie?",
+    "linktekst": "Neem dan contact met ons op",
+    "na": ", zodat wij u van een advies op maat kunnen voorzien."
+  },
+  "afmeld_link": "https://hypotheken-update.nl/afmelden",
+  "disclaimer": "Wij hebben de Hypotheken Update met veel zorg samengesteld. Wij houden ons echter niet aansprakelijk voor schade die is ontstaan als gevolg van onjuistheid of onvolledigheid van de verstrekte informatie en sluiten iedere aansprakelijkheid daarvoor uit."
+}

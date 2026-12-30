@@ -1,0 +1,67 @@
+{
+  "editie": 32,
+  "code": "zit",
+  "titel": "Hypotheek update 32",
+  "header_src": "https://jeroen-o.github.io/hypotheek-update/assets/header-hypotheken-update@2x.png",
+  "kantoor": {
+    "naam": "Voorbeeld Hypotheekadvies",
+    "adres": "Marktstraat 12",
+    "postcode": "3861 AB",
+    "plaats": "Nijkerk",
+    "telefoon": "033 - 123 45 67",
+    "email": "info@voorbeeldadvies.nl",
+    "website": "https://www.voorbeeldadvies.nl",
+    "logo": "https://jeroen-o.github.io/hypotheek-update/assets/logo-voorbeeld-hypotheekadvies.png",
+    "afm": "12345678",
+    "kvk": "87654321",
+    "kifid": "",
+    "instagram": ""
+  },
+  "intro": {
+    "kop": "Hypotheeknieuws voor jouw situatie",
+    "alineas": [
+      "In deze editie zetten we vier onderwerpen voor je op een rij die vaker spelen dan je zou denken.",
+      "Wil je weten wat dit voor jouw situatie betekent? Plan gerust een gesprek met ons in, we denken graag met je mee."
+    ]
+  },
+  "hoofdartikel": {
+    "kop": "Hoe zit het met uw hypotheek na uw pensioendatum?",
+    "tekst": "Bij veel van de mensen die op dit moment een hypotheek hebben, zal de datum waarop ze met pensioen gaan eerder ingaan dan het moment waarop de lening is afgelost.",
+    "link": "https://hypotheken-update.nl/?p=1009",
+    "afbeelding": "../103_aan/foto's/img4.jpg"
+  },
+  "teasers": [
+    {
+      "kop": "De rente is laag. Wat kunt u daarvan merken?",
+      "tekst": "Vanaf het jaar 1700 is de rente in Nederland nooit onder de 2,5% geweest. Op dit moment bieden banken over spaargeld 0,01%!",
+      "link": "https://hypotheken-update.nl/?p=1011",
+      "afbeelding": "../108_hyp/foto's/img3.jpg"
+    },
+    {
+      "kop": "Woning kopen of verbouwen:  Denkt u ook aan duurzaamheid?",
+      "tekst": "De een zal de woning duurzamer willen maken om daarmee bij te dragen aan een beter klimaat. De ander zal misschien vooral op het oog hebben de woonlasten te verlagen.",
+      "link": "https://hypotheken-update.nl/?p=1013",
+      "afbeelding": "../110_mee/foto's/img4.jpg"
+    },
+    {
+      "kop": "Hoe zit het met uw rente-opslag",
+      "tekst": "Iedereen die een hypotheek heeft weet dat hij over het geleende bedrag rente betaalt. Maar dat er misschien in deze rente een opslag zit weten weinigen.",
+      "link": "https://hypotheken-update.nl/?p=1015",
+      "afbeelding": "../109_hyp/foto's/img3.jpg"
+    }
+  ],
+  "delen": {
+    "whatsapp": true,
+    "linkedin": true,
+    "facebook": true,
+    "email": true,
+    "instagram": true
+  },
+  "cta": {
+    "voor": "Meer weten over uw persoonlijke situatie?",
+    "linktekst": "Neem dan contact met ons op",
+    "na": ", zodat wij u van een advies op maat kunnen voorzien."
+  },
+  "afmeld_link": "https://hypotheken-update.nl/afmelden",
+  "disclaimer": "Wij hebben de Hypotheken Update met veel zorg samengesteld. Wij houden ons echter niet aansprakelijk voor schade die is ontstaan als gevolg van onjuistheid of onvolledigheid van de verstrekte informatie en sluiten iedere aansprakelijkheid daarvoor uit."
+}

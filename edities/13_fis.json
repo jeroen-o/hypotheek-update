@@ -1,0 +1,67 @@
+{
+  "editie": 13,
+  "code": "fis",
+  "titel": "Hypotheek update 13",
+  "header_src": "https://jeroen-o.github.io/hypotheek-update/assets/header-hypotheken-update@2x.png",
+  "kantoor": {
+    "naam": "Voorbeeld Hypotheekadvies",
+    "adres": "Marktstraat 12",
+    "postcode": "3861 AB",
+    "plaats": "Nijkerk",
+    "telefoon": "033 - 123 45 67",
+    "email": "info@voorbeeldadvies.nl",
+    "website": "https://www.voorbeeldadvies.nl",
+    "logo": "https://jeroen-o.github.io/hypotheek-update/assets/logo-voorbeeld-hypotheekadvies.png",
+    "afm": "12345678",
+    "kvk": "87654321",
+    "kifid": "",
+    "instagram": ""
+  },
+  "intro": {
+    "kop": "Hypotheeknieuws voor jouw situatie",
+    "alineas": [
+      "In deze editie zetten we vier onderwerpen voor je op een rij die vaker spelen dan je zou denken.",
+      "Wil je weten wat dit voor jouw situatie betekent? Plan gerust een gesprek met ons in, we denken graag met je mee."
+    ]
+  },
+  "hoofdartikel": {
+    "kop": "Fiscale regels eigen woning aangepast. Laat ons kantoor de gevolgen voor u in kaart brengen!",
+    "tekst": "Sinds 30 januari jl. zijn de fiscale regels rondom de eigen woning gewijzigd. Wij leggen deze wijziging in dit artikel uit.",
+    "link": "https://hypotheken-update.nl/?p=455",
+    "afbeelding": "../102_mee/foto's/img2.jpg"
+  },
+  "teasers": [
+    {
+      "kop": "Hypotheekrente 5%??",
+      "tekst": "Vrijwel alle media hebben erover bericht: de Autoriteit Financiële Markten heeft de toetsrente bij hypotheken voor het tweede kwartaal van 2018 vastgesteld op 5%.",
+      "link": "https://hypotheken-update.nl/?p=461",
+      "afbeelding": "../108_hyp/foto's/img3.jpg"
+    },
+    {
+      "kop": "U wordt echt niet meteen uit uw huis gezet!",
+      "tekst": "Heeft u een aflossingsvrije hypotheek die binnenkort afloopt? Wanneer u tijdig met ons komt praten, kunnen we meestal de angst dat u gedwongen wordt uw huis te verkopen wegnemen.",
+      "link": "https://hypotheken-update.nl/?p=463",
+      "afbeelding": "../113_ove/foto's/img4.jpg"
+    },
+    {
+      "kop": "Kopers woning tevredener over woonsituatie dan huurders",
+      "tekst": "Kopers van een woning zijn gemiddeld tevredener over hun woonsituatie dan huurders. Veel mensen willen wel een woning kopen, maar krijgen te maken met weinig aanbod van woningen en hoge prijzen.",
+      "link": "https://hypotheken-update.nl/?p=465",
+      "afbeelding": "../102_mee/foto's/img1.jpg"
+    }
+  ],
+  "delen": {
+    "whatsapp": true,
+    "linkedin": true,
+    "facebook": true,
+    "email": true,
+    "instagram": true
+  },
+  "cta": {
+    "voor": "Meer weten over uw persoonlijke situatie?",
+    "linktekst": "Neem dan contact met ons op",
+    "na": ", zodat wij u van een advies op maat kunnen voorzien."
+  },
+  "afmeld_link": "https://hypotheken-update.nl/afmelden",
+  "disclaimer": "Wij hebben de Hypotheken Update met veel zorg samengesteld. Wij houden ons echter niet aansprakelijk voor schade die is ontstaan als gevolg van onjuistheid of onvolledigheid van de verstrekte informatie en sluiten iedere aansprakelijkheid daarvoor uit."
+}

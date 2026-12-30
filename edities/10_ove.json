@@ -1,0 +1,67 @@
+{
+  "editie": 10,
+  "code": "ove",
+  "titel": "Hypotheek update 10",
+  "header_src": "https://jeroen-o.github.io/hypotheek-update/assets/header-hypotheken-update@2x.png",
+  "kantoor": {
+    "naam": "Voorbeeld Hypotheekadvies",
+    "adres": "Marktstraat 12",
+    "postcode": "3861 AB",
+    "plaats": "Nijkerk",
+    "telefoon": "033 - 123 45 67",
+    "email": "info@voorbeeldadvies.nl",
+    "website": "https://www.voorbeeldadvies.nl",
+    "logo": "https://jeroen-o.github.io/hypotheek-update/assets/logo-voorbeeld-hypotheekadvies.png",
+    "afm": "12345678",
+    "kvk": "87654321",
+    "kifid": "",
+    "instagram": ""
+  },
+  "intro": {
+    "kop": "Hypotheeknieuws voor jouw situatie",
+    "alineas": [
+      "In deze editie zetten we vier onderwerpen voor je op een rij die vaker spelen dan je zou denken.",
+      "Wil je weten wat dit voor jouw situatie betekent? Plan gerust een gesprek met ons in, we denken graag met je mee."
+    ]
+  },
+  "hoofdartikel": {
+    "kop": "Overlijdensrisicoverzekering met ingang van 1 januari 2018 niet meer verplicht bij NHG",
+    "tekst": "Vanaf 1 januari 2018 kunt u voor een hypotheek tot maximaal € 265.000 een Nationale Hypotheek Garantie aanvragen.",
+    "link": "https://hypotheken-update.nl/?p=360",
+    "afbeelding": "../108_hyp/foto's/img4.jpg"
+  },
+  "teasers": [
+    {
+      "kop": "Grote schenkingen ingezet om hypotheekschuld te verlagen",
+      "tekst": "Bepaalde schenkingen worden fiscaal vriendelijk behandeld. Uit een onderzoek door de Algemene Rekenkamer blijkt dat “grote” schenkingen in de praktijk vooral worden gebruikt om de hypotheekschuld te verminderen.",
+      "link": "https://hypotheken-update.nl/?p=366",
+      "afbeelding": "../107_afl/foto's/img4.jpg"
+    },
+    {
+      "kop": "Kabinet niet bij voorbaat tegen Buy to let",
+      "tekst": "De rente over spaargeld is al lange tijd laag. Steeds vaker gaan mensen daarom over tot het kopen van onroerend goed om dit vervolgens te verhuren.",
+      "link": "https://hypotheken-update.nl/?p=368",
+      "afbeelding": "../103_aan/foto's/img3.jpg"
+    },
+    {
+      "kop": "Wat heeft private lease van uw auto te maken met uw hypotheek?",
+      "tekst": "Uw garage doet u een mooi aanbod voor een nieuwe auto. Niet om deze te kopen. Maar om via private lease aan te schaffen.",
+      "link": "https://hypotheken-update.nl/?p=370",
+      "afbeelding": "../107_afl/foto's/img3.jpg"
+    }
+  ],
+  "delen": {
+    "whatsapp": true,
+    "linkedin": true,
+    "facebook": true,
+    "email": true,
+    "instagram": true
+  },
+  "cta": {
+    "voor": "Meer weten over uw persoonlijke situatie?",
+    "linktekst": "Neem dan contact met ons op",
+    "na": ", zodat wij u van een advies op maat kunnen voorzien."
+  },
+  "afmeld_link": "https://hypotheken-update.nl/afmelden",
+  "disclaimer": "Wij hebben de Hypotheken Update met veel zorg samengesteld. Wij houden ons echter niet aansprakelijk voor schade die is ontstaan als gevolg van onjuistheid of onvolledigheid van de verstrekte informatie en sluiten iedere aansprakelijkheid daarvoor uit."
+}

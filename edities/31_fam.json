@@ -1,0 +1,67 @@
+{
+  "editie": 31,
+  "code": "fam",
+  "titel": "Hypotheek update 31",
+  "header_src": "https://jeroen-o.github.io/hypotheek-update/assets/header-hypotheken-update@2x.png",
+  "kantoor": {
+    "naam": "Voorbeeld Hypotheekadvies",
+    "adres": "Marktstraat 12",
+    "postcode": "3861 AB",
+    "plaats": "Nijkerk",
+    "telefoon": "033 - 123 45 67",
+    "email": "info@voorbeeldadvies.nl",
+    "website": "https://www.voorbeeldadvies.nl",
+    "logo": "https://jeroen-o.github.io/hypotheek-update/assets/logo-voorbeeld-hypotheekadvies.png",
+    "afm": "12345678",
+    "kvk": "87654321",
+    "kifid": "",
+    "instagram": ""
+  },
+  "intro": {
+    "kop": "Hypotheeknieuws voor jouw situatie",
+    "alineas": [
+      "In deze editie zetten we vier onderwerpen voor je op een rij die vaker spelen dan je zou denken.",
+      "Wil je weten wat dit voor jouw situatie betekent? Plan gerust een gesprek met ons in, we denken graag met je mee."
+    ]
+  },
+  "hoofdartikel": {
+    "kop": "De familie-hypotheek: Aantrekkelijk alternatief mits goed geregeld",
+    "tekst": "Voor jongeren is het op dit moment heel lastig om de financiering voor de aankoop van een woning rond te krijgen.",
+    "link": "https://hypotheken-update.nl/?p=987",
+    "afbeelding": "../107_afl/foto's/img4.jpg"
+  },
+  "teasers": [
+    {
+      "kop": "Nationale Hypotheek Garantie verhoogd",
+      "tekst": "Met ingang van 1 januari 2020 kunt u voor een hypotheek tot €310.000 een Nationale Hypotheek Garantie aanschaffen.",
+      "link": "https://hypotheken-update.nl/?p=993",
+      "afbeelding": "../104_kie/foto's/img4.jpg"
+    },
+    {
+      "kop": "Geef uw hypotheek regelmatig aandacht",
+      "tekst": "Er is een grote kans dat sinds het moment waarop u in het verleden uw hypotheek afsloot, de fiscale regels zijn veranderd.",
+      "link": "https://hypotheken-update.nl/?p=995",
+      "afbeelding": "../108_hyp/foto's/img4.jpg"
+    },
+    {
+      "kop": "Klaas Knot: rente blijft duurzaam laag",
+      "tekst": "De rente die banken rekenen voor een hypothecair krediet is op dit moment historisch laag.",
+      "link": "https://hypotheken-update.nl/?p=997",
+      "afbeelding": "../110_mee/foto's/img4.jpg"
+    }
+  ],
+  "delen": {
+    "whatsapp": true,
+    "linkedin": true,
+    "facebook": true,
+    "email": true,
+    "instagram": true
+  },
+  "cta": {
+    "voor": "Meer weten over uw persoonlijke situatie?",
+    "linktekst": "Neem dan contact met ons op",
+    "na": ", zodat wij u van een advies op maat kunnen voorzien."
+  },
+  "afmeld_link": "https://hypotheken-update.nl/afmelden",
+  "disclaimer": "Wij hebben de Hypotheken Update met veel zorg samengesteld. Wij houden ons echter niet aansprakelijk voor schade die is ontstaan als gevolg van onjuistheid of onvolledigheid van de verstrekte informatie en sluiten iedere aansprakelijkheid daarvoor uit."
+}

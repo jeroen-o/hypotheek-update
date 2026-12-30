@@ -1,0 +1,67 @@
+{
+  "editie": 41,
+  "code": "vri",
+  "titel": "Hypotheek update 41",
+  "header_src": "https://jeroen-o.github.io/hypotheek-update/assets/header-hypotheken-update@2x.png",
+  "kantoor": {
+    "naam": "Voorbeeld Hypotheekadvies",
+    "adres": "Marktstraat 12",
+    "postcode": "3861 AB",
+    "plaats": "Nijkerk",
+    "telefoon": "033 - 123 45 67",
+    "email": "info@voorbeeldadvies.nl",
+    "website": "https://www.voorbeeldadvies.nl",
+    "logo": "https://jeroen-o.github.io/hypotheek-update/assets/logo-voorbeeld-hypotheekadvies.png",
+    "afm": "12345678",
+    "kvk": "87654321",
+    "kifid": "",
+    "instagram": ""
+  },
+  "intro": {
+    "kop": "Hypotheeknieuws voor jouw situatie",
+    "alineas": [
+      "In deze editie zetten we vier onderwerpen voor je op een rij die vaker spelen dan je zou denken.",
+      "Wil je weten wat dit voor jouw situatie betekent? Plan gerust een gesprek met ons in, we denken graag met je mee."
+    ]
+  },
+  "hoofdartikel": {
+    "kop": "Vrijwillig aflossen mag, maar overleg wel met ons",
+    "tekst": "Of het extra aflossen van uw hypotheek in uw voordeel is, hangt helemaal af van uw individuele situatie. Ons advies: overleg even met ons voordat u hierover beslissingen neemt.",
+    "link": "https://hypotheken-update.nl/?p=1265",
+    "afbeelding": "../112_won/foto's/img3.jpg"
+  },
+  "teasers": [
+    {
+      "kop": "Geld lenen om een woning te kopen om te verhuren. Verstandig?",
+      "tekst": "Er is woningnood. In de vrije huursector zijn de huurprijzen hoog. De rente over hypotheken is laag. Dus steeds vaker gaan mensen een lening aan om hiermee een woning te kopen om deze vervolgens te verhuren.",
+      "link": "https://hypotheken-update.nl/?p=1267",
+      "afbeelding": "../102_mee/foto's/img2.jpg"
+    },
+    {
+      "kop": "Duurzaamheid van de woning vraagt steeds meer aandacht",
+      "tekst": "Het energiezuiniger maken van de woningen in Nederland staat hoog op de politieke agenda.",
+      "link": "https://hypotheken-update.nl/?p=1269",
+      "afbeelding": "../110_mee/foto's/img4.jpg"
+    },
+    {
+      "kop": "Overheid komt met ruimere mogelijkheden voor financiering van woning",
+      "tekst": "De afgelopen weken zijn er meerdere maatregelen aangekondigd die de ruimte voor consumenten om de aankoop van een woning te financieren groter moet maken.",
+      "link": "https://hypotheken-update.nl/?p=1271",
+      "afbeelding": "../110_mee/foto's/img2.jpg"
+    }
+  ],
+  "delen": {
+    "whatsapp": true,
+    "linkedin": true,
+    "facebook": true,
+    "email": true,
+    "instagram": true
+  },
+  "cta": {
+    "voor": "Meer weten over uw persoonlijke situatie?",
+    "linktekst": "Neem dan contact met ons op",
+    "na": ", zodat wij u van een advies op maat kunnen voorzien."
+  },
+  "afmeld_link": "https://hypotheken-update.nl/afmelden",
+  "disclaimer": "Wij hebben de Hypotheken Update met veel zorg samengesteld. Wij houden ons echter niet aansprakelijk voor schade die is ontstaan als gevolg van onjuistheid of onvolledigheid van de verstrekte informatie en sluiten iedere aansprakelijkheid daarvoor uit."
+}

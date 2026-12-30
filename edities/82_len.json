@@ -1,0 +1,67 @@
+{
+  "editie": 82,
+  "code": "len",
+  "titel": "Hypotheek update 82",
+  "header_src": "https://jeroen-o.github.io/hypotheek-update/assets/header-hypotheken-update@2x.png",
+  "kantoor": {
+    "naam": "Voorbeeld Hypotheekadvies",
+    "adres": "Marktstraat 12",
+    "postcode": "3861 AB",
+    "plaats": "Nijkerk",
+    "telefoon": "033 - 123 45 67",
+    "email": "info@voorbeeldadvies.nl",
+    "website": "https://www.voorbeeldadvies.nl",
+    "logo": "https://jeroen-o.github.io/hypotheek-update/assets/logo-voorbeeld-hypotheekadvies.png",
+    "afm": "12345678",
+    "kvk": "87654321",
+    "kifid": "",
+    "instagram": ""
+  },
+  "intro": {
+    "kop": "Hypotheeknieuws voor jouw situatie",
+    "alineas": [
+      "In deze editie zetten we vier onderwerpen voor je op een rij die vaker spelen dan je zou denken.",
+      "Wil je weten wat dit voor jouw situatie betekent? Plan gerust een gesprek met ons in, we denken graag met je mee."
+    ]
+  },
+  "hoofdartikel": {
+    "kop": "Lenen bij familie: komt vaker voor dan gedacht",
+    "tekst": "De Nederlandsche Bank, DNB, heeft onlangs berekend dat op dit moment ongeveer 10% van de totale hypotheekschuld in Nederland leningen betreft die eigenaren van woningen bij familieleden hebben afgesloten.",
+    "link": "https://hypotheken-update.nl/?p=2755",
+    "afbeelding": "../113_ove/foto's/img3.jpg"
+  },
+  "teasers": [
+    {
+      "kop": "Warmtepomp en subsidie",
+      "tekst": "Met ingang van 1 januari 2024 is de subsidie voor warmtepompen aangepast. De regeling is beperkter dan vóór 1 januari 2024.",
+      "link": "https://hypotheken-update.nl/?p=2757",
+      "afbeelding": "../110_mee/foto's/img4.jpg"
+    },
+    {
+      "kop": "Interesse in appartement? Onderzoek dan hoe groot het reservefonds is!",
+      "tekst": "Overweeg je een appartement te kopen? Dan is het verstandig je goed te laten informeren over het reservefonds.",
+      "link": "https://hypotheken-update.nl/?p=2759",
+      "afbeelding": "../115_mvr/foto's/img4.jpg"
+    },
+    {
+      "kop": "Rente hypotheken in 2023 gestegen en weer gedaald",
+      "tekst": "De rente voor hypothecaire leningen heeft in 2023 een grillig verloop gehad. Wat de rente in 2024 gaat doen weet niemand.",
+      "link": "https://hypotheken-update.nl/?p=2761",
+      "afbeelding": "../109_hyp/foto's/img1.jpg"
+    }
+  ],
+  "delen": {
+    "whatsapp": true,
+    "linkedin": true,
+    "facebook": true,
+    "email": true,
+    "instagram": true
+  },
+  "cta": {
+    "voor": "Meer weten over uw persoonlijke situatie?",
+    "linktekst": "Neem dan contact met ons op",
+    "na": ", zodat wij u van een advies op maat kunnen voorzien."
+  },
+  "afmeld_link": "https://hypotheken-update.nl/afmelden",
+  "disclaimer": "Wij hebben de Hypotheken Update met veel zorg samengesteld. Wij houden ons echter niet aansprakelijk voor schade die is ontstaan als gevolg van onjuistheid of onvolledigheid van de verstrekte informatie en sluiten iedere aansprakelijkheid daarvoor uit."
+}

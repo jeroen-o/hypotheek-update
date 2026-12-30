@@ -1,0 +1,67 @@
+{
+  "editie": 75,
+  "code": "hyp",
+  "titel": "Hypotheek update 75",
+  "header_src": "https://jeroen-o.github.io/hypotheek-update/assets/header-hypotheken-update@2x.png",
+  "kantoor": {
+    "naam": "Voorbeeld Hypotheekadvies",
+    "adres": "Marktstraat 12",
+    "postcode": "3861 AB",
+    "plaats": "Nijkerk",
+    "telefoon": "033 - 123 45 67",
+    "email": "info@voorbeeldadvies.nl",
+    "website": "https://www.voorbeeldadvies.nl",
+    "logo": "https://jeroen-o.github.io/hypotheek-update/assets/logo-voorbeeld-hypotheekadvies.png",
+    "afm": "12345678",
+    "kvk": "87654321",
+    "kifid": "",
+    "instagram": ""
+  },
+  "intro": {
+    "kop": "Hypotheeknieuws voor jouw situatie",
+    "alineas": [
+      "In deze editie zetten we vier onderwerpen voor je op een rij die vaker spelen dan je zou denken.",
+      "Wil je weten wat dit voor jouw situatie betekent? Plan gerust een gesprek met ons in, we denken graag met je mee."
+    ]
+  },
+  "hoofdartikel": {
+    "kop": "Hypotheek niet per maand aflossen? Dit is soms (deels) mogelijk",
+    "tekst": "Je hypotheek los je normaal gesproken maandelijks in kleine delen af, maar soms is het mogelijk te kiezen voor een hypotheek waarbij je een deel (bijvoorbeeld de helft) van de lening niet elke maand aflost.",
+    "link": "https://hypotheken-update.nl/?p=2475",
+    "afbeelding": "../106_ver/foto's/img2.jpg"
+  },
+  "teasers": [
+    {
+      "kop": "Ouder worden doe je het liefst in je eigen huis",
+      "tekst": "Sommigen geven, wanneer ze ouder worden, de voorkeur aan een andere woning, anderen blijven liever in het huis waar ze wonen.",
+      "link": "https://hypotheken-update.nl/?p=2477",
+      "afbeelding": "../103_aan/foto's/img1.jpg"
+    },
+    {
+      "kop": "Wel of niet verduurzamen woning: grote invloed op waarde woning",
+      "tekst": "Het energiezuiniger maken van woningen krijgt op dit moment veel aandacht.",
+      "link": "https://hypotheken-update.nl/?p=2479",
+      "afbeelding": "../110_mee/foto's/img4.jpg"
+    },
+    {
+      "kop": "Eerst eigen huis verkopen en dan pas andere woning kopen?",
+      "tekst": "Onder “doorstromers” verstaan wij eigenaren van een woning die hun eigen woning verkopen en een andere woning kopen, bijvoorbeeld omdat zij werk in een ander deel van Nederland gaan verrichten.",
+      "link": "https://hypotheken-update.nl/?p=2481",
+      "afbeelding": "../108_hyp/foto's/img2.jpg"
+    }
+  ],
+  "delen": {
+    "whatsapp": true,
+    "linkedin": true,
+    "facebook": true,
+    "email": true,
+    "instagram": true
+  },
+  "cta": {
+    "voor": "Meer weten over uw persoonlijke situatie?",
+    "linktekst": "Neem dan contact met ons op",
+    "na": ", zodat wij u van een advies op maat kunnen voorzien."
+  },
+  "afmeld_link": "https://hypotheken-update.nl/afmelden",
+  "disclaimer": "Wij hebben de Hypotheken Update met veel zorg samengesteld. Wij houden ons echter niet aansprakelijk voor schade die is ontstaan als gevolg van onjuistheid of onvolledigheid van de verstrekte informatie en sluiten iedere aansprakelijkheid daarvoor uit."
+}

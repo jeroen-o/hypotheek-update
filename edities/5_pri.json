@@ -1,0 +1,67 @@
+{
+  "editie": 5,
+  "code": "pri",
+  "titel": "Hypotheek update 5",
+  "header_src": "https://jeroen-o.github.io/hypotheek-update/assets/header-hypotheken-update@2x.png",
+  "kantoor": {
+    "naam": "Voorbeeld Hypotheekadvies",
+    "adres": "Marktstraat 12",
+    "postcode": "3861 AB",
+    "plaats": "Nijkerk",
+    "telefoon": "033 - 123 45 67",
+    "email": "info@voorbeeldadvies.nl",
+    "website": "https://www.voorbeeldadvies.nl",
+    "logo": "https://jeroen-o.github.io/hypotheek-update/assets/logo-voorbeeld-hypotheekadvies.png",
+    "afm": "12345678",
+    "kvk": "87654321",
+    "kifid": "",
+    "instagram": ""
+  },
+  "intro": {
+    "kop": "Hypotheeknieuws voor jouw situatie",
+    "alineas": [
+      "In deze editie zetten we vier onderwerpen voor je op een rij die vaker spelen dan je zou denken.",
+      "Wil je weten wat dit voor jouw situatie betekent? Plan gerust een gesprek met ons in, we denken graag met je mee."
+    ]
+  },
+  "hoofdartikel": {
+    "kop": "Prijzen van woningen gaan verder stijgen",
+    "tekst": "De prijzen van koopwoningen stijgen nog steeds. Op dit moment wordt voor 2017 verwacht dat de gemiddelde prijs van een woning met 7 % zal stijgen.",
+    "link": "https://hypotheken-update.nl/?p=207",
+    "afbeelding": "../105_won/foto's/img3.jpg"
+  },
+  "teasers": [
+    {
+      "kop": "NHG maakt financiering energiebesparing gemakkelijker",
+      "tekst": "In Nederland bezitten circa 4,4 miljoen huishoudens een eigen woning. Hiervan hebben circa 1,3 miljoen een Nationale Hypotheek Garantie.",
+      "link": "https://hypotheken-update.nl/?p=209",
+      "afbeelding": "../110_mee/foto's/img4.jpg"
+    },
+    {
+      "kop": "Onafhankelijk vergelijken in de markt loont",
+      "tekst": "Als u in een winkel of op internet op zoek gaat naar mooie klassieke muziek, zult u vreemd opkijken als er alleen muziek is te vinden van één componist.",
+      "link": "https://hypotheken-update.nl/?p=211",
+      "afbeelding": "../104_kie/foto's/img1.jpg"
+    },
+    {
+      "kop": "Let op bij voornemen tot verhuur",
+      "tekst": "Heeft u een woning waarvoor u een hypotheek heeft afgesloten? Weest u er zich dan van bewust, dat in de meeste hypotheekovereenkomsten de geldverstrekker heeft bepaald dat u de woning niet mag verhuren.",
+      "link": "https://hypotheken-update.nl/?p=213",
+      "afbeelding": "../114_kpi/foto's/img1.jpg"
+    }
+  ],
+  "delen": {
+    "whatsapp": true,
+    "linkedin": true,
+    "facebook": true,
+    "email": true,
+    "instagram": true
+  },
+  "cta": {
+    "voor": "Meer weten over uw persoonlijke situatie?",
+    "linktekst": "Neem dan contact met ons op",
+    "na": ", zodat wij u van een advies op maat kunnen voorzien."
+  },
+  "afmeld_link": "https://hypotheken-update.nl/afmelden",
+  "disclaimer": "Wij hebben de Hypotheken Update met veel zorg samengesteld. Wij houden ons echter niet aansprakelijk voor schade die is ontstaan als gevolg van onjuistheid of onvolledigheid van de verstrekte informatie en sluiten iedere aansprakelijkheid daarvoor uit."
+}

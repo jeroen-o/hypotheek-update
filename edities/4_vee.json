@@ -1,0 +1,67 @@
+{
+  "editie": 4,
+  "code": "vee",
+  "titel": "Hypotheek update 4",
+  "header_src": "https://jeroen-o.github.io/hypotheek-update/assets/header-hypotheken-update@2x.png",
+  "kantoor": {
+    "naam": "Voorbeeld Hypotheekadvies",
+    "adres": "Marktstraat 12",
+    "postcode": "3861 AB",
+    "plaats": "Nijkerk",
+    "telefoon": "033 - 123 45 67",
+    "email": "info@voorbeeldadvies.nl",
+    "website": "https://www.voorbeeldadvies.nl",
+    "logo": "https://jeroen-o.github.io/hypotheek-update/assets/logo-voorbeeld-hypotheekadvies.png",
+    "afm": "12345678",
+    "kvk": "87654321",
+    "kifid": "",
+    "instagram": ""
+  },
+  "intro": {
+    "kop": "Hypotheeknieuws voor jouw situatie",
+    "alineas": [
+      "In deze editie zetten we vier onderwerpen voor je op een rij die vaker spelen dan je zou denken.",
+      "Wil je weten wat dit voor jouw situatie betekent? Plan gerust een gesprek met ons in, we denken graag met je mee."
+    ]
+  },
+  "hoofdartikel": {
+    "kop": "Veel ontwikkelingen op de woningmarkt",
+    "tekst": "De hypotheekrente bevindt zich nog steeds op een historisch laag niveau.",
+    "link": "https://hypotheken-update.nl/?p=173",
+    "afbeelding": "../105_won/foto's/img2.jpg"
+  },
+  "teasers": [
+    {
+      "kop": "Wordt het verkrijgen van een hypotheek moeilijker?",
+      "tekst": "De hypotheekrente is op dit moment zeer laag. Een lage hypotheekrente leidt ertoe, dat banken hierover een lagere marge (winst) behalen.",
+      "link": "https://hypotheken-update.nl/?p=176",
+      "afbeelding": "../108_hyp/foto's/img3.jpg"
+    },
+    {
+      "kop": "Neem de tijd om over uw hypotheek te praten",
+      "tekst": "De wijze waarop u de aankoop van uw woning financiert, heeft voor vele jaren invloed op het deel van uw inkomen dat u dagelijks naar eigen keuze kunt besteden.",
+      "link": "https://hypotheken-update.nl/?p=178",
+      "afbeelding": "../104_kie/foto's/img4.jpg"
+    },
+    {
+      "kop": "Wij zijn onafhankelijk",
+      "tekst": "Ons kantoor is onafhankelijk. Dat betekent dat geen enkele bank of verzekeringsmaatschappij kan bepalen welke hypotheek wij u adviseren.",
+      "link": "https://hypotheken-update.nl/?p=180",
+      "afbeelding": "../106_ver/foto's/img3.jpg"
+    }
+  ],
+  "delen": {
+    "whatsapp": true,
+    "linkedin": true,
+    "facebook": true,
+    "email": true,
+    "instagram": true
+  },
+  "cta": {
+    "voor": "Meer weten over uw persoonlijke situatie?",
+    "linktekst": "Neem dan contact met ons op",
+    "na": ", zodat wij u van een advies op maat kunnen voorzien."
+  },
+  "afmeld_link": "https://hypotheken-update.nl/afmelden",
+  "disclaimer": "Wij hebben de Hypotheken Update met veel zorg samengesteld. Wij houden ons echter niet aansprakelijk voor schade die is ontstaan als gevolg van onjuistheid of onvolledigheid van de verstrekte informatie en sluiten iedere aansprakelijkheid daarvoor uit."
+}

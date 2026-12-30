@@ -98,8 +98,14 @@ via Mammoth styleMap.
 
 - De foto's en intro's van de edities 102 tot en met 113 zijn gereconstrueerd,
   niet origineel. De originelen staan op hypotheken-update.nl.
-- In `artikelen/archief.json` staan 63 van de circa 397 artikelen die de zoeker
-  van de site oplevert.
-- De editienummering 102 tot en met 113 is afgeleid door terug te tellen vanaf de
-  bekende nummers 114, 115 en 116. Controleer dit tegen de eigen administratie.
+- `artikelen/archief.json` bevat alle 470 artikelen van hypotheken-update.nl
+  (opgehaald via `?rest_route=/wp/v2/posts`), met categorie, lead en trefwoorden.
+  De categorieën van de artikelen vóór editie 102 zijn automatisch toegekend.
+- De edities 1 tot en met 101 zijn automatisch herbouwd uit dat archief: koppen,
+  leads, links en datums zijn origineel, de intro is een standaardtekst en de
+  foto's zijn geleend van de edities 102 tot en met 117 (zelfde categorie waar
+  mogelijk). Ze hebben geen eigen fotomap.
+- De editienummering is afgeleid door terug te tellen vanaf 114, 115 en 116. Het
+  archief telt precies 101 groepen van vier artikelen vóór editie 102, wat de
+  nummering ondersteunt. Controleer dit tegen de eigen administratie.
 - Een willekeurige keuze uit een eigen fotobank zit er nog niet in.

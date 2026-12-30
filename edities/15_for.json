@@ -1,0 +1,67 @@
+{
+  "editie": 15,
+  "code": "for",
+  "titel": "Hypotheek update 15",
+  "header_src": "https://jeroen-o.github.io/hypotheek-update/assets/header-hypotheken-update@2x.png",
+  "kantoor": {
+    "naam": "Voorbeeld Hypotheekadvies",
+    "adres": "Marktstraat 12",
+    "postcode": "3861 AB",
+    "plaats": "Nijkerk",
+    "telefoon": "033 - 123 45 67",
+    "email": "info@voorbeeldadvies.nl",
+    "website": "https://www.voorbeeldadvies.nl",
+    "logo": "https://jeroen-o.github.io/hypotheek-update/assets/logo-voorbeeld-hypotheekadvies.png",
+    "afm": "12345678",
+    "kvk": "87654321",
+    "kifid": "",
+    "instagram": ""
+  },
+  "intro": {
+    "kop": "Hypotheeknieuws voor jouw situatie",
+    "alineas": [
+      "In deze editie zetten we vier onderwerpen voor je op een rij die vaker spelen dan je zou denken.",
+      "Wil je weten wat dit voor jouw situatie betekent? Plan gerust een gesprek met ons in, we denken graag met je mee."
+    ]
+  },
+  "hoofdartikel": {
+    "kop": "Fors minder achterstanden bij hypotheken",
+    "tekst": "Volgens de meest recente cijfers van het Bureau Krediet Registratie, BKR, daalt het aantal mensen met een achterstand in de betaling van hun maandelijkse hypotheeklasten sterk.",
+    "link": "https://hypotheken-update.nl/?p=516",
+    "afbeelding": "../104_kie/foto's/img3.jpg"
+  },
+  "teasers": [
+    {
+      "kop": "Taxaties van waarde woningen moet beter",
+      "tekst": "Wanneer u een woning wilt kopen, zult u voor de financiering hiervan waarschijnlijk een hypotheek willen afsluiten.",
+      "link": "https://hypotheken-update.nl/?p=523",
+      "afbeelding": "../103_aan/foto's/img1.jpg"
+    },
+    {
+      "kop": "Langere looptijd hypotheken kan voor starters uitkomst zijn",
+      "tekst": "Wie een hypothecaire lening aangaat, doet dit over het algemeen voor een periode van 30 jaar. Waarom eigenlijk?",
+      "link": "https://hypotheken-update.nl/?p=525",
+      "afbeelding": "../105_won/foto's/img3.jpg"
+    },
+    {
+      "kop": "Woonboerderijen zijn weer gewild",
+      "tekst": "Woonboerderijen waren in de afgelopen jaren moeilijk te verkopen. Het beeld is nu volgens de Nederlandse Vereniging van Makelaars, NVM, volledig omgedraaid.",
+      "link": "https://hypotheken-update.nl/?p=531",
+      "afbeelding": "../114_kpi/foto's/img1.jpg"
+    }
+  ],
+  "delen": {
+    "whatsapp": true,
+    "linkedin": true,
+    "facebook": true,
+    "email": true,
+    "instagram": true
+  },
+  "cta": {
+    "voor": "Meer weten over uw persoonlijke situatie?",
+    "linktekst": "Neem dan contact met ons op",
+    "na": ", zodat wij u van een advies op maat kunnen voorzien."
+  },
+  "afmeld_link": "https://hypotheken-update.nl/afmelden",
+  "disclaimer": "Wij hebben de Hypotheken Update met veel zorg samengesteld. Wij houden ons echter niet aansprakelijk voor schade die is ontstaan als gevolg van onjuistheid of onvolledigheid van de verstrekte informatie en sluiten iedere aansprakelijkheid daarvoor uit."
+}

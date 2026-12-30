@@ -1,0 +1,67 @@
+{
+  "editie": 23,
+  "code": "goe",
+  "titel": "Hypotheek update 23",
+  "header_src": "https://jeroen-o.github.io/hypotheek-update/assets/header-hypotheken-update@2x.png",
+  "kantoor": {
+    "naam": "Voorbeeld Hypotheekadvies",
+    "adres": "Marktstraat 12",
+    "postcode": "3861 AB",
+    "plaats": "Nijkerk",
+    "telefoon": "033 - 123 45 67",
+    "email": "info@voorbeeldadvies.nl",
+    "website": "https://www.voorbeeldadvies.nl",
+    "logo": "https://jeroen-o.github.io/hypotheek-update/assets/logo-voorbeeld-hypotheekadvies.png",
+    "afm": "12345678",
+    "kvk": "87654321",
+    "kifid": "",
+    "instagram": ""
+  },
+  "intro": {
+    "kop": "Hypotheeknieuws voor jouw situatie",
+    "alineas": [
+      "In deze editie zetten we vier onderwerpen voor je op een rij die vaker spelen dan je zou denken.",
+      "Wil je weten wat dit voor jouw situatie betekent? Plan gerust een gesprek met ons in, we denken graag met je mee."
+    ]
+  },
+  "hoofdartikel": {
+    "kop": "Goed om even bij stil te staan: de nieuwe WOZ-waarde van uw woning",
+    "tekst": "In de beschikking van de gemeente wordt de nieuwe WOZ-waarde van de woning vastgesteld. Het is verstandig om deze beschikking dit jaar met extra aandacht te lezen.",
+    "link": "https://hypotheken-update.nl/?p=783",
+    "afbeelding": "../108_hyp/foto's/img2.jpg"
+  },
+  "teasers": [
+    {
+      "kop": "Een energiebespaaradviseur",
+      "tekst": "Naast aandacht voor het klimaat is kritisch kijken naar de mogelijkheden om energie te besparen goed voor uw portemonnee.",
+      "link": "https://hypotheken-update.nl/?p=789",
+      "afbeelding": "../110_mee/foto's/img4.jpg"
+    },
+    {
+      "kop": "Trend: Senioren stellen overwaarde woning veilig en verhuizen",
+      "tekst": "Veel senioren van 60 jaar en ouder verkopen hun woning en gaan vervolgens kleiner wonen. Op deze manier stellen zij vaak aanzienlijke bedragen aan overwaarde op hun woning veilig.",
+      "link": "https://hypotheken-update.nl/?p=792",
+      "afbeelding": "../112_won/foto's/img2.jpg"
+    },
+    {
+      "kop": "Minister hecht belang aan onafhankelijk advies",
+      "tekst": "Minister Hoekstra van het Ministerie van Financiën heeft op 15 januari jl. een brief geschreven aan de Tweede Kamer.",
+      "link": "https://hypotheken-update.nl/?p=794",
+      "afbeelding": "../108_hyp/foto's/img4.jpg"
+    }
+  ],
+  "delen": {
+    "whatsapp": true,
+    "linkedin": true,
+    "facebook": true,
+    "email": true,
+    "instagram": true
+  },
+  "cta": {
+    "voor": "Meer weten over uw persoonlijke situatie?",
+    "linktekst": "Neem dan contact met ons op",
+    "na": ", zodat wij u van een advies op maat kunnen voorzien."
+  },
+  "afmeld_link": "https://hypotheken-update.nl/afmelden",
+  "disclaimer": "Wij hebben de Hypotheken Update met veel zorg samengesteld. Wij houden ons echter niet aansprakelijk voor schade die is ontstaan als gevolg van onjuistheid of onvolledigheid van de verstrekte informatie en sluiten iedere aansprakelijkheid daarvoor uit."
+}

@@ -1,0 +1,67 @@
+{
+  "editie": 99,
+  "code": "hyp",
+  "titel": "Hypotheek update 99",
+  "header_src": "https://jeroen-o.github.io/hypotheek-update/assets/header-hypotheken-update@2x.png",
+  "kantoor": {
+    "naam": "Voorbeeld Hypotheekadvies",
+    "adres": "Marktstraat 12",
+    "postcode": "3861 AB",
+    "plaats": "Nijkerk",
+    "telefoon": "033 - 123 45 67",
+    "email": "info@voorbeeldadvies.nl",
+    "website": "https://www.voorbeeldadvies.nl",
+    "logo": "https://jeroen-o.github.io/hypotheek-update/assets/logo-voorbeeld-hypotheekadvies.png",
+    "afm": "12345678",
+    "kvk": "87654321",
+    "kifid": "",
+    "instagram": ""
+  },
+  "intro": {
+    "kop": "Hypotheeknieuws voor jouw situatie",
+    "alineas": [
+      "In deze editie zetten we vier onderwerpen voor je op een rij die vaker spelen dan je zou denken.",
+      "Wil je weten wat dit voor jouw situatie betekent? Plan gerust een gesprek met ons in, we denken graag met je mee."
+    ]
+  },
+  "hoofdartikel": {
+    "kop": "Hypotheek met looptijd van 40 jaar?",
+    "tekst": "De prijzen van woningen blijven maar stijgen. Voor starters wordt het steeds lastiger om de aankoop van een woning gefinancierd te krijgen.",
+    "link": "https://hypotheken-update.nl/?p=3388",
+    "afbeelding": "../104_kie/foto's/img4.jpg"
+  },
+  "teasers": [
+    {
+      "kop": "Te weinig nieuwe woningen. Toch veel aanvragen voor hypotheken",
+      "tekst": "In mei van dit jaar werden maar liefst 48.928 hypotheekaanvragen ingediend via het belangrijkste netwerk dat banken en advieskantoren gebruiken voor hypotheken.",
+      "link": "https://hypotheken-update.nl/?p=3390",
+      "afbeelding": "../112_won/foto's/img4.jpg"
+    },
+    {
+      "kop": "Samen een huis kopen? Wij helpen ook met ‘wat als het misgaat’",
+      "tekst": "Het is waarschijnlijk het laatste waaraan je wilt denken op het moment dat je samen met jouw partner een woning gaat kopen.",
+      "link": "https://hypotheken-update.nl/?p=3392",
+      "afbeelding": "../106_ver/foto's/img3.jpg"
+    },
+    {
+      "kop": "Koop je een appartement? Let goed op de onderhoudsreserves van de VvE",
+      "tekst": "Overweeg je een appartement te kopen? Wees je er dan van bewust dat je dan meestal meebetaalt aan het onderhoud van de gemeenschappelijke ruimtes van het pand.",
+      "link": "https://hypotheken-update.nl/?p=3394",
+      "afbeelding": "../105_won/foto's/img3.jpg"
+    }
+  ],
+  "delen": {
+    "whatsapp": true,
+    "linkedin": true,
+    "facebook": true,
+    "email": true,
+    "instagram": true
+  },
+  "cta": {
+    "voor": "Meer weten over uw persoonlijke situatie?",
+    "linktekst": "Neem dan contact met ons op",
+    "na": ", zodat wij u van een advies op maat kunnen voorzien."
+  },
+  "afmeld_link": "https://hypotheken-update.nl/afmelden",
+  "disclaimer": "Wij hebben de Hypotheken Update met veel zorg samengesteld. Wij houden ons echter niet aansprakelijk voor schade die is ontstaan als gevolg van onjuistheid of onvolledigheid van de verstrekte informatie en sluiten iedere aansprakelijkheid daarvoor uit."
+}

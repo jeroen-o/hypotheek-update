@@ -1,0 +1,67 @@
+{
+  "editie": 90,
+  "code": "ove",
+  "titel": "Hypotheek update 90",
+  "header_src": "https://jeroen-o.github.io/hypotheek-update/assets/header-hypotheken-update@2x.png",
+  "kantoor": {
+    "naam": "Voorbeeld Hypotheekadvies",
+    "adres": "Marktstraat 12",
+    "postcode": "3861 AB",
+    "plaats": "Nijkerk",
+    "telefoon": "033 - 123 45 67",
+    "email": "info@voorbeeldadvies.nl",
+    "website": "https://www.voorbeeldadvies.nl",
+    "logo": "https://jeroen-o.github.io/hypotheek-update/assets/logo-voorbeeld-hypotheekadvies.png",
+    "afm": "12345678",
+    "kvk": "87654321",
+    "kifid": "",
+    "instagram": ""
+  },
+  "intro": {
+    "kop": "Hypotheeknieuws voor jouw situatie",
+    "alineas": [
+      "In deze editie zetten we vier onderwerpen voor je op een rij die vaker spelen dan je zou denken.",
+      "Wil je weten wat dit voor jouw situatie betekent? Plan gerust een gesprek met ons in, we denken graag met je mee."
+    ]
+  },
+  "hoofdartikel": {
+    "kop": "Overdrachtsbelasting. Sta er iets langer bij stil",
+    "tekst": "Wanneer je een woning koopt of grond om een woning op te bouwen, krijg je te maken met overdrachtsbelasting. Het gaat daarbij om forse bedragen.",
+    "link": "https://hypotheken-update.nl/?p=3058",
+    "afbeelding": "../104_kie/foto's/img4.jpg"
+  },
+  "teasers": [
+    {
+      "kop": "Wat als het einde van je hypotheek nadert en er nog een schuld staat?",
+      "tekst": "Wat kan je doen wanneer het einde van de looptijd van je hypotheek nadert en je weet dat er dan nog een schuld blijft staan?",
+      "link": "https://hypotheken-update.nl/?p=3060",
+      "afbeelding": "../102_mee/foto's/img2.jpg"
+    },
+    {
+      "kop": "Doe de test: een woning kopen, verkopen of erven",
+      "tekst": "Bij koop of verkoop van de woning vervult de notaris een belangrijke rol. De notaris legt vast wat tussen koper en verkoper is afgesproken.",
+      "link": "https://hypotheken-update.nl/?p=3062",
+      "afbeelding": "../105_won/foto's/img3.jpg"
+    },
+    {
+      "kop": "Betere garanties over spaargeld",
+      "tekst": "Binnen Europa gelden er bepaalde garanties voor spaarders wanneer een bank failliet gaat. Deze garanties zijn per 1 september 2024 uitgebreid.",
+      "link": "https://hypotheken-update.nl/?p=3064",
+      "afbeelding": "../116_nty/foto's/img1.jpg"
+    }
+  ],
+  "delen": {
+    "whatsapp": true,
+    "linkedin": true,
+    "facebook": true,
+    "email": true,
+    "instagram": true
+  },
+  "cta": {
+    "voor": "Meer weten over uw persoonlijke situatie?",
+    "linktekst": "Neem dan contact met ons op",
+    "na": ", zodat wij u van een advies op maat kunnen voorzien."
+  },
+  "afmeld_link": "https://hypotheken-update.nl/afmelden",
+  "disclaimer": "Wij hebben de Hypotheken Update met veel zorg samengesteld. Wij houden ons echter niet aansprakelijk voor schade die is ontstaan als gevolg van onjuistheid of onvolledigheid van de verstrekte informatie en sluiten iedere aansprakelijkheid daarvoor uit."
+}

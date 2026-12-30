@@ -1,0 +1,67 @@
+{
+  "editie": 66,
+  "code": "len",
+  "titel": "Hypotheek update 66",
+  "header_src": "https://jeroen-o.github.io/hypotheek-update/assets/header-hypotheken-update@2x.png",
+  "kantoor": {
+    "naam": "Voorbeeld Hypotheekadvies",
+    "adres": "Marktstraat 12",
+    "postcode": "3861 AB",
+    "plaats": "Nijkerk",
+    "telefoon": "033 - 123 45 67",
+    "email": "info@voorbeeldadvies.nl",
+    "website": "https://www.voorbeeldadvies.nl",
+    "logo": "https://jeroen-o.github.io/hypotheek-update/assets/logo-voorbeeld-hypotheekadvies.png",
+    "afm": "12345678",
+    "kvk": "87654321",
+    "kifid": "",
+    "instagram": ""
+  },
+  "intro": {
+    "kop": "Hypotheeknieuws voor jouw situatie",
+    "alineas": [
+      "In deze editie zetten we vier onderwerpen voor je op een rij die vaker spelen dan je zou denken.",
+      "Wil je weten wat dit voor jouw situatie betekent? Plan gerust een gesprek met ons in, we denken graag met je mee."
+    ]
+  },
+  "hoofdartikel": {
+    "kop": "Lenen bij werkgever om woning te verduurzamen",
+    "tekst": "Meerdere (grotere) werkgevers hebben besloten om hun werknemers de mogelijkheid te bieden om een lening af te sluiten en daarmee hun woning energiezuiniger te maken.",
+    "link": "https://hypotheken-update.nl/?p=2139",
+    "afbeelding": "../110_mee/foto's/img4.jpg"
+  },
+  "teasers": [
+    {
+      "kop": "Private lease van auto: snelgroeiende markt",
+      "tekst": "Het als particuliere consument leasen van een auto komt steeds vaker voor. In 2021 groeide dit deel van de markt met 7,8 % tot 231.000 auto’s.",
+      "link": "https://hypotheken-update.nl/?p=2141",
+      "afbeelding": "../108_hyp/foto's/img1.jpg"
+    },
+    {
+      "kop": "Wettelijk erfrecht niet ideaal voor samengestelde gezinnen",
+      "tekst": "Meer dan een half miljoen kinderen in Nederland woont in een samengesteld gezin. Dit aantal zal in de komende jaren naar verwachting alleen maar groeien.",
+      "link": "https://hypotheken-update.nl/?p=2143",
+      "afbeelding": "../116_nty/foto's/img2.jpg"
+    },
+    {
+      "kop": "Testament, levenstestament en codicil: wat zijn de verschillen?",
+      "tekst": "Wanneer wij je adviseren kijken wij niet alleen naar de wensen en mogelijkheden die je nu hebt, maar praten wij meestal ook over onderwerpen die (hopelijk) verder in de toekomst liggen.",
+      "link": "https://hypotheken-update.nl/?p=2145",
+      "afbeelding": "../111_hal/foto's/img3.jpg"
+    }
+  ],
+  "delen": {
+    "whatsapp": true,
+    "linkedin": true,
+    "facebook": true,
+    "email": true,
+    "instagram": true
+  },
+  "cta": {
+    "voor": "Meer weten over uw persoonlijke situatie?",
+    "linktekst": "Neem dan contact met ons op",
+    "na": ", zodat wij u van een advies op maat kunnen voorzien."
+  },
+  "afmeld_link": "https://hypotheken-update.nl/afmelden",
+  "disclaimer": "Wij hebben de Hypotheken Update met veel zorg samengesteld. Wij houden ons echter niet aansprakelijk voor schade die is ontstaan als gevolg van onjuistheid of onvolledigheid van de verstrekte informatie en sluiten iedere aansprakelijkheid daarvoor uit."
+}

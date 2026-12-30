@@ -1,0 +1,67 @@
+{
+  "editie": 21,
+  "code": "boe",
+  "titel": "Hypotheek update 21",
+  "header_src": "https://jeroen-o.github.io/hypotheek-update/assets/header-hypotheken-update@2x.png",
+  "kantoor": {
+    "naam": "Voorbeeld Hypotheekadvies",
+    "adres": "Marktstraat 12",
+    "postcode": "3861 AB",
+    "plaats": "Nijkerk",
+    "telefoon": "033 - 123 45 67",
+    "email": "info@voorbeeldadvies.nl",
+    "website": "https://www.voorbeeldadvies.nl",
+    "logo": "https://jeroen-o.github.io/hypotheek-update/assets/logo-voorbeeld-hypotheekadvies.png",
+    "afm": "12345678",
+    "kvk": "87654321",
+    "kifid": "",
+    "instagram": ""
+  },
+  "intro": {
+    "kop": "Hypotheeknieuws voor jouw situatie",
+    "alineas": [
+      "In deze editie zetten we vier onderwerpen voor je op een rij die vaker spelen dan je zou denken.",
+      "Wil je weten wat dit voor jouw situatie betekent? Plan gerust een gesprek met ons in, we denken graag met je mee."
+    ]
+  },
+  "hoofdartikel": {
+    "kop": "Boeterente bij hypotheken: hoe zit dit?",
+    "tekst": "U leent tijdelijk van iemand geld en spreekt af dat u op een bepaald moment de lening zult terugbetalen. U heeft daarna een financiële meevaller waardoor u de lening eerder kunt terugbetalen dan u verwachtte.",
+    "link": "https://hypotheken-update.nl/?p=724",
+    "afbeelding": "../112_won/foto's/img3.jpg"
+  },
+  "teasers": [
+    {
+      "kop": "Recht op ontslag?",
+      "tekst": "Recht op ontslag uit hoofdelijke aansprakelijkheid is een belangrijk onderwerp dat speelt bij partners die samen een woning hebben gekocht en gaan scheiden.",
+      "link": "https://hypotheken-update.nl/?p=731",
+      "afbeelding": "../106_ver/foto's/img4.jpg"
+    },
+    {
+      "kop": "Aflossingsvrije hypotheek verhuist vaak mee",
+      "tekst": "Een aflossingsvrije hypotheek is een lening voor de financiering van de woning waarvoor met de bank is afgesproken dat gedurende de leningsperiode er geen aflossingen op de schuld plaatsvinden.",
+      "link": "https://hypotheken-update.nl/?p=733",
+      "afbeelding": "../106_ver/foto's/img2.jpg"
+    },
+    {
+      "kop": "Pap en mam, kunnen jullie helpen?",
+      "tekst": "Bij de zoektocht naar een woning ondervinden veel jongeren hinder van het tekort aan huur- en koopwoningen. De vraag “pa en ma kunnen jullie misschien helpen?” kan dan gesteld worden.",
+      "link": "https://hypotheken-update.nl/?p=735",
+      "afbeelding": "../116_nty/foto's/img2.jpg"
+    }
+  ],
+  "delen": {
+    "whatsapp": true,
+    "linkedin": true,
+    "facebook": true,
+    "email": true,
+    "instagram": true
+  },
+  "cta": {
+    "voor": "Meer weten over uw persoonlijke situatie?",
+    "linktekst": "Neem dan contact met ons op",
+    "na": ", zodat wij u van een advies op maat kunnen voorzien."
+  },
+  "afmeld_link": "https://hypotheken-update.nl/afmelden",
+  "disclaimer": "Wij hebben de Hypotheken Update met veel zorg samengesteld. Wij houden ons echter niet aansprakelijk voor schade die is ontstaan als gevolg van onjuistheid of onvolledigheid van de verstrekte informatie en sluiten iedere aansprakelijkheid daarvoor uit."
+}

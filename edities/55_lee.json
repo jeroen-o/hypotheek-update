@@ -1,0 +1,67 @@
+{
+  "editie": 55,
+  "code": "lee",
+  "titel": "Hypotheek update 55",
+  "header_src": "https://jeroen-o.github.io/hypotheek-update/assets/header-hypotheken-update@2x.png",
+  "kantoor": {
+    "naam": "Voorbeeld Hypotheekadvies",
+    "adres": "Marktstraat 12",
+    "postcode": "3861 AB",
+    "plaats": "Nijkerk",
+    "telefoon": "033 - 123 45 67",
+    "email": "info@voorbeeldadvies.nl",
+    "website": "https://www.voorbeeldadvies.nl",
+    "logo": "https://jeroen-o.github.io/hypotheek-update/assets/logo-voorbeeld-hypotheekadvies.png",
+    "afm": "12345678",
+    "kvk": "87654321",
+    "kifid": "",
+    "instagram": ""
+  },
+  "intro": {
+    "kop": "Hypotheeknieuws voor jouw situatie",
+    "alineas": [
+      "In deze editie zetten we vier onderwerpen voor je op een rij die vaker spelen dan je zou denken.",
+      "Wil je weten wat dit voor jouw situatie betekent? Plan gerust een gesprek met ons in, we denken graag met je mee."
+    ]
+  },
+  "hoofdartikel": {
+    "kop": "Leenstelsel afschaffen en gevolgen voor hypotheek",
+    "tekst": "De afschaffing van het leenstelsel zal iets zijn waarover het nieuwe kabinet moet beslissen. Het heeft hoe dan ook grote gevolgen voor afgestudeerde jongeren bij het kopen van een woning.",
+    "link": "https://hypotheken-update.nl/?p=1757",
+    "afbeelding": "../108_hyp/foto's/img1.jpg"
+  },
+  "teasers": [
+    {
+      "kop": "Steeds meer mensen kiezen ervoor om aflossing hypotheek uit te stellen",
+      "tekst": "Een hypotheek is niets meer of minder dan een geldlening die op enig moment moet worden terugbetaald. Misschien kom je wel eens de term “aflosvrije hypotheek” tegen.",
+      "link": "https://hypotheken-update.nl/?p=1759",
+      "afbeelding": "../111_hal/foto's/img2.jpg"
+    },
+    {
+      "kop": "Er zijn echt grote verschillen tussen hypotheken",
+      "tekst": "Een hypothecair krediet ga je vaak aan voor een lange periode. Natuurlijk is de rente die je over de lening moet betalen belangrijk.",
+      "link": "https://hypotheken-update.nl/?p=1761",
+      "afbeelding": "../109_hyp/foto's/img1.jpg"
+    },
+    {
+      "kop": "Je mag met een hypotheek niet zomaar je woning gaan verhuren",
+      "tekst": "Er is een klik en er ontstaat een relatie. Een tijdje later besluit je te gaan samenwonen. Die ander heeft ook een woning.",
+      "link": "https://hypotheken-update.nl/?p=1763",
+      "afbeelding": "../106_ver/foto's/img1.jpg"
+    }
+  ],
+  "delen": {
+    "whatsapp": true,
+    "linkedin": true,
+    "facebook": true,
+    "email": true,
+    "instagram": true
+  },
+  "cta": {
+    "voor": "Meer weten over uw persoonlijke situatie?",
+    "linktekst": "Neem dan contact met ons op",
+    "na": ", zodat wij u van een advies op maat kunnen voorzien."
+  },
+  "afmeld_link": "https://hypotheken-update.nl/afmelden",
+  "disclaimer": "Wij hebben de Hypotheken Update met veel zorg samengesteld. Wij houden ons echter niet aansprakelijk voor schade die is ontstaan als gevolg van onjuistheid of onvolledigheid van de verstrekte informatie en sluiten iedere aansprakelijkheid daarvoor uit."
+}

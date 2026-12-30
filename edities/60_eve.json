@@ -1,0 +1,67 @@
+{
+  "editie": 60,
+  "code": "eve",
+  "titel": "Hypotheek update 60",
+  "header_src": "https://jeroen-o.github.io/hypotheek-update/assets/header-hypotheken-update@2x.png",
+  "kantoor": {
+    "naam": "Voorbeeld Hypotheekadvies",
+    "adres": "Marktstraat 12",
+    "postcode": "3861 AB",
+    "plaats": "Nijkerk",
+    "telefoon": "033 - 123 45 67",
+    "email": "info@voorbeeldadvies.nl",
+    "website": "https://www.voorbeeldadvies.nl",
+    "logo": "https://jeroen-o.github.io/hypotheek-update/assets/logo-voorbeeld-hypotheekadvies.png",
+    "afm": "12345678",
+    "kvk": "87654321",
+    "kifid": "",
+    "instagram": ""
+  },
+  "intro": {
+    "kop": "Hypotheeknieuws voor jouw situatie",
+    "alineas": [
+      "In deze editie zetten we vier onderwerpen voor je op een rij die vaker spelen dan je zou denken.",
+      "Wil je weten wat dit voor jouw situatie betekent? Plan gerust een gesprek met ons in, we denken graag met je mee."
+    ]
+  },
+  "hoofdartikel": {
+    "kop": "Even controleren: andere WOZ-waarde, andere rente hypotheek?",
+    "tekst": "De Wet Waardering onroerende zaken, WOZ, stelt één keer per jaar de waarde van onroerende zaken vast. Deze vastgestelde waarde wordt vervolgens gebruikt als grondslag voor andere belastingen en heffingen.",
+    "link": "https://hypotheken-update.nl/?p=1921",
+    "afbeelding": "../111_hal/foto's/img4.jpg"
+  },
+  "teasers": [
+    {
+      "kop": "Wij helpen bij de financiering van het energiezuinig maken van jouw woning",
+      "tekst": "Iedereen heeft te maken met sterk gestegen kosten van energie voor de verwarming van de woning. Zelfs nu de winter nog “zacht” was, worden veel bewoners geconfronteerd met veel hogere kosten.",
+      "link": "https://hypotheken-update.nl/?p=1923",
+      "afbeelding": "../110_mee/foto's/img4.jpg"
+    },
+    {
+      "kop": "Het is tijd om naar jouw hypotheek te kijken",
+      "tekst": "Op hypotheekgebied vinden momenteel veel veranderingen plaats.",
+      "link": "https://hypotheken-update.nl/?p=1925",
+      "afbeelding": "../108_hyp/foto's/img3.jpg"
+    },
+    {
+      "kop": "De overheid heeft een handige app die je helpt  jouw identiteitsgegevens te beschermen",
+      "tekst": "Vaak krijg je (misschien ook wel op ons kantoor) de vraag om je te identificeren. Maar hoe doe je dit veilig?",
+      "link": "https://hypotheken-update.nl/?p=1927",
+      "afbeelding": "../114_kpi/foto's/img4.jpg"
+    }
+  ],
+  "delen": {
+    "whatsapp": true,
+    "linkedin": true,
+    "facebook": true,
+    "email": true,
+    "instagram": true
+  },
+  "cta": {
+    "voor": "Meer weten over uw persoonlijke situatie?",
+    "linktekst": "Neem dan contact met ons op",
+    "na": ", zodat wij u van een advies op maat kunnen voorzien."
+  },
+  "afmeld_link": "https://hypotheken-update.nl/afmelden",
+  "disclaimer": "Wij hebben de Hypotheken Update met veel zorg samengesteld. Wij houden ons echter niet aansprakelijk voor schade die is ontstaan als gevolg van onjuistheid of onvolledigheid van de verstrekte informatie en sluiten iedere aansprakelijkheid daarvoor uit."
+}

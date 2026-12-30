@@ -1,0 +1,67 @@
+{
+  "editie": 89,
+  "code": "mis",
+  "titel": "Hypotheek update 89",
+  "header_src": "https://jeroen-o.github.io/hypotheek-update/assets/header-hypotheken-update@2x.png",
+  "kantoor": {
+    "naam": "Voorbeeld Hypotheekadvies",
+    "adres": "Marktstraat 12",
+    "postcode": "3861 AB",
+    "plaats": "Nijkerk",
+    "telefoon": "033 - 123 45 67",
+    "email": "info@voorbeeldadvies.nl",
+    "website": "https://www.voorbeeldadvies.nl",
+    "logo": "https://jeroen-o.github.io/hypotheek-update/assets/logo-voorbeeld-hypotheekadvies.png",
+    "afm": "12345678",
+    "kvk": "87654321",
+    "kifid": "",
+    "instagram": ""
+  },
+  "intro": {
+    "kop": "Hypotheeknieuws voor jouw situatie",
+    "alineas": [
+      "In deze editie zetten we vier onderwerpen voor je op een rij die vaker spelen dan je zou denken.",
+      "Wil je weten wat dit voor jouw situatie betekent? Plan gerust een gesprek met ons in, we denken graag met je mee."
+    ]
+  },
+  "hoofdartikel": {
+    "kop": "Misverstanden rondom hypotheekrenteaftrek",
+    "tekst": "Wanneer je een hoog inkomen hebt, betaal je – deels – een hogere inkomstenbelasting. Tot een inkomen van €75.518 betaal je in 2024 36,97% belasting.",
+    "link": "https://hypotheken-update.nl/?p=3019",
+    "afbeelding": "../104_kie/foto's/img3.jpg"
+  },
+  "teasers": [
+    {
+      "kop": "Stiekem woning verhuren? Niet doen!",
+      "tekst": "Er is een groot tekort aan woonruimte. Dat geldt voor woningen die te koop zijn maar net zo goed voor huurwoningen.",
+      "link": "https://hypotheken-update.nl/?p=3021",
+      "afbeelding": "../103_aan/foto's/img1.jpg"
+    },
+    {
+      "kop": "Woning verbouwen? Overweeg BouwGarant",
+      "tekst": "Wanneer je overweegt een woning te gaan bouwen of verbouwen ga je een periode tegemoet waarin er veel gaat gebeuren.",
+      "link": "https://hypotheken-update.nl/?p=3023",
+      "afbeelding": "../110_mee/foto's/img1.jpg"
+    },
+    {
+      "kop": "Aantal huurwoningen neemt in snel tempo af",
+      "tekst": "Het woningaanbod in de vrije huursector daalt flink. Het exacte aantal woningen dat te huur staat is niet centraal geregistreerd.",
+      "link": "https://hypotheken-update.nl/?p=3025",
+      "afbeelding": "../102_mee/foto's/img1.jpg"
+    }
+  ],
+  "delen": {
+    "whatsapp": true,
+    "linkedin": true,
+    "facebook": true,
+    "email": true,
+    "instagram": true
+  },
+  "cta": {
+    "voor": "Meer weten over uw persoonlijke situatie?",
+    "linktekst": "Neem dan contact met ons op",
+    "na": ", zodat wij u van een advies op maat kunnen voorzien."
+  },
+  "afmeld_link": "https://hypotheken-update.nl/afmelden",
+  "disclaimer": "Wij hebben de Hypotheken Update met veel zorg samengesteld. Wij houden ons echter niet aansprakelijk voor schade die is ontstaan als gevolg van onjuistheid of onvolledigheid van de verstrekte informatie en sluiten iedere aansprakelijkheid daarvoor uit."
+}

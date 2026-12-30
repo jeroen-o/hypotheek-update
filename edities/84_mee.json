@@ -1,0 +1,67 @@
+{
+  "editie": 84,
+  "code": "mee",
+  "titel": "Hypotheek update 84",
+  "header_src": "https://jeroen-o.github.io/hypotheek-update/assets/header-hypotheken-update@2x.png",
+  "kantoor": {
+    "naam": "Voorbeeld Hypotheekadvies",
+    "adres": "Marktstraat 12",
+    "postcode": "3861 AB",
+    "plaats": "Nijkerk",
+    "telefoon": "033 - 123 45 67",
+    "email": "info@voorbeeldadvies.nl",
+    "website": "https://www.voorbeeldadvies.nl",
+    "logo": "https://jeroen-o.github.io/hypotheek-update/assets/logo-voorbeeld-hypotheekadvies.png",
+    "afm": "12345678",
+    "kvk": "87654321",
+    "kifid": "",
+    "instagram": ""
+  },
+  "intro": {
+    "kop": "Hypotheeknieuws voor jouw situatie",
+    "alineas": [
+      "In deze editie zetten we vier onderwerpen voor je op een rij die vaker spelen dan je zou denken.",
+      "Wil je weten wat dit voor jouw situatie betekent? Plan gerust een gesprek met ons in, we denken graag met je mee."
+    ]
+  },
+  "hoofdartikel": {
+    "kop": "Meenemen van hypotheek naar volgende woning: bron van misverstanden",
+    "tekst": "Veel banken hebben in het verleden in hun hypotheekvoorwaarden een “meeneemregeling” opgenomen. Dit recht kan voor jou vele jarenlang een belangrijk financieel voordeel opleveren.",
+    "link": "https://hypotheken-update.nl/?p=2818",
+    "afbeelding": "../110_mee/foto's/img2.jpg"
+  },
+  "teasers": [
+    {
+      "kop": "Hoe lang heb jij nog recht op hypotheekrenteaftrek",
+      "tekst": "Sinds 2001 mag de rente op een hypotheek die voor de eigen woning is aangegaan, maximaal 30 jaar lang in mindering worden gebracht op de inkomstenbelasting.",
+      "link": "https://hypotheken-update.nl/?p=2820",
+      "afbeelding": "../104_kie/foto's/img3.jpg"
+    },
+    {
+      "kop": "Sterke stijging WOZ-Waarde",
+      "tekst": "Elke eigenaar of huurder van een onroerende zaak krijgt elk jaar een WOZ-beschikking. In deze beschikking stelt de gemeente de waarde van de betreffende woning of gebouw vast.",
+      "link": "https://hypotheken-update.nl/?p=2822",
+      "afbeelding": "../102_mee/foto's/img1.jpg"
+    },
+    {
+      "kop": "Einde aan tijdelijke huurcontracten",
+      "tekst": "Naar verwachting worden op 1 juli 2024 tijdelijke huurcontracten afgeschaft. Dit geeft huurders, zeker in deze periode van grote schaarste aan woonruimte, meer zekerheid.",
+      "link": "https://hypotheken-update.nl/?p=2824",
+      "afbeelding": "../107_afl/foto's/img3.jpg"
+    }
+  ],
+  "delen": {
+    "whatsapp": true,
+    "linkedin": true,
+    "facebook": true,
+    "email": true,
+    "instagram": true
+  },
+  "cta": {
+    "voor": "Meer weten over uw persoonlijke situatie?",
+    "linktekst": "Neem dan contact met ons op",
+    "na": ", zodat wij u van een advies op maat kunnen voorzien."
+  },
+  "afmeld_link": "https://hypotheken-update.nl/afmelden",
+  "disclaimer": "Wij hebben de Hypotheken Update met veel zorg samengesteld. Wij houden ons echter niet aansprakelijk voor schade die is ontstaan als gevolg van onjuistheid of onvolledigheid van de verstrekte informatie en sluiten iedere aansprakelijkheid daarvoor uit."
+}

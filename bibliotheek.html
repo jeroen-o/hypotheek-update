@@ -504,7 +504,9 @@ details[open] summary { margin-bottom: 10px; }
     var cat = $("archiefCat").value;
     return archief.filter(function (a) {
       if (cat && a.categorie !== cat) { return false; }
-      return !q || a.kop.toLowerCase().indexOf(q) !== -1;
+      if (!q) { return true; }
+      var hooi = (a.kop + " " + (a.lead || "") + " " + (a.trefwoorden || []).join(" ")).toLowerCase();
+      return hooi.indexOf(q) !== -1;
     });
   }
 
