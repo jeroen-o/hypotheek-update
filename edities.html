@@ -107,6 +107,8 @@ nav a:hover { color: #fff; }
     return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
 
+  function escAttr(v) { return esc(v).replace(/"/g, "&quot;"); }
+
   function nlDatum(iso) {
     var m = ["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"];
     var d = String(iso || "").split("-");
