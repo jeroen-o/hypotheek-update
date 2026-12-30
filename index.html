@@ -579,7 +579,7 @@ In deze nieuwsbrief zetten we drie onderwerpen voor je op een rij. Wil je weten 
     if (aan.whatsapp) { cellen += deelKnop("whatsapp", "https://wa.me/?text=" + kplus, "WhatsApp"); }
     if (aan.linkedin) { cellen += deelKnop("linkedin", "https://www.linkedin.com/sharing/share-offsite/?url=" + u, "LinkedIn"); }
     if (aan.facebook) { cellen += deelKnop("facebook", "https://www.facebook.com/sharer/sharer.php?u=" + u, "Facebook"); }
-    if (aan.instagram && k.instagram) { cellen += deelKnop("instagram", escAttr(k.instagram), "Instagram"); }
+    if (aan.instagram) { cellen += deelKnop("instagram", escAttr(k.instagram || "https://www.instagram.com/"), "Instagram"); }
     if (aan.email) { cellen += deelKnop("email", "mailto:?subject=" + kEnc + "&amp;body=" + u, "E-mail"); }
 
     if (!cellen) { return ""; }
@@ -711,6 +711,8 @@ In deze nieuwsbrief zetten we drie onderwerpen voor je op een rij. Wil je weten 
         if (mc) { kopie.absAfbeelding = absUrl(t.afbeelding, d); }
         return teaserHtml(kopie, prev, mc, i + 1, d, pal);
       }).join("\n"),
+      '',
+      '    <tr><td style="height:26px; line-height:26px; font-size:0;">&nbsp;</td></tr>',
       '',
       '    <tr><td class="pad"' + (mc ? ' mc:edit="afsluiting"' : '') + ' style="padding:24px 30px 6px 30px; border-top:1px solid ' + pal.lijn + ';">',
       '      <p style="margin:0;">' + esc(d.cta.voor) + ' <a href="mailto:' + escAttr(d.kantoor.email) + '" style="color:' + pal.link + ';">' + esc(d.cta.linktekst) + '</a>' + esc(d.cta.na) + '</p>',

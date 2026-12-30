@@ -165,8 +165,8 @@ def deel_regel(artikel, data, pal) -> str:
         cellen += deel_knop("linkedin", f"https://www.linkedin.com/sharing/share-offsite/?url={u}", "LinkedIn")
     if aan.get("facebook"):
         cellen += deel_knop("facebook", f"https://www.facebook.com/sharer/sharer.php?u={u}", "Facebook")
-    if aan.get("instagram") and k.get("instagram"):
-        cellen += deel_knop("instagram", attr(k["instagram"]), "Instagram")
+    if aan.get("instagram"):
+        cellen += deel_knop("instagram", attr(k.get("instagram") or "https://www.instagram.com/"), "Instagram")
     if aan.get("email"):
         cellen += deel_knop("email", f"mailto:?subject={kenc}&amp;body={u}", "E-mail")
 
@@ -316,6 +316,8 @@ def body(data, mc) -> str:
 
 {teasers}
 
+    <tr><td style="height:26px; line-height:26px; font-size:0;">&nbsp;</td></tr>
+
     <tr><td class="pad"{bewerk('afsluiting')} style="padding:24px 30px 6px 30px; border-top:1px solid {pal['lijn']};">
       <p style="margin:0;">{esc(cta.get('voor'))} <a href="mailto:{attr(k.get('email'))}" style="color:{pal['link']};">{esc(cta.get('linktekst'))}</a>{esc(cta.get('na'))}</p>
     </td></tr>
@@ -452,7 +454,7 @@ def main():
     ap.add_argument("--mailchimp", action="store_true", help="bouw ook de Mailchimp-template")
     args = ap.parse_args()
 
-    bestanden = sorted(EDITIES_DIR.glob("*.json")) if args.all else ([Path(args.bestand)] if args.bestand else [])
+    bestanden = sorted(p for p in EDITIES_DIR.glob("*.json") if p.name != "overzicht.json") if args.all else ([Path(args.bestand)] if args.bestand else [])
     if not bestanden:
         ap.print_help()
         sys.exit(1)

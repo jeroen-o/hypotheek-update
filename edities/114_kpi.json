@@ -56,7 +56,7 @@
     "linkedin": true,
     "facebook": true,
     "email": true,
-    "instagram": false
+    "instagram": true
   },
   "cta": {
     "voor": "Meer weten over uw persoonlijke situatie?",
