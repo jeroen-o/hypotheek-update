@@ -253,7 +253,11 @@ def teaser_html(t, data, mc, nr, pal) -> str:
           <td class="stack" valign="top">
             <p style="margin:0 0 10px 0; font-family:Arial,Helvetica,sans-serif; font-size:20px; line-height:26px; color:#333333;"><strong>{esc(t.get('kop'))}</strong></p>
             <p style="margin:0 0 8px 0;">{esc(t.get('tekst'))}</p>
-            <p style="margin:0;"><a href="{attr(t.get('link'))}" style="color:{pal['link']};"><strong>Lees verder &gt;&gt;</strong></a></p>
+            <table cellpadding="0" cellspacing="0" border="0" style="margin:2px 0 0 0;">
+              <tr><td align="center" style="border:1px solid {pal['kop']}; border-radius:3px; padding:8px 18px;">
+                <a href="{attr(t.get('link'))}" style="font-family:Arial,Helvetica,sans-serif; font-size:13.5px; font-weight:bold; color:{pal['kop']}; display:inline-block; line-height:1.3; white-space:nowrap;">Lees verder</a>
+              </td></tr>
+            </table>
             {deel_regel(t, data, pal)}
           </td>
         </tr>
