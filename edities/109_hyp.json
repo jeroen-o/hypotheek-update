@@ -1,0 +1,67 @@
+{
+  "editie": 109,
+  "code": "hyp",
+  "titel": "Hypotheek update 109",
+  "header_src": "https://jeroen-o.github.io/hypotheek-update/assets/header-hypotheken-update@2x.png",
+  "kantoor": {
+    "naam": "Voorbeeld Hypotheekadvies",
+    "adres": "Marktstraat 12",
+    "postcode": "3861 AB",
+    "plaats": "Nijkerk",
+    "telefoon": "033 - 123 45 67",
+    "email": "info@voorbeeldadvies.nl",
+    "website": "https://www.voorbeeldadvies.nl",
+    "logo": "https://jeroen-o.github.io/hypotheek-update/assets/logo-voorbeeld-hypotheekadvies.png",
+    "afm": "12345678",
+    "kvk": "87654321",
+    "kifid": "",
+    "instagram": ""
+  },
+  "intro": {
+    "kop": "Hypotheeknieuws voor jouw situatie",
+    "alineas": [
+      "In deze editie zetten we vier onderwerpen voor je op een rij die vaker spelen dan je zou denken.",
+      "Wil je weten wat dit voor jouw situatie betekent? Plan gerust een gesprek met ons in, we denken graag met je mee."
+    ]
+  },
+  "hoofdartikel": {
+    "kop": "Hypotheekrenteaftrek: wat verandert er in 2031 voor jou?",
+    "tekst": "In 2031 loopt voor veel huishoudens een belangrijke termijn af: de maximale periode van 30 jaar hypotheekrenteaftrek.",
+    "link": "https://hypotheken-update.nl/?p=3714",
+    "afbeelding": "foto's/img1.jpg"
+  },
+  "teasers": [
+    {
+      "kop": "Co-wonen: samen wonen, samen delen… maar ook samen regelen",
+      "tekst": "Co-wonen. Wanneer je je oriënteert op woonruimte zul je die term steeds vaker tegenkomen. Wat is co-wonen eigenlijk?",
+      "link": "https://hypotheken-update.nl/?p=3716",
+      "afbeelding": "foto's/img2.jpg"
+    },
+    {
+      "kop": "Jouw droomwoning steeds verder weg? Dit moet je weten over de stijgende hypotheekrente",
+      "tekst": "De oorlog in het Midden-Oosten heeft wereldwijd grote gevolgen voor de economie. Heftige beursbewegingen en angst voor inflatie raken ook de rente.",
+      "link": "https://hypotheken-update.nl/?p=3718",
+      "afbeelding": "foto's/img3.jpg"
+    },
+    {
+      "kop": "Weet jij wat er onder je huis zit? Sinds 1 april staat het in je taxatierapport",
+      "tekst": "Sinds 1 april 2026 is het funderingsrisico standaard onderdeel van elke woningtaxatie. Taxateurs zijn verplicht de kans op schade te beoordelen.",
+      "link": "https://hypotheken-update.nl/?p=3720",
+      "afbeelding": "foto's/img4.jpg"
+    }
+  ],
+  "delen": {
+    "whatsapp": true,
+    "linkedin": true,
+    "facebook": true,
+    "email": true,
+    "instagram": false
+  },
+  "cta": {
+    "voor": "Meer weten over uw persoonlijke situatie?",
+    "linktekst": "Neem dan contact met ons op",
+    "na": ", zodat wij u van een advies op maat kunnen voorzien."
+  },
+  "afmeld_link": "https://hypotheken-update.nl/afmelden",
+  "disclaimer": "Wij hebben de Hypotheken Update met veel zorg samengesteld. Wij houden ons echter niet aansprakelijk voor schade die is ontstaan als gevolg van onjuistheid of onvolledigheid van de verstrekte informatie en sluiten iedere aansprakelijkheid daarvoor uit."
+}

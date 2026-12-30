@@ -61,9 +61,14 @@ nav a:hover { color: #fff; }
   font-family: var(--display); font-size: 12px; font-weight: 700; letter-spacing: .07em; padding: 5px 10px; }
 
 .editie .inhoud { padding: 16px; display: flex; flex-direction: column; gap: 10px; flex: 1 1 auto; }
-.editie h2 { font-family: var(--display); font-size: 17px; line-height: 1.3; margin: 0; text-wrap: balance; }
+.editie .datum { font-family: var(--display); font-size: 12px; font-weight: 700; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--ink-soft); margin: 0; }
+.mini .geen { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--ink-soft); font-size: 13px; }
 .editie ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 3px; flex: 1 1 auto; }
 .editie li { font-size: 14px; color: var(--ink-soft); }
+.editie li a { color: var(--ink); text-decoration: none; }
+.editie li a:hover { text-decoration: underline; }
 .editie .knoppen { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 4px; }
 .editie a.knop { font-family: var(--display); font-size: 13px; font-weight: 600; text-decoration: none;
   border: 1px solid var(--navy); background: var(--navy); color: #fff; padding: 7px 13px; border-radius: 3px; }
@@ -74,7 +79,7 @@ nav a:hover { color: #fff; }
 <header class="kop">
   <div class="kop-binnen">
     <h1>Hypotheken<b>.Update</b> — voorbeeldedities</h1>
-    <p>Vier edities, opnieuw opgemaakt in de nieuwe huisstijl</p>
+    <p>Alle edities, opnieuw opgemaakt in de nieuwe huisstijl</p>
     <nav>
       <a href="site/">Home</a>
       <a href="./">Nieuwsbrief</a>
@@ -88,7 +93,7 @@ nav a:hover { color: #fff; }
 </header>
 
 <div class="blad">
-  <p class="inleiding">De edities 114 tot en met 117 zoals ze eruitzien in de nieuwe opmaak: effen diepblauwe header, kantoorbalk met logo en contactgegevens, deelknoppen onder elk artikel en kleuren die meebewegen met het kantoorlogo. Elke kaart toont een levende miniatuur; klik op “Open editie” voor de volledige pagina.</p>
+  <p class="inleiding">De edities zoals ze eruitzien in de nieuwe opmaak: effen diepblauwe header, kantoorbalk met logo en contactgegevens, deelknoppen onder elk artikel en kleuren die meebewegen met het kantoorlogo. Elke kaart toont een levende miniatuur; klik op “Open editie” voor de volledige pagina.</p>
   <div class="raster" id="raster"></div>
 </div>
 
@@ -96,46 +101,49 @@ nav a:hover { color: #fff; }
 (function () {
   "use strict";
 
-  var EDITIES = [
-    { nr: 117, code: "fun", intro: "Januari 2027: vier dingen die je dit jaar kunt regelen",
-      koppen: ["Kwaliteit van de fundering wordt steeds belangrijker",
-               "Regeling einde relatie krijgt te weinig aandacht",
-               "Verduurzamen meefinancieren bij een slecht energielabel",
-               "Denk twee keer na over het gebruik van je overwaarde"] },
-    { nr: 116, code: "nty", intro: "Klaar voor 2027? Dit verandert er voor jou op hypotheekgebied",
-      koppen: ["Je hypotheek is geregeld, maar niet voor altijd",
-               "Je kind helpen met een schenking voor een huis",
-               "Huis kopen rond de jaarwisseling? Let op de NHG-grens",
-               "Weet jij wat je straks aan pensioen krijgt?"] },
-    { nr: 115, code: "mvr", intro: "Hypotheeknieuws voor jou: financieel vooruitkijken loont",
-      koppen: ["Wanneer verandert de rente van jouw hypotheek?",
-               "Klopt de hypotheekakte bij de notaris niet?",
-               "Goed advies is belangrijk bij het vrijmaken van overwaarde",
-               "Inkomen na pensionering wordt belangrijker"] },
-    { nr: 114, code: "kpi", intro: "Een financiële blik op jouw woonplannen",
-      koppen: ["Huis overnemen voor of na 31 december?",
-               "Woning kopen of verkopen: fundering wordt belangrijker",
-               "Wat verstaat de bank onder inkomen?",
-               "Zenuwachtig door de rente? Praat met ons"] }
-  ];
+  var EDITIES = [];
 
   function esc(v) {
     return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
 
-  document.getElementById("raster").innerHTML = EDITIES.map(function (e) {
-    var map = "dist/hypnwkr/" + e.nr + "_" + e.code + "/";
-    return '<article class="editie">' +
-      '<div class="mini"><span class="nr">Editie ' + e.nr + "</span>" +
-      '<iframe src="' + map + 'index.html" title="Voorbeeld van editie ' + e.nr + '" loading="lazy" scrolling="no" tabindex="-1"></iframe>' +
-      '<span class="sluier"></span></div>' +
-      '<div class="inhoud">' +
-      "<h2>" + esc(e.intro) + "</h2>" +
-      "<ul>" + e.koppen.map(function (k) { return "<li>" + esc(k) + "</li>"; }).join("") + "</ul>" +
-      '<div class="knoppen">' +
-      '<a class="knop" href="' + map + 'index.html" target="_blank" rel="noopener">Open editie</a>' +
-      '<a class="knop licht" href="' + map + 'mailchimp.html" target="_blank" rel="noopener">Mailchimp-versie</a>' +
-      "</div></div></article>";
-  }).join("");
+  function nlDatum(iso) {
+    var m = ["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"];
+    var d = String(iso || "").split("-");
+    return d.length === 3 ? Number(d[2]) + " " + m[Number(d[1]) - 1] + " " + d[0] : "";
+  }
+
+  function teken() {
+    document.getElementById("raster").innerHTML = EDITIES.map(function (e) {
+      var map = "dist/hypnwkr/" + e.editie + "_" + e.code + "/";
+      var koppen = (e.artikelen || []).map(function (a) {
+        return '<li><a href="' + escAttr(a.link) + '" target="_blank" rel="noopener">' + esc(a.kop) + "</a></li>";
+      }).join("");
+      var mini = e.herbouwd
+        ? '<iframe src="' + map + 'index.html" title="Voorbeeld van editie ' + e.editie +
+          '" loading="lazy" scrolling="no" tabindex="-1"></iframe><span class="sluier"></span>'
+        : '<span class="geen">Niet herbouwd</span>';
+      var knoppen = e.herbouwd
+        ? '<a class="knop" href="' + map + 'index.html" target="_blank" rel="noopener">Open editie</a>' +
+          '<a class="knop licht" href="' + map + 'mailchimp.html" target="_blank" rel="noopener">Mailchimp</a>'
+        : "";
+      return '<article class="editie">' +
+        '<div class="mini"><span class="nr">Editie ' + e.editie + "</span>" + mini + "</div>" +
+        '<div class="inhoud">' +
+        '<p class="datum">' + esc(nlDatum(e.datum)) + "</p>" +
+        "<ul>" + koppen + "</ul>" +
+        '<div class="knoppen">' + knoppen + "</div>" +
+        "</div></article>";
+    }).join("");
+  }
+
+  fetch("edities/overzicht.json").then(function (r) { return r.json(); }).then(function (d) {
+    EDITIES = d;
+    teken();
+  }).catch(function () {
+    document.getElementById("raster").innerHTML =
+      '<p style="color:var(--ink-soft)">Het overzicht kon niet geladen worden.</p>';
+  });
+
 })();
 </script>

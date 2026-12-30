@@ -1,0 +1,67 @@
+{
+  "editie": 106,
+  "code": "ver",
+  "titel": "Hypotheek update 106",
+  "header_src": "https://jeroen-o.github.io/hypotheek-update/assets/header-hypotheken-update@2x.png",
+  "kantoor": {
+    "naam": "Voorbeeld Hypotheekadvies",
+    "adres": "Marktstraat 12",
+    "postcode": "3861 AB",
+    "plaats": "Nijkerk",
+    "telefoon": "033 - 123 45 67",
+    "email": "info@voorbeeldadvies.nl",
+    "website": "https://www.voorbeeldadvies.nl",
+    "logo": "https://jeroen-o.github.io/hypotheek-update/assets/logo-voorbeeld-hypotheekadvies.png",
+    "afm": "12345678",
+    "kvk": "87654321",
+    "kifid": "",
+    "instagram": ""
+  },
+  "intro": {
+    "kop": "Hypotheeknieuws voor jouw situatie",
+    "alineas": [
+      "In deze editie zetten we vier onderwerpen voor je op een rij die vaker spelen dan je zou denken.",
+      "Wil je weten wat dit voor jouw situatie betekent? Plan gerust een gesprek met ons in, we denken graag met je mee."
+    ]
+  },
+  "hoofdartikel": {
+    "kop": "Verkopers van woningen hebben ook hun voorkeuren",
+    "tekst": "Wanneer je op zoek bent naar een woning zal je voorkeuren hebben. Maar ook verkopers hebben hun voorkeuren.",
+    "link": "https://hypotheken-update.nl/?p=3622",
+    "afbeelding": "foto's/img1.jpg"
+  },
+  "teasers": [
+    {
+      "kop": "Heb jij een hypotheek die (deels) aflosvrij is? Let dan op!",
+      "tekst": "Ongeveer de helft van de hypotheken in Nederland bestaat deels uit een aflosvrij gedeelte. Bezit je er ook een, let dan de komende tijd goed op.",
+      "link": "https://hypotheken-update.nl/?p=3624",
+      "afbeelding": "foto's/img2.jpg"
+    },
+    {
+      "kop": "Relatie beëindigd? Financiële keuzes rond de woning vragen om goed advies",
+      "tekst": "Bij het einde van een relatie komen emoties en praktische vragen samen. Beslissingen over de woning en de hypotheek spelen daarbij een grote rol.",
+      "link": "https://hypotheken-update.nl/?p=3626",
+      "afbeelding": "foto's/img3.jpg"
+    },
+    {
+      "kop": "Samen een hypotheek: denk ook na over morgen",
+      "tekst": "Wanneer je samen met je partner een woning koopt, is het goed vooruit te kijken. Een gezamenlijke hypotheek brengt ook gedeelde verplichtingen mee.",
+      "link": "https://hypotheken-update.nl/?p=3628",
+      "afbeelding": "foto's/img4.jpg"
+    }
+  ],
+  "delen": {
+    "whatsapp": true,
+    "linkedin": true,
+    "facebook": true,
+    "email": true,
+    "instagram": false
+  },
+  "cta": {
+    "voor": "Meer weten over uw persoonlijke situatie?",
+    "linktekst": "Neem dan contact met ons op",
+    "na": ", zodat wij u van een advies op maat kunnen voorzien."
+  },
+  "afmeld_link": "https://hypotheken-update.nl/afmelden",
+  "disclaimer": "Wij hebben de Hypotheken Update met veel zorg samengesteld. Wij houden ons echter niet aansprakelijk voor schade die is ontstaan als gevolg van onjuistheid of onvolledigheid van de verstrekte informatie en sluiten iedere aansprakelijkheid daarvoor uit."
+}

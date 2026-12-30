@@ -1,0 +1,67 @@
+{
+  "editie": 111,
+  "code": "hal",
+  "titel": "Hypotheek update 111",
+  "header_src": "https://jeroen-o.github.io/hypotheek-update/assets/header-hypotheken-update@2x.png",
+  "kantoor": {
+    "naam": "Voorbeeld Hypotheekadvies",
+    "adres": "Marktstraat 12",
+    "postcode": "3861 AB",
+    "plaats": "Nijkerk",
+    "telefoon": "033 - 123 45 67",
+    "email": "info@voorbeeldadvies.nl",
+    "website": "https://www.voorbeeldadvies.nl",
+    "logo": "https://jeroen-o.github.io/hypotheek-update/assets/logo-voorbeeld-hypotheekadvies.png",
+    "afm": "12345678",
+    "kvk": "87654321",
+    "kifid": "",
+    "instagram": ""
+  },
+  "intro": {
+    "kop": "Hypotheeknieuws voor jouw situatie",
+    "alineas": [
+      "In deze editie zetten we vier onderwerpen voor je op een rij die vaker spelen dan je zou denken.",
+      "Wil je weten wat dit voor jouw situatie betekent? Plan gerust een gesprek met ons in, we denken graag met je mee."
+    ]
+  },
+  "hoofdartikel": {
+    "kop": "Een halve foto geeft niet het hele beeld",
+    "tekst": "In je leven krijg je te maken met allerlei veranderingen. Sommige gebeurtenissen overkomen je, voor andere kies je bewust.",
+    "link": "https://hypotheken-update.nl/?p=3777",
+    "afbeelding": "foto's/img1.jpg"
+  },
+  "teasers": [
+    {
+      "kop": "Extra aflossen op je hypotheek: verstandig of niet?",
+      "tekst": "Veel huiseigenaren lossen iedere maand een deel van hun hypotheek af. Het doel is duidelijk: aan het einde van de looptijd is de lening afgelost.",
+      "link": "https://hypotheken-update.nl/?p=3779",
+      "afbeelding": "foto's/img2.jpg"
+    },
+    {
+      "kop": "Een eigen woning met hulp van je ouders",
+      "tekst": "Voor veel starters is het kopen van een woning een grote uitdaging. De vraag naar woningen is nog altijd groter dan het aanbod.",
+      "link": "https://hypotheken-update.nl/?p=3781",
+      "afbeelding": "foto's/img3.jpg"
+    },
+    {
+      "kop": "Veranderende woningmarkt vraagt om nieuwe afwegingen",
+      "tekst": "Uit recente cijfers blijkt dat het aantal woningtransacties nog altijd hoger ligt dan een jaar geleden. Ook het aanbod van woningen neemt toe.",
+      "link": "https://hypotheken-update.nl/?p=3783",
+      "afbeelding": "foto's/img4.jpg"
+    }
+  ],
+  "delen": {
+    "whatsapp": true,
+    "linkedin": true,
+    "facebook": true,
+    "email": true,
+    "instagram": false
+  },
+  "cta": {
+    "voor": "Meer weten over uw persoonlijke situatie?",
+    "linktekst": "Neem dan contact met ons op",
+    "na": ", zodat wij u van een advies op maat kunnen voorzien."
+  },
+  "afmeld_link": "https://hypotheken-update.nl/afmelden",
+  "disclaimer": "Wij hebben de Hypotheken Update met veel zorg samengesteld. Wij houden ons echter niet aansprakelijk voor schade die is ontstaan als gevolg van onjuistheid of onvolledigheid van de verstrekte informatie en sluiten iedere aansprakelijkheid daarvoor uit."
+}
