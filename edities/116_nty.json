@@ -43,5 +43,6 @@
     "mail": "info@voorbeeldadvies.nl",
     "na": ", zodat wij u van een advies op maat kunnen voorzien."
   },
-  "afmeld_link": "#afmelden"
+  "afmeld_link": "#afmelden",
+  "header_src": "https://jeroen-o.github.io/hypotheek-update/assets/header-hypotheken-update@2x.png"
 }

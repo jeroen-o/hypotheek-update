@@ -43,6 +43,66 @@ STIJL = """body { margin:0; padding:0; -webkit-text-size-adjust:100%; }
 
 TOEGESTAAN = ("strong", "em", "b", "i")
 
+STANDAARD_KLEUREN = {"primair": "#2c384e", "accent": "#ddb743"}
+
+
+def _rgb(hexkleur):
+    h = str(hexkleur or "").strip().lstrip("#")
+    if len(h) == 3:
+        h = "".join(c * 2 for c in h)
+    if len(h) != 6:
+        return None
+    try:
+        return [int(h[i:i + 2], 16) for i in (0, 2, 4)]
+    except ValueError:
+        return None
+
+
+def _hex(rgb):
+    return "#" + "".join(f"{max(0, min(255, round(v))):02x}" for v in rgb)
+
+
+def _meng(a, b, deel):
+    return [a[i] + (b[i] - a[i]) * deel for i in range(3)]
+
+
+def _luminantie(rgb):
+    def kanaal(c):
+        c /= 255
+        return c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = (kanaal(v) for v in rgb)
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def _contrast(a, b):
+    la, lb = _luminantie(a), _luminantie(b)
+    return (max(la, lb) + 0.05) / (min(la, lb) + 0.05)
+
+
+def _leesbaar_op_wit(rgb):
+    wit, uit, stap = [255, 255, 255], list(rgb), 0
+    while _contrast(uit, wit) < 4.5 and stap < 24:
+        uit = _meng(uit, [0, 0, 0], 0.08)
+        stap += 1
+    return uit
+
+
+def palet(data):
+    k = data.get("kleuren") or {}
+    primair = _rgb(k.get("primair")) or _rgb(STANDAARD_KLEUREN["primair"])
+    accent = _rgb(k.get("accent")) or _rgb(STANDAARD_KLEUREN["accent"])
+    wit = [255, 255, 255]
+    return {
+        "kop": _hex(primair),
+        "link": _hex(_leesbaar_op_wit(primair)),
+        "accent": _hex(accent),
+        "accent_zacht": _hex(_meng(accent, wit, 0.82)),
+        "lijn": _hex(accent),
+        "knop_tekst": "#ffffff" if _contrast(accent, wit) >= 3.2 else "#2c384e",
+        "kantoor_naam": _hex(primair),
+    }
+
+
 
 def esc(value) -> str:
     out = html.escape(str(value if value is not None else ""), quote=False)
@@ -70,7 +130,7 @@ def img(src, breedte, label="") -> str:
     return f'<img src="{attr(src)}" width="{breedte}" alt="{attr(label)}" style="{stijl}" />'
 
 
-def deel_regel(artikel, data) -> str:
+def deel_regel(artikel, data, pal) -> str:
     aan = data.get("delen") or {}
     if not any(aan.get(k) for k in ("whatsapp", "linkedin", "facebook", "email")):
         return ""
@@ -90,13 +150,13 @@ def deel_regel(artikel, data) -> str:
         links.append(("E-mail", f"mailto:?subject={k}&amp;body={u}"))
 
     tekst = ' <span style="color:#b7bdc7;">&middot;</span> '.join(
-        f'<a href="{x[1]}" style="color:#2ba6cb;">{x[0]}</a>' for x in links
+        f'<a href="{x[1]}" style="color:{pal["link"]};">{x[0]}</a>' for x in links
     )
     return ('<p style="margin:8px 0 0 0; font-family:Arial,Helvetica,sans-serif; '
             f'font-size:12px; line-height:18px; color:#8d8d8d;">Delen: {tekst}</p>')
 
 
-def kantoor_balk(data, mc) -> str:
+def kantoor_balk(data, mc, pal) -> str:
     k = data.get("kantoor") or {}
     if not k.get("naam") and not k.get("logo"):
         return ""
@@ -121,7 +181,7 @@ def kantoor_balk(data, mc) -> str:
 """
 
 
-def kantoor_footer(data) -> str:
+def kantoor_footer(data, pal) -> str:
     k = data.get("kantoor") or {}
     regels = []
     if k.get("naam"):
@@ -134,17 +194,17 @@ def kantoor_footer(data) -> str:
     if k.get("telefoon"):
         regels.append(esc(k["telefoon"]))
     if k.get("email"):
-        regels.append(f'<a href="mailto:{attr(k["email"])}" style="color:#2ba6cb;">{esc(k["email"])}</a>')
+        regels.append(f'<a href="mailto:{attr(k["email"])}" style="color:{pal["link"]};">{esc(k["email"])}</a>')
     if k.get("website"):
         kort = str(k["website"]).replace("https://", "").replace("http://", "")
-        regels.append(f'<a href="{attr(k["website"])}" style="color:#2ba6cb;">{esc(kort)}</a>')
+        regels.append(f'<a href="{attr(k["website"])}" style="color:{pal["link"]};">{esc(kort)}</a>')
     if not regels:
         return ""
     return ('<p style="font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:17px; '
             f'color:#5b6677; margin:0 0 12px 0;">{"<br />".join(regels)}</p>')
 
 
-def teaser_html(t, data, mc, nr) -> str:
+def teaser_html(t, data, mc, nr, pal) -> str:
     bron = abs_url(t.get("afbeelding"), data) if mc else t.get("afbeelding")
     bewerk = f' mc:edit="teaser{nr}"' if mc else ""
     return f"""    <tr><td class="pad"{bewerk} style="padding:20px 30px 0 30px;">
@@ -156,8 +216,8 @@ def teaser_html(t, data, mc, nr) -> str:
           <td class="stack" valign="top">
             <p style="margin:0 0 10px 0; font-family:Arial,Helvetica,sans-serif; font-size:20px; line-height:26px; color:#333333;"><strong>{esc(t.get('kop'))}</strong></p>
             <p style="margin:0 0 8px 0;">{esc(t.get('tekst'))}</p>
-            <p style="margin:0;"><a href="{attr(t.get('link'))}" style="color:#3aaee0;"><strong>Lees verder &gt;&gt;</strong></a></p>
-            {deel_regel(t, data)}
+            <p style="margin:0;"><a href="{attr(t.get('link'))}" style="color:{pal['link']};"><strong>Lees verder &gt;&gt;</strong></a></p>
+            {deel_regel(t, data, pal)}
           </td>
         </tr>
       </table>
@@ -165,13 +225,14 @@ def teaser_html(t, data, mc, nr) -> str:
 
 
 def body(data, mc) -> str:
+    pal = palet(data)
     k = data.get("kantoor") or {}
     cta = data.get("cta") or {}
     intro = "\n".join(f"          <p>{esc(a)}</p>" for a in data["intro"]["alineas"])
     header = abs_url(data.get("header_src"), data) if mc else data.get("header_src")
     hoofd = data["hoofdartikel"]
     hoofd_img = abs_url(hoofd.get("afbeelding"), data) if mc else hoofd.get("afbeelding")
-    teasers = "\n".join(teaser_html(t, data, mc, i + 1) for i, t in enumerate(data["teasers"]))
+    teasers = "\n".join(teaser_html(t, data, mc, i + 1, pal) for i, t in enumerate(data["teasers"]))
     afmeld = "*|UNSUB|*" if mc else attr(data.get("afmeld_link"))
 
     def bewerk(naam):
@@ -186,11 +247,11 @@ def body(data, mc) -> str:
       {img(header, 700, "Hypotheken Update")}
     </td></tr>
 
-{kantoor_balk(data, mc)}
+{kantoor_balk(data, mc, pal)}
     <tr><td style="padding:0;">
-      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#faecc1;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:{pal['accent_zacht']};">
         <tr><td class="pad"{bewerk('intro')} style="padding:28px 30px 16px 30px;">
-          <h1>{esc(data['intro']['kop'])}</h1>
+          <h1 style="color:{pal['kop']};">{esc(data['intro']['kop'])}</h1>
 {intro}
         </td></tr>
       </table>
@@ -200,14 +261,14 @@ def body(data, mc) -> str:
       <table width="100%" cellpadding="0" cellspacing="0" border="0">
         <tr>
           <td class="stack" valign="top" width="370" style="width:370px; padding:0 20px 0 0;">
-            <h2>{esc(hoofd.get('kop'))}</h2>
+            <h2 style="color:{pal['kop']};">{esc(hoofd.get('kop'))}</h2>
             <p>{esc(hoofd.get('tekst'))}</p>
             <table cellpadding="0" cellspacing="0" border="0" style="margin-top:14px;">
-              <tr><td align="center" bgcolor="#ddb743" style="background-color:#ddb743; padding:11px 26px;">
-                <a href="{attr(hoofd.get('link'))}" style="font-family:Helvetica,Arial,sans-serif; font-size:16px; color:#2c384e; display:inline-block;">Lees verder</a>
+              <tr><td align="center" bgcolor="{pal['accent']}" style="background-color:{pal['accent']}; padding:11px 26px;">
+                <a href="{attr(hoofd.get('link'))}" style="font-family:Helvetica,Arial,sans-serif; font-size:16px; color:{pal['knop_tekst']}; display:inline-block;">Lees verder</a>
               </td></tr>
             </table>
-            {deel_regel(hoofd, data)}
+            {deel_regel(hoofd, data, pal)}
           </td>
           <td class="stack" valign="top" width="200" style="width:200px;">
             {img(hoofd_img, 200)}
@@ -218,15 +279,15 @@ def body(data, mc) -> str:
 
 {teasers}
 
-    <tr><td class="pad"{bewerk('afsluiting')} style="padding:24px 30px 6px 30px; border-top:1px solid #ddb743;">
-      <p style="margin:0;">{esc(cta.get('voor'))} <a href="mailto:{attr(k.get('email'))}" style="color:#2ba6cb;">{esc(cta.get('linktekst'))}</a>{esc(cta.get('na'))}</p>
+    <tr><td class="pad"{bewerk('afsluiting')} style="padding:24px 30px 6px 30px; border-top:1px solid {pal['lijn']};">
+      <p style="margin:0;">{esc(cta.get('voor'))} <a href="mailto:{attr(k.get('email'))}" style="color:{pal['link']};">{esc(cta.get('linktekst'))}</a>{esc(cta.get('na'))}</p>
     </td></tr>
 
     <tr><td class="pad"{bewerk('footer')} style="padding:26px 30px 24px 30px;">
       <table width="100%" cellpadding="0" cellspacing="0" border="0">
         <tr>
           <td class="stack" valign="top" width="55%" style="width:55%;">
-            {kantoor_footer(data)}
+            {kantoor_footer(data, pal)}
             <p style="font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:16px; color:#8d8d8d; margin:0;">
               <span style="text-decoration:underline;">Disclaimer</span><br />
               {esc(data.get('disclaimer'))}
@@ -247,7 +308,7 @@ def body(data, mc) -> str:
   <table class="container" width="700" cellpadding="0" cellspacing="0" border="0" style="width:700px; max-width:700px;">
     <tr><td align="center" style="padding:18px 20px 30px 20px;">
       <p style="margin:0; font-family:Arial,Helvetica,sans-serif; font-size:12px; color:#00588c; text-align:center;">
-        <a href="{afmeld}" style="color:#2ba6cb;">Afmelden voor de nieuwskrant</a>
+        <a href="{afmeld}" style="color:{pal['link']};">Afmelden voor de nieuwskrant</a>
       </p>
     </td></tr>
   </table>
