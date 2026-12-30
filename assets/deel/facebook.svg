@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="46" height="46" viewBox="0 0 46 46" role="img" aria-label="facebook">
+  <circle cx="23" cy="23" r="23" fill="#1877F2"/>
+  <circle cx="23" cy="23" r="11" fill="none" stroke="#fff" stroke-width="2.6"/>
+    <path d="M12 23h22M23 12c3 3.4 4.5 7.1 4.5 11S26 41.6 23 45M23 12c-3 3.4-4.5 7.1-4.5 11S20 41.6 23 45"
+      fill="none" stroke="#fff" stroke-width="2.4" transform="translate(0,-11) scale(1,0.98)"/>
+</svg>

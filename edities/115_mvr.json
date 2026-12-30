@@ -11,7 +11,10 @@
     "telefoon": "033 - 123 45 67",
     "email": "info@voorbeeldadvies.nl",
     "website": "https://www.voorbeeldadvies.nl",
-    "logo": "https://jeroen-o.github.io/hypotheek-update/assets/logo-voorbeeld-hypotheekadvies.png"
+    "logo": "https://jeroen-o.github.io/hypotheek-update/assets/logo-voorbeeld-hypotheekadvies.png",
+    "afm": "12345678",
+    "kvk": "87654321",
+    "kifid": ""
   },
   "intro": {
     "kop": "Hypotheeknieuws voor jou: financieel vooruitkijken loont",

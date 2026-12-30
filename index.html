@@ -162,6 +162,12 @@ details[open] summary { margin-bottom: 10px; }
           <div><label for="kMail">E-mail</label><input type="email" id="kMail" value="info@voorbeeldadvies.nl"></div>
           <div><label for="kWeb">Website</label><input type="text" id="kWeb" value="https://www.voorbeeldadvies.nl"></div>
         </div>
+        <div class="rij">
+          <div><label for="kAfm">AFM-vergunningnummer</label><input type="text" id="kAfm" value="12345678"></div>
+          <div><label for="kKvk">KvK-nummer</label><input type="text" id="kKvk" value="87654321"></div>
+          <div><label for="kKifid">KiFiD-aansluitnummer</label><input type="text" id="kKifid" value=""></div>
+        </div>
+        <p class="hint">Deze nummers komen in de voettekst van elke editie te staan. Laat een veld leeg om het weg te laten; "op aanvraag" invullen mag ook.</p>
         <div><label for="kLogo">Logo (volledige URL)</label><input type="text" id="kLogo" value="https://jeroen-o.github.io/hypotheek-update/assets/logo-voorbeeld-hypotheekadvies.png"></div>
         <p class="hint">Het kantoorlogo verschijnt onder de header en wordt maximaal 180&nbsp;px breed getoond. Laat leeg om alleen de kantoornaam te tonen.</p>
         <div class="rij" style="align-items:flex-end">
@@ -384,7 +390,8 @@ In deze nieuwsbrief zetten we drie onderwerpen voor je op een rij. Wil je weten 
       kantoor: {
         naam: $("kNaam").value, adres: $("kAdres").value, postcode: $("kPostcode").value,
         plaats: $("kPlaats").value, telefoon: $("kTel").value, email: $("kMail").value,
-        website: $("kWeb").value, logo: $("kLogo").value
+        website: $("kWeb").value, logo: $("kLogo").value,
+        afm: $("kAfm").value.trim(), kvk: $("kKvk").value.trim(), kifid: $("kKifid").value.trim()
       },
       kleuren: { primair: $("cPrimairT").value.trim(), accent: $("cAccentT").value.trim() },
       intro: {
@@ -510,6 +517,8 @@ In deze nieuwsbrief zetten we drie onderwerpen voor je op een rij. Wil je weten 
 
   /* ---------- deelregel ---------- */
 
+  var ICOON = "https://jeroen-o.github.io/hypotheek-update/assets/deel/";
+
   function deelRegel(artikel, d, pal) {
     var aan = d.delen;
     if (!aan.whatsapp && !aan.linkedin && !aan.facebook && !aan.email) { return ""; }
@@ -521,16 +530,21 @@ In deze nieuwsbrief zetten we drie onderwerpen voor je op een rij. Wil je weten 
     var kplus = encodeURIComponent(kop + " " + url);
 
     var delen = [];
-    if (aan.whatsapp) { delen.push(["WhatsApp", "https://wa.me/?text=" + kplus]); }
-    if (aan.linkedin) { delen.push(["LinkedIn", "https://www.linkedin.com/sharing/share-offsite/?url=" + u]); }
-    if (aan.facebook) { delen.push(["Facebook", "https://www.facebook.com/sharer/sharer.php?u=" + u]); }
-    if (aan.email) { delen.push(["E-mail", "mailto:?subject=" + k + "&amp;body=" + encodeURIComponent(url)]); }
+    if (aan.whatsapp) { delen.push(["WhatsApp", "https://wa.me/?text=" + kplus, "whatsapp"]); }
+    if (aan.linkedin) { delen.push(["LinkedIn", "https://www.linkedin.com/sharing/share-offsite/?url=" + u, "linkedin"]); }
+    if (aan.facebook) { delen.push(["Facebook", "https://www.facebook.com/sharer/sharer.php?u=" + u, "facebook"]); }
+    if (aan.email) { delen.push(["E-mail", "mailto:?subject=" + k + "&amp;body=" + u, "email"]); }
 
-    var links = delen.map(function (x) {
-      return '<a href="' + x[1] + '" style="color:' + pal.link + ';">' + x[0] + '</a>';
-    }).join(' <span style="color:#b7bdc7;">&middot;</span> ');
+    var cellen = delen.map(function (x) {
+      return '<td style="padding:0 6px 0 0;">' +
+        '<a href="' + x[1] + '" title="Delen via ' + escAttr(x[0]) + '">' +
+        '<img src="' + ICOON + x[2] + '.png" width="24" height="24" alt="' + escAttr(x[0]) + '" ' +
+        'style="width:24px; height:24px; display:block; border:0;" /></a></td>';
+    }).join("");
 
-    return '<p style="margin:8px 0 0 0; font-family:Arial,Helvetica,sans-serif; font-size:12px; line-height:18px; color:#8d8d8d;">Delen: ' + links + '</p>';
+    return '<table cellpadding="0" cellspacing="0" border="0" style="margin-top:10px;"><tr>' +
+      '<td style="padding:0 8px 0 0; font-family:Arial,Helvetica,sans-serif; font-size:12px; color:#8d8d8d;">Delen:</td>' +
+      cellen + '</tr></table>';
   }
 
   function teaserHtml(t, prev, mc, nr, d, pal) {
@@ -574,6 +588,16 @@ In deze nieuwsbrief zetten we drie onderwerpen voor je op een rij. Wil je weten 
       '    </td></tr>',
       ''
     ].join("\n");
+  }
+
+  function registerRegels(d) {
+    var k = d.kantoor || {};
+    var regels = [];
+    regels.push("Ingeschreven in het register Financieel Dienstverlener (AFM)" +
+      (k.afm ? " onder nummer " + esc(k.afm) : ""));
+    if (k.kvk) { regels.push("KvK-nummer " + esc(k.kvk)); }
+    regels.push("Aangesloten bij KiFiD" + (k.kifid ? " onder nummer " + esc(k.kifid) : ""));
+    return regels.join("<br /><br />");
   }
 
   function kantoorFooter(d, pal) {
@@ -657,8 +681,7 @@ In deze nieuwsbrief zetten we drie onderwerpen voor je op een rij. Wil je weten 
       '          </td>',
       '          <td class="stack" valign="top" width="45%" align="right" style="width:45%;">',
       '            <p style="font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:16px; color:#8d8d8d; margin:0; text-align:right;">',
-      '              Ingeschreven in het register Financieel Dienstverlener (AFM)<br /><br />',
-      '              Aangesloten bij KiFiD',
+      '              ' + registerRegels(d),
       '            </p>',
       '          </td>',
       '        </tr>',
@@ -730,6 +753,9 @@ In deze nieuwsbrief zetten we drie onderwerpen voor je op een rij. Wil je weten 
     if (!/\S+@\S+\.\S+/.test(k.email)) { m.push(["err", "E-mailadres kantoor", "Geen geldig adres; de contactlink werkt dan niet."]); }
     if (!k.telefoon.trim() || !k.adres.trim() || !k.plaats.trim()) {
       m.push(["warn", "NAWTE onvolledig", "Adres, woonplaats en telefoonnummer horen in de voettekst te staan."]);
+    }
+    if (!k.afm.trim() || !k.kvk.trim()) {
+      m.push(["warn", "AFM- of KvK-nummer ontbreekt", "Beide horen in de voettekst van commerciële uitingen te staan."]);
     }
     if (k.logo && !/^https?:\/\//i.test(k.logo)) {
       m.push(["err", "Kantoorlogo", "Gebruik een volledige URL (https://…); een relatief pad laadt niet in e-mail."]);
@@ -880,6 +906,7 @@ In deze nieuwsbrief zetten we drie onderwerpen voor je op een rij. Wil je weten 
     $("kPostcode").value = k.postcode || ""; $("kPlaats").value = k.plaats || "";
     $("kTel").value = k.telefoon || ""; $("kMail").value = k.email || "";
     $("kWeb").value = k.website || ""; $("kLogo").value = k.logo || "";
+    $("kAfm").value = k.afm || ""; $("kKvk").value = k.kvk || ""; $("kKifid").value = k.kifid || "";
   }
 
   $("kantoorLaad").addEventListener("click", function () {

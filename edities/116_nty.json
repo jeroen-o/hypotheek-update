@@ -44,5 +44,10 @@
     "na": ", zodat wij u van een advies op maat kunnen voorzien."
   },
   "afmeld_link": "#afmelden",
-  "header_src": "https://jeroen-o.github.io/hypotheek-update/assets/header-hypotheken-update@2x.png"
+  "header_src": "https://jeroen-o.github.io/hypotheek-update/assets/header-hypotheken-update@2x.png",
+  "kantoor": {
+    "afm": "12345678",
+    "kvk": "87654321",
+    "kifid": ""
+  }
 }

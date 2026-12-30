@@ -130,6 +130,9 @@ def img(src, breedte, label="") -> str:
     return f'<img src="{attr(src)}" width="{breedte}" alt="{attr(label)}" style="{stijl}" />'
 
 
+ICOON = "https://jeroen-o.github.io/hypotheek-update/assets/deel/"
+
+
 def deel_regel(artikel, data, pal) -> str:
     aan = data.get("delen") or {}
     if not any(aan.get(k) for k in ("whatsapp", "linkedin", "facebook", "email")):
@@ -141,19 +144,23 @@ def deel_regel(artikel, data, pal) -> str:
 
     links = []
     if aan.get("whatsapp"):
-        links.append(("WhatsApp", f"https://wa.me/?text={kplus}"))
+        links.append(("WhatsApp", f"https://wa.me/?text={kplus}", "whatsapp"))
     if aan.get("linkedin"):
-        links.append(("LinkedIn", f"https://www.linkedin.com/sharing/share-offsite/?url={u}"))
+        links.append(("LinkedIn", f"https://www.linkedin.com/sharing/share-offsite/?url={u}", "linkedin"))
     if aan.get("facebook"):
-        links.append(("Facebook", f"https://www.facebook.com/sharer/sharer.php?u={u}"))
+        links.append(("Facebook", f"https://www.facebook.com/sharer/sharer.php?u={u}", "facebook"))
     if aan.get("email"):
-        links.append(("E-mail", f"mailto:?subject={k}&amp;body={u}"))
+        links.append(("E-mail", f"mailto:?subject={k}&amp;body={u}", "email"))
 
-    tekst = ' <span style="color:#b7bdc7;">&middot;</span> '.join(
-        f'<a href="{x[1]}" style="color:{pal["link"]};">{x[0]}</a>' for x in links
+    cellen = "".join(
+        f'<td style="padding:0 6px 0 0;"><a href="{x[1]}" title="Delen via {attr(x[0])}">'
+        f'<img src="{ICOON}{x[2]}.png" width="24" height="24" alt="{attr(x[0])}" '
+        'style="width:24px; height:24px; display:block; border:0;" /></a></td>'
+        for x in links
     )
-    return ('<p style="margin:8px 0 0 0; font-family:Arial,Helvetica,sans-serif; '
-            f'font-size:12px; line-height:18px; color:#8d8d8d;">Delen: {tekst}</p>')
+    return ('<table cellpadding="0" cellspacing="0" border="0" style="margin-top:10px;"><tr>'
+            '<td style="padding:0 8px 0 0; font-family:Arial,Helvetica,sans-serif; '
+            'font-size:12px; color:#8d8d8d;">Delen:</td>' + cellen + "</tr></table>")
 
 
 def kantoor_balk(data, mc, pal) -> str:
@@ -179,6 +186,16 @@ def kantoor_balk(data, mc, pal) -> str:
       </table>
     </td></tr>
 """
+
+
+def register_regels(data) -> str:
+    k = data.get("kantoor") or {}
+    regels = ["Ingeschreven in het register Financieel Dienstverlener (AFM)" +
+              (f" onder nummer {esc(k['afm'])}" if k.get("afm") else "")]
+    if k.get("kvk"):
+        regels.append(f"KvK-nummer {esc(k['kvk'])}")
+    regels.append("Aangesloten bij KiFiD" + (f" onder nummer {esc(k['kifid'])}" if k.get("kifid") else ""))
+    return "<br /><br />".join(regels)
 
 
 def kantoor_footer(data, pal) -> str:
@@ -295,8 +312,7 @@ def body(data, mc) -> str:
           </td>
           <td class="stack" valign="top" width="45%" align="right" style="width:45%;">
             <p style="font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:16px; color:#8d8d8d; margin:0; text-align:right;">
-              Ingeschreven in het register Financieel Dienstverlener (AFM)<br /><br />
-              Aangesloten bij KiFiD
+              {register_regels(data)}
             </p>
           </td>
         </tr>
@@ -374,6 +390,8 @@ def controleer(data, pad: Path):
     k = data.get("kantoor") or {}
     if not k.get("naam"):
         waarschuwingen.append("Geen kantoornaam ingevuld; de nieuwsbrief oogt dan niet als die van het kantoor.")
+    if not k.get("afm") or not k.get("kvk"):
+        waarschuwingen.append("AFM- of KvK-nummer ontbreekt; beide horen in de voettekst te staan.")
     if k.get("logo") and not str(k["logo"]).startswith(("http://", "https://")):
         waarschuwingen.append("Kantoorlogo is geen volledige URL; die laadt niet in e-mail.")
     if not str(data.get("afmeld_link", "")).strip():
