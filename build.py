@@ -24,7 +24,7 @@ EDITIES_DIR = ROOT / "edities"
 DIST_DIR = ROOT / "dist" / "hypnwkr"
 
 DEFAULTS = {
-    "header_src": "../header-hypotheken-nieuwsbrief.jpg",
+    "header_src": "https://hypotheken-update.nl/hypnwkr/header-hypotheken-nieuwsbrief.jpg",
     "afmeld_link": "#",
     "disclaimer": (
         "Wij hebben de Hypotheken Update met veel zorg samengesteld. Wij houden ons echter "

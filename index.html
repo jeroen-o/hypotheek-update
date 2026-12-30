@@ -30,12 +30,17 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5; }
 
-.kop { background: #003664; color: #fff; padding-block: 18px 16px;
+.kop { background: #003664; color: #fff; padding-block: 16px 0;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.kop-binnen { max-width: 1340px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: baseline; }
-.kop h1 { font-family: var(--display); font-weight: 600; font-size: 20px; margin: 0; }
+.kop-binnen { max-width: 1340px; margin: 0 auto; }
+.kop h1 { font-family: var(--display); font-weight: 600; font-size: 20px; margin: 0 0 4px; }
 .kop h1 b { color: var(--goud); font-weight: 700; }
-.kop p { margin: 0; color: #b9c4d6; font-size: 13.5px; }
+.kop p { margin: 0 0 12px; color: #b9c4d6; font-size: 13.5px; }
+nav { display: flex; flex-wrap: wrap; gap: 2px; }
+nav a { font-family: var(--display); font-size: 13px; font-weight: 600; color: #b9c4d6; text-decoration: none;
+  padding: 8px 14px; border-bottom: 3px solid transparent; }
+nav a[aria-current="page"] { color: #fff; border-bottom-color: var(--goud); }
+nav a:hover { color: #fff; }
 
 .werkbank { max-width: 1340px; margin: 0 auto; padding-block: 20px 40px;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
@@ -99,6 +104,11 @@ details[open] summary { margin-bottom: 10px; }
   <div class="kop-binnen">
     <h1>Hypotheken<b>.Update</b> — nieuwsbriefgenerator</h1>
     <p>Per kantoor gepersonaliseerd, met deelknoppen en Mailchimp-export</p>
+    <nav>
+      <a href="./" aria-current="page">Nieuwsbrief</a>
+      <a href="artikel.html">Artikel schrijven</a>
+      <a href="marketing.html">Marketing</a>
+    </nav>
   </div>
 </header>
 
@@ -115,7 +125,7 @@ details[open] summary { margin-bottom: 10px; }
           <div style="flex:0 1 110px"><label for="code">Code</label><input type="text" id="code" value="abc" maxlength="4"></div>
           <div style="flex:2 1 220px"><label for="titel">Titel / onderwerp</label><input type="text" id="titel" value="Hypotheek update 117"></div>
         </div>
-        <div><label for="header">Header-afbeelding</label><input type="text" id="header" value="../header-hypotheken-nieuwsbrief.jpg"></div>
+        <div><label for="header">Header-afbeelding</label><input type="text" id="header" value="https://hypotheken-update.nl/hypnwkr/header-hypotheken-nieuwsbrief.jpg"></div>
       </fieldset>
 
       <fieldset>
@@ -734,7 +744,7 @@ In deze nieuwsbrief zetten we drie onderwerpen voor je op een rij. Wil je weten 
       $("editie").value = d.editie || "";
       $("code").value = d.code || "";
       $("titel").value = d.titel || "";
-      $("header").value = d.header_src || "../header-hypotheken-nieuwsbrief.jpg";
+      $("header").value = d.header_src || "https://hypotheken-update.nl/hypnwkr/header-hypotheken-nieuwsbrief.jpg";
       if (d.kantoor) { vulKantoor(d.kantoor); }
       $("introKop").value = (d.intro && d.intro.kop) || "";
       var al = (d.intro && d.intro.alineas) || [];

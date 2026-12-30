@@ -1,0 +1,459 @@
+<title>Artikelredactie</title>
+<meta name="claude:search" content="Redactiepagina voor artikelen op hypotheken-update.nl. Links een schrijfveld met kop, lead en body in eenvoudige opmaak, rechts een live preview in de huisstijl. Controleert zinslengte, jargon en garantiewoorden voor begrijpelijke consumententaal op B1-niveau. Levert WordPress-HTML en een kant-en-klare teaser voor de nieuwsbrief. Ook wel: artikel schrijven, tekstredactie hypotheekadvies, B1-check.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Layout: schrijfveld links, artikelpreview en taalcontrole rechts */
+:root {
+  --bg: #eef0f3; --panel: #ffffff; --ink: #1d2533; --ink-soft: #5b6677; --line: #d4d9e1;
+  --navy: #003664; --goud: #ddb743; --blauw: #2ba6cb;
+  --ok: #1f7a4d; --waarschuwing: #9a5b00; --waarschuwing-bg: #fdf2dc; --fout: #a32b2b; --fout-bg: #fbe9e9;
+  --display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --body: 'Source Sans 3', 'Segoe UI', Helvetica, Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161a21; --panel: #1e242e; --ink: #e7eaf0; --ink-soft: #9aa5b5; --line: #333c4a;
+    --navy: #8fa6cc; --blauw: #58c0e0;
+    --ok: #5fcf96; --waarschuwing: #e8b55e; --waarschuwing-bg: #342b17; --fout: #e88b8b; --fout-bg: #38201f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161a21; --panel: #1e242e; --ink: #e7eaf0; --ink-soft: #9aa5b5; --line: #333c4a;
+  --navy: #8fa6cc; --blauw: #58c0e0;
+  --ok: #5fcf96; --waarschuwing: #e8b55e; --waarschuwing-bg: #342b17; --fout: #e88b8b; --fout-bg: #38201f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+
+.kop { background: #003664; color: #fff; padding-block: 16px 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.kop-binnen { max-width: 1340px; margin: 0 auto; }
+.kop h1 { font-family: var(--display); font-weight: 600; font-size: 20px; margin: 0 0 4px; }
+.kop h1 b { color: var(--goud); font-weight: 700; }
+.kop p { margin: 0 0 12px; color: #b9c4d6; font-size: 13.5px; }
+nav { display: flex; flex-wrap: wrap; gap: 2px; }
+nav a { font-family: var(--display); font-size: 13px; font-weight: 600; color: #b9c4d6; text-decoration: none;
+  padding: 8px 14px; border-bottom: 3px solid transparent; }
+nav a[aria-current="page"] { color: #fff; border-bottom-color: var(--goud); }
+nav a:hover { color: #fff; }
+
+.werkbank { max-width: 1340px; margin: 0 auto; padding-block: 20px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 980px) { .werkbank { grid-template-columns: minmax(0, 1fr); } }
+
+.paneel { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; }
+.paneel > h2 { font-family: var(--display); font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+  margin: 0; padding: 12px 16px; color: var(--ink-soft); border-bottom: 1px solid var(--line); }
+.paneel-body { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+
+label { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink-soft); margin-bottom: 4px; }
+input[type=text], input[type=date], textarea, select {
+  width: 100%; font-family: var(--body); font-size: 15px; color: var(--ink);
+  background: var(--bg); border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px; }
+textarea { resize: vertical; line-height: 1.6; }
+#body { min-height: 340px; }
+input:focus-visible, textarea:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid var(--blauw); outline-offset: 1px; }
+.rij { display: flex; flex-wrap: wrap; gap: 12px; }
+.rij > * { flex: 1 1 150px; min-width: 0; }
+.hint { font-size: 12px; color: var(--ink-soft); margin: -2px 0 0; }
+
+button { font-family: var(--display); font-size: 13.5px; font-weight: 600; cursor: pointer;
+  border: 1px solid var(--navy); background: var(--navy); color: #fff; padding: 8px 14px; border-radius: 3px; }
+button.licht { background: transparent; color: var(--ink); border-color: var(--line); }
+button:hover { filter: brightness(1.1); }
+.knoppen { display: flex; flex-wrap: wrap; gap: 8px; }
+.status { font-size: 13px; color: var(--ok); min-height: 18px; }
+
+.meters { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.meter { background: var(--panel); padding: 10px 12px; }
+.meter dt { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 2px; }
+.meter dd { margin: 0; font-family: var(--display); font-size: 21px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.meter dd small { font-size: 12px; font-weight: 500; color: var(--ink-soft); }
+
+.check { display: flex; flex-direction: column; gap: 7px; }
+.melding { font-size: 13.5px; padding: 8px 11px; border-radius: 3px; border-left: 3px solid; }
+.melding.ok { color: var(--ok); border-color: var(--ok); }
+.melding.warn { color: var(--waarschuwing); background: var(--waarschuwing-bg); border-color: var(--waarschuwing); }
+.melding.err { color: var(--fout); background: var(--fout-bg); border-color: var(--fout); }
+.melding b { font-weight: 600; }
+
+.preview { padding: 0; }
+.artikel-preview { background: #fff; color: #333; padding: 26px 30px 30px; max-height: 62vh; overflow-y: auto; }
+.artikel-preview h1 { font-family: Helvetica, Arial, sans-serif; font-size: 27px; line-height: 34px; color: #2c384e;
+  text-transform: uppercase; font-weight: 400; margin: 0 0 12px; }
+.artikel-preview .lead { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 25px; color: #2c384e; font-weight: 600; margin: 0 0 18px; }
+.artikel-preview h2 { font-family: Arial, Helvetica, sans-serif; font-size: 19px; line-height: 26px; color: #333; font-weight: 700; margin: 22px 0 8px; }
+.artikel-preview p { font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 24px; color: #333; margin: 0 0 14px; }
+.artikel-preview ul { margin: 0 0 14px; padding-left: 20px; }
+.artikel-preview li { font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 24px; color: #333; margin-bottom: 4px; }
+.artikel-preview img { width: 100%; max-width: 100%; height: auto; display: block; margin: 0 0 18px; background: #e6e8ec; min-height: 60px; }
+.artikel-preview .datum { font-family: Arial, Helvetica, sans-serif; font-size: 12px; color: #8d8d8d; margin: 0 0 16px; }
+mark.lang { background: #fdf2dc; }
+mark.jargon { background: #e6f1f7; border-bottom: 1px solid #2ba6cb; }
+
+.uitvoer textarea { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; min-height: 160px; }
+details summary { cursor: pointer; font-family: var(--display); font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+details[open] summary { margin-bottom: 10px; }
+</style>
+
+<header class="kop">
+  <div class="kop-binnen">
+    <h1>Hypotheken<b>.Update</b> — artikelredactie</h1>
+    <p>Schrijf een artikel voor consumenten en controleer het op begrijpelijke taal</p>
+    <nav>
+      <a href="./">Nieuwsbrief</a>
+      <a href="artikel.html" aria-current="page">Artikel schrijven</a>
+      <a href="marketing.html">Marketing</a>
+    </nav>
+  </div>
+</header>
+
+<div class="werkbank">
+
+  <form class="paneel" id="form" autocomplete="off">
+    <h2>Artikel</h2>
+    <div class="paneel-body">
+      <div><label for="kop">Kop</label><input type="text" id="kop" value="Je hypotheek is geregeld, maar niet voor altijd"></div>
+      <div>
+        <label for="lead">Lead — wordt ook de teasertekst in de nieuwsbrief</label>
+        <textarea id="lead" rows="3">Je rente staat meestal niet de hele looptijd vast, maar voor een afgesproken periode. Bijvoorbeeld vijf, tien of twintig jaar.</textarea>
+      </div>
+      <div class="rij">
+        <div><label for="datum">Datum</label><input type="date" id="datum"></div>
+        <div style="flex:2 1 220px"><label for="afb">Afbeelding (URL of pad)</label><input type="text" id="afb" value="foto's/img1.jpg"></div>
+      </div>
+      <div>
+        <label for="body">Tekst</label>
+        <textarea id="body" rows="18">## Waarom dit nu speelt
+
+Loopt je rentevaste periode binnenkort af, dan verandert je maandlast. Zette je een paar jaar geleden een lage rente vast, dan betaal je daarna waarschijnlijk meer.
+
+De Nederlandsche Bank verwacht dat dit de komende jaren voor honderdduizenden huishoudens gaat spelen. Hoe eerder je weet wat het voor jou betekent, hoe meer rust je hebt.
+
+## Wat je nu al kunt doen
+
+- Kijk op je laatste jaaroverzicht wanneer je rentevaste periode afloopt.
+- Zet een herinnering een jaar van tevoren.
+- Vraag een proefberekening op met de rente van vandaag.
+
+## Wat wij voor je kunnen doen
+
+We rekenen voor je uit wat je maandlast wordt bij verschillende rentes en looptijden. Zo weet je waar je aan toe bent, ook als de rente anders uitpakt dan verwacht.</textarea>
+        <p class="hint">Opmaak: <code>## tussenkop</code>, <code>- lijstitem</code>, <code>**vet**</code>, lege regel = nieuwe alinea.</p>
+      </div>
+    </div>
+  </form>
+
+  <div style="display:flex; flex-direction:column; gap:20px; position:sticky; top:16px">
+
+    <div class="paneel preview">
+      <h2>Preview</h2>
+      <div class="artikel-preview" id="preview"></div>
+    </div>
+
+    <div class="paneel">
+      <h2>Leesbaarheid</h2>
+      <dl class="meters" id="meters"></dl>
+      <div class="paneel-body"><div class="check" id="check"></div></div>
+    </div>
+
+    <div class="paneel uitvoer">
+      <h2>Uitvoer</h2>
+      <div class="paneel-body">
+        <div class="knoppen">
+          <button type="button" id="kopieerWp">WordPress-HTML kopiëren</button>
+          <button type="button" class="licht" id="kopieerTeaser">Teaser kopiëren</button>
+          <button type="button" class="licht" id="kopieerTekst">Platte tekst kopiëren</button>
+        </div>
+        <div class="status" id="status"></div>
+        <details>
+          <summary>Code tonen</summary>
+          <textarea id="codeVeld" spellcheck="false" aria-label="Gegenereerde code"></textarea>
+        </details>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  function $(id) { return document.getElementById(id); }
+
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  function escAttr(v) { return esc(v).replace(/"/g, "&quot;"); }
+
+  function inline(tekst) {
+    return esc(tekst).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/\*([^*]+)\*/g, "<em>$1</em>");
+  }
+
+  /* ---------- tekst omzetten ---------- */
+
+  function blokken(ruw) {
+    var uit = [];
+    var lijst = null;
+    ruw.split(/\n/).forEach(function (regel) {
+      var r = regel.trim();
+      if (!r) { if (lijst) { uit.push({ type: "ul", items: lijst }); lijst = null; } return; }
+      if (r.indexOf("## ") === 0) {
+        if (lijst) { uit.push({ type: "ul", items: lijst }); lijst = null; }
+        uit.push({ type: "h2", tekst: r.slice(3).trim() });
+      } else if (r.indexOf("- ") === 0) {
+        if (!lijst) { lijst = []; }
+        lijst.push(r.slice(2).trim());
+      } else {
+        if (lijst) { uit.push({ type: "ul", items: lijst }); lijst = null; }
+        var vorige = uit[uit.length - 1];
+        if (vorige && vorige.type === "p") { vorige.tekst += " " + r; } else { uit.push({ type: "p", tekst: r }); }
+      }
+    });
+    if (lijst) { uit.push({ type: "ul", items: lijst }); }
+    return uit;
+  }
+
+  function naarHtml(bl) {
+    return bl.map(function (b) {
+      if (b.type === "h2") { return "<h2>" + inline(b.tekst) + "</h2>"; }
+      if (b.type === "ul") { return "<ul>\n" + b.items.map(function (i) { return "  <li>" + inline(i) + "</li>"; }).join("\n") + "\n</ul>"; }
+      return "<p>" + inline(b.tekst) + "</p>";
+    }).join("\n\n");
+  }
+
+  function naarTekst(bl) {
+    return bl.map(function (b) {
+      if (b.type === "h2") { return b.tekst.toUpperCase(); }
+      if (b.type === "ul") { return b.items.map(function (i) { return "- " + i; }).join("\n"); }
+      return b.tekst;
+    }).join("\n\n");
+  }
+
+  /* ---------- taalcontrole ---------- */
+
+  var JARGON = {
+    "annuïteitenhypotheek": "hypotheek met elke maand hetzelfde bedrag",
+    "lineaire hypotheek": "hypotheek waarbij je elke maand hetzelfde bedrag aflost",
+    "rentevaste periode": "periode waarin je rente niet verandert",
+    "loan to value": "hoe hoog je hypotheek is ten opzichte van je woning",
+    "ltv": "hoe hoog je hypotheek is ten opzichte van je woning",
+    "overbruggingskrediet": "lening tot je oude huis verkocht is",
+    "boeterente": "vergoeding bij eerder aflossen",
+    "verzamelinkomen": "je totale inkomen volgens de Belastingdienst",
+    "hypothecaire geldlening": "hypotheek",
+    "maandtermijn": "maandlast",
+    "oversluiten": "je hypotheek bij een andere geldverstrekker onderbrengen",
+    "geldverstrekker": "de bank of verzekeraar die je hypotheek geeft",
+    "offerte met bereidstellingsprovisie": "offerte waarbij je betaalt om de rente langer vast te houden",
+    "eigenwoningforfait": "bedrag dat je bij je inkomen optelt omdat je een koophuis hebt",
+    "eigenwoningreserve": "overwaarde die meetelt bij je volgende huis",
+    "nationale hypotheek garantie": "NHG, een vangnet als je je hypotheek niet meer kunt betalen",
+    "aflossingsvrije hypotheek": "hypotheek waarbij je niet aflost, alleen rente betaalt",
+    "executiewaarde": "de waarde bij gedwongen verkoop",
+    "acceptatiecriteria": "de voorwaarden van de bank",
+    "renteopslag": "extra rente die je betaalt",
+    "fiscaal partnerschap": "samen aangifte doen bij de Belastingdienst"
+  };
+
+  var GARANTIEWOORDEN = ["gegarandeerd", "garantie op", "altijd voordeliger", "zeker weten", "risicoloos",
+    "gratis advies", "100%", "beste rente", "goedkoopste", "zonder risico", "verzekerd van", "altijd de laagste"];
+
+  function zinnen(tekst) {
+    return tekst.split(/(?<=[.!?])\s+/).map(function (z) { return z.trim(); }).filter(Boolean);
+  }
+  function woorden(tekst) {
+    return tekst.split(/\s+/).map(function (w) { return w.replace(/[^\wÀ-ſ'-]/g, ""); }).filter(Boolean);
+  }
+
+  function analyse(d) {
+    var platte = naarTekst(d.blokken);
+    var alleTekst = d.kop + ". " + d.lead + " " + platte;
+    var zs = zinnen(d.lead + " " + platte);
+    var ws = woorden(platte + " " + d.lead);
+    var lang = zs.filter(function (z) { return woorden(z).length > 20; });
+    var gemiddeld = zs.length ? ws.length / zs.length : 0;
+
+    var laag = alleTekst.toLowerCase();
+    var jargon = Object.keys(JARGON).filter(function (t) { return laag.indexOf(t) !== -1; });
+    var garantie = GARANTIEWOORDEN.filter(function (t) { return laag.indexOf(t) !== -1; });
+
+    var jij = (laag.match(/\b(je|jij|jouw|jou)\b/g) || []).length;
+    var u = (laag.match(/\b(u|uw)\b/g) || []).length;
+
+    return {
+      woorden: ws.length, zinnen: zs.length, gemiddeld: gemiddeld,
+      langeZinnen: lang, jargon: jargon, garantie: garantie, jij: jij, u: u,
+      leestijd: Math.max(1, Math.round(ws.length / 200))
+    };
+  }
+
+  function tekenMeters(a) {
+    var items = [
+      ["Woorden", a.woorden, ""],
+      ["Zinnen", a.zinnen, ""],
+      ["Gem. zinslengte", a.gemiddeld.toFixed(1), "woorden"],
+      ["Leestijd", a.leestijd, "min"]
+    ];
+    var dl = $("meters");
+    dl.textContent = "";
+    items.forEach(function (i) {
+      var d = document.createElement("div");
+      d.className = "meter";
+      d.innerHTML = "<dt>" + esc(i[0]) + "</dt><dd>" + esc(i[1]) + (i[2] ? ' <small>' + esc(i[2]) + "</small>" : "") + "</dd>";
+      dl.appendChild(d);
+    });
+  }
+
+  function tekenControle(a, d) {
+    var m = [];
+
+    if (!d.kop.trim()) { m.push(["err", "Kop ontbreekt", "Zonder kop is er geen artikel en geen teaser."]); }
+    else if (d.kop.length > 70) { m.push(["warn", "Lange kop", d.kop.length + " tekens; onder 70 oogt beter in de nieuwsbrief."]); }
+
+    if (!d.lead.trim()) { m.push(["err", "Lead ontbreekt", "De lead wordt de teasertekst in de nieuwsbrief."]); }
+    else if (d.lead.length > 220) { m.push(["warn", "Lange lead", d.lead.length + " tekens; onder 220 past netter in de teaser."]); }
+
+    if (a.gemiddeld > 15) {
+      m.push(["warn", "Zinnen aan de lange kant", "Gemiddeld " + a.gemiddeld.toFixed(1) + " woorden. Voor B1-taal is 12 tot 15 het richtpunt."]);
+    }
+    if (a.langeZinnen.length) {
+      m.push(["warn", a.langeZinnen.length + " zin" + (a.langeZinnen.length > 1 ? "nen" : "") + " boven 20 woorden",
+        "Geel gemarkeerd in de preview. Knip ze in tweeën."]);
+    }
+    if (a.jargon.length) {
+      m.push(["warn", "Vaktaal", a.jargon.map(function (t) { return t + " → " + JARGON[t]; }).join(" · ")]);
+    }
+    if (a.garantie.length) {
+      m.push(["err", "AFM-signalering", "Garantie- of superlatiefwoorden: " + a.garantie.join(", ") +
+        ". Deze claims zijn in consumentencommunicatie zelden hard te maken."]);
+    }
+    if (a.jij > 0 && a.u > 0) {
+      m.push(["warn", "Je en u door elkaar", a.jij + "× je/jouw tegenover " + a.u + "× u/uw. Kies er één."]);
+    }
+    if (a.woorden < 150) {
+      m.push(["warn", "Kort artikel", a.woorden + " woorden. Onder 150 woorden heeft een artikelpagina weinig te bieden."]);
+    }
+
+    var houder = $("check");
+    houder.textContent = "";
+    if (!m.length) {
+      var ok = document.createElement("div");
+      ok.className = "melding ok";
+      ok.textContent = "Alle controles in orde. De redactionele AFM-toets blijft mensenwerk.";
+      houder.appendChild(ok);
+      return;
+    }
+    m.forEach(function (r) {
+      var el = document.createElement("div");
+      el.className = "melding " + (r[0] === "err" ? "err" : "warn");
+      el.innerHTML = "<b>" + esc(r[1]) + "</b> — " + esc(r[2]);
+      houder.appendChild(el);
+    });
+  }
+
+  /* ---------- preview met markeringen ---------- */
+
+  function markeer(html, a) {
+    a.langeZinnen.forEach(function (z) {
+      var veilig = esc(z);
+      if (html.indexOf(veilig) !== -1) {
+        html = html.split(veilig).join('<mark class="lang">' + veilig + "</mark>");
+      }
+    });
+    a.jargon.forEach(function (t) {
+      var re = new RegExp("(" + t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi");
+      html = html.replace(re, '<mark class="jargon" title="' + escAttr(JARGON[t]) + '">$1</mark>');
+    });
+    return html;
+  }
+
+  function nlDatum(iso) {
+    if (!iso) { return ""; }
+    var maanden = ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"];
+    var p = iso.split("-");
+    if (p.length !== 3) { return ""; }
+    return Number(p[2]) + " " + maanden[Number(p[1]) - 1] + " " + p[0];
+  }
+
+  /* ---------- verversen ---------- */
+
+  var huidig = { wp: "", teaser: "", tekst: "" };
+
+  function lees() {
+    var ruw = $("body").value;
+    return {
+      kop: $("kop").value, lead: $("lead").value, datum: $("datum").value,
+      afbeelding: $("afb").value, ruw: ruw, blokken: blokken(ruw)
+    };
+  }
+
+  function ververs() {
+    var d = lees();
+    var a = analyse(d);
+
+    var inhoud = naarHtml(d.blokken);
+    huidig.wp = inhoud;
+    huidig.tekst = d.kop + "\n\n" + d.lead + "\n\n" + naarTekst(d.blokken);
+    huidig.teaser = JSON.stringify({
+      kop: d.kop, tekst: d.lead, link: "https://hypotheken-update.nl/?p=0000", afbeelding: d.afbeelding
+    }, null, 2);
+
+    var datum = nlDatum(d.datum);
+    $("preview").innerHTML =
+      '<img src="' + escAttr(d.afbeelding) + '" alt="' + escAttr(d.afbeelding) + '" />' +
+      "<h1>" + inline(d.kop) + "</h1>" +
+      (datum ? '<p class="datum">' + esc(datum) + "</p>" : "") +
+      '<p class="lead">' + markeer(inline(d.lead), a) + "</p>" +
+      markeer(inhoud, a);
+
+    tekenMeters(a);
+    tekenControle(a, d);
+
+    if (document.activeElement !== $("codeVeld")) { $("codeVeld").value = huidig.wp; }
+  }
+
+  /* ---------- knoppen ---------- */
+
+  function melden(t) {
+    $("status").textContent = t;
+    setTimeout(function () { $("status").textContent = ""; }, 4000);
+  }
+
+  function kopieer(tekst, label) {
+    try {
+      navigator.clipboard.writeText(tekst).then(
+        function () { melden(label + " gekopieerd naar het klembord."); },
+        function () { val(tekst, label); }
+      );
+    } catch (e) { val(tekst, label); }
+  }
+
+  function val(tekst, label) {
+    $("codeVeld").closest("details").open = true;
+    $("codeVeld").value = tekst;
+    $("codeVeld").focus();
+    $("codeVeld").select();
+    melden("Kopiëren lukte niet; de " + label + " staat geselecteerd in het codeveld.");
+  }
+
+  $("kopieerWp").addEventListener("click", function () { ververs(); kopieer(huidig.wp, "WordPress-HTML"); });
+  $("kopieerTeaser").addEventListener("click", function () { ververs(); kopieer(huidig.teaser, "Teaser"); });
+  $("kopieerTekst").addEventListener("click", function () { ververs(); kopieer(huidig.tekst, "Platte tekst"); });
+
+  $("form").addEventListener("input", ververs);
+  $("form").addEventListener("submit", function (e) { e.preventDefault(); });
+
+  if (!$("datum").value) {
+    var n = new Date();
+    $("datum").value = n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0") + "-" + String(n.getDate()).padStart(2, "0");
+  }
+  ververs();
+})();
+</script>
