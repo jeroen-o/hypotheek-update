@@ -1,4 +1,4 @@
-<title>Artikelbibliotheek</title>
+<title>Bibliotheek en importeren</title>
 <meta name="claude:search" content="Bibliotheek met artikelen voor de Hypotheken Update. Importeert een Word-bestand waarin elke artikelkop een eigen alineastijl heeft, herkent tussenkoppen en opsommingen, en laat je artikelen ook zelf toevoegen. Gekozen artikelen gaan als JSON naar de nieuwsbriefgenerator. Ook wel: docx importeren, artikelen beheren, teksten aanleveren.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" href="https://jeroen-o.github.io/hypotheek-update/favicon.ico" sizes="any">
@@ -102,13 +102,13 @@ details[open] summary { margin-bottom: 10px; }
 
 <header class="kop">
   <div class="kop-binnen">
-    <h1>Hypotheken<b>.Update</b> — artikelbibliotheek</h1>
-    <p>Artikelen uit Word importeren of zelf toevoegen, en doorzetten naar de nieuwsbrief</p>
+    <h1>Hypotheken<b>.Update</b> — bibliotheek en importeren</h1>
+    <p>Het archief doorzoeken, artikelen uit Word importeren of zelf schrijven</p>
     <nav>
       <a href="site/">Home</a>
       <a href="./">Nieuwsbrief</a>
       <a href="artikel.html">Artikel schrijven</a>
-      <a href="bibliotheek.html" aria-current="page">Bibliotheek</a>
+      <a href="bibliotheek.html" aria-current="page">Bibliotheek / importeren</a>
       <a href="edities.html">Voorbeelden</a>
       <a href="huisstijl.html">Huisstijl</a>
       <a href="marketing.html">Marketing</a>
@@ -165,6 +165,19 @@ details[open] summary { margin-bottom: 10px; }
       </div>
     </div>
 
+  </div>
+
+  <div class="paneel" style="grid-column:1 / -1">
+    <h2>Archief van hypotheken-update.nl</h2>
+    <div class="paneel-body" style="padding-bottom:0">
+      <div class="rij" style="align-items:flex-end">
+        <div style="flex:2 1 260px"><label for="archiefZoek">Zoeken in koppen</label><input type="text" id="archiefZoek" placeholder="rente, fundering, schenken…"></div>
+        <div style="flex:1 1 200px"><label for="archiefCat">Categorie</label><select id="archiefCat"></select></div>
+        <div style="flex:0 0 auto"><button type="button" class="licht" id="archiefNaarBib">Selectie naar bibliotheek</button></div>
+      </div>
+      <p class="hint" id="archiefTeller"></p>
+    </div>
+    <div class="lijst" id="archiefLijst" style="max-height:420px; overflow-y:auto"></div>
   </div>
 
   <div class="paneel">
@@ -481,6 +494,89 @@ details[open] summary { margin-bottom: 10px; }
     bewaar(); teken();
     melden("Bibliotheek leeggemaakt.");
   });
+
+  /* ---------- archief ---------- */
+
+  var archief = [], archiefKeuze = [];
+
+  function archiefFilter() {
+    var q = $("archiefZoek").value.toLowerCase().trim();
+    var cat = $("archiefCat").value;
+    return archief.filter(function (a) {
+      if (cat && a.categorie !== cat) { return false; }
+      return !q || a.kop.toLowerCase().indexOf(q) !== -1;
+    });
+  }
+
+  function tekenArchief() {
+    var lijst = archiefFilter();
+    var h = $("archiefLijst");
+    h.textContent = "";
+
+    if (!archief.length) {
+      h.innerHTML = '<div class="leeg">Archief kon niet geladen worden.</div>';
+      return;
+    }
+    if (!lijst.length) {
+      h.innerHTML = '<div class="leeg">Geen artikelen gevonden. Pas de zoekterm of de categorie aan.</div>';
+    }
+
+    lijst.slice(0, 120).forEach(function (a) {
+      var gekozen = archiefKeuze.indexOf(a.id) !== -1;
+      var el = document.createElement("div");
+      el.className = "item";
+      el.setAttribute("data-gekozen", gekozen ? "ja" : "nee");
+      el.innerHTML =
+        '<input type="checkbox" data-arch="' + escAttr(a.id) + '"' + (gekozen ? " checked" : "") +
+        ' aria-label="Kies ' + escAttr(a.kop) + '">' +
+        "<div><h3>" + esc(a.kop) + "</h3>" +
+        '<p class="meta">' + esc(a.categorie) + " · " + esc(a.datum) + " · artikel " + esc(a.id) + "</p></div>" +
+        '<div class="acties"><a class="licht klein" style="display:inline-block; text-align:center; ' +
+        'border:1px solid var(--line); border-radius:3px; padding:5px 10px; font-size:12px; ' +
+        'text-decoration:none; color:var(--ink);" href="' + escAttr(a.link) + '" target="_blank" rel="noopener">Openen</a></div>';
+      h.appendChild(el);
+    });
+
+    $("archiefTeller").textContent = lijst.length + " van " + archief.length +
+      " artikelen · " + archiefKeuze.length + " gekozen" +
+      (lijst.length > 120 ? " · de eerste 120 worden getoond" : "");
+  }
+
+  document.addEventListener("change", function (e) {
+    var id = e.target.getAttribute && e.target.getAttribute("data-arch");
+    if (!id) { return; }
+    var i = archiefKeuze.indexOf(id);
+    if (i === -1) { archiefKeuze.push(id); } else { archiefKeuze.splice(i, 1); }
+    tekenArchief();
+  });
+
+  $("archiefZoek").addEventListener("input", tekenArchief);
+  $("archiefCat").addEventListener("change", tekenArchief);
+
+  $("archiefNaarBib").addEventListener("click", function () {
+    if (!archiefKeuze.length) { melden("Vink eerst artikelen aan in het archief."); return; }
+    archiefKeuze.forEach(function (id) {
+      var a = archief.filter(function (x) { return x.id === id; })[0];
+      if (!a) { return; }
+      if (bib.some(function (b) { return b.link === a.link; })) { return; }
+      bib.unshift({ id: sleutel(), kop: a.kop, lead: "", link: a.link, blokken: [], bron: "archief" });
+    });
+    bewaar();
+    teken();
+    melden(archiefKeuze.length + " artikel(en) overgenomen in de bibliotheek.");
+    archiefKeuze = [];
+    tekenArchief();
+  });
+
+  fetch("artikelen/archief.json").then(function (r) { return r.json(); }).then(function (d) {
+    archief = d;
+    var cats = [];
+    d.forEach(function (a) { if (cats.indexOf(a.categorie) === -1) { cats.push(a.categorie); } });
+    cats.sort();
+    $("archiefCat").innerHTML = '<option value="">Alle categorieën</option>' +
+      cats.map(function (c) { return '<option value="' + escAttr(c) + '">' + esc(c) + "</option>"; }).join("");
+    tekenArchief();
+  }).catch(function () { tekenArchief(); });
 
   laad();
   teken();
