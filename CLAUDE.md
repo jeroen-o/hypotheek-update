@@ -1,0 +1,105 @@
+# Hypotheken Update — projectcontext
+
+Werkplaats voor de consumentennieuwsbrief **Hypotheken Update** van DFO: artikelen
+schrijven, edities samenstellen, publiceren en promoten. Alles draait in de browser
+of via één Python-script. Live op <https://jeroen-o.github.io/hypotheek-update/>.
+
+Eigenaar: Jeroen Oversteegen. Werktaal Nederlands — code, commits, comments en
+interface allemaal in het Nederlands.
+
+## Uitgangspunten
+
+- **Standalone HTML in één bestand per pagina.** Geen build-step, geen bundler,
+  geen framework. Externe scripts alleen van cdnjs (jsPDF, QRious, Mammoth).
+- **Geen localStorage** in iets dat in een Google Site ingesloten kan worden.
+  De bibliotheekpagina gebruikt het wel, met try/catch, want die draait zelfstandig.
+- Nederlandse getalsnotatie in UI's (€ 1.234,56).
+- Tegels en blokken horizontaal én verticaal uitlijnen: gelijke rijhoogtes,
+  kolomranden op één lijn.
+- Is een tarief of prijs onbekend, zet dan "op aanvraag" in plaats van een schatting.
+- AFM- of compliancegevoelige claims expliciet markeren en het risico benoemen.
+
+## Structuur
+
+```
+index.html          nieuwsbriefgenerator (preview, personalisatie, export, insluitcode)
+artikel.html        artikel schrijven met B1-check en jargonsignalering
+bibliotheek.html    archief doorzoeken, Word importeren, zelf toevoegen
+edities.html        overzicht van alle edities, gevoed door edities/overzicht.json
+huisstijl.html      logo, favicon, kleuren, contrastmatrix, deeliconen
+marketing.html      deelteksten, LinkedIn-carrousel, story, A5-flyer, handtekeningbanner
+site/index.html     publieke homepage
+site/nieuws.html    publiek nieuwsoverzicht, in te sluiten met ?embed=1
+site/site.css       gedeelde stijl van de publieke site
+site/nieuws-data.js voorbeeldartikelen van de nieuwssite
+build.py            bouwt edities vanaf de opdrachtregel
+edities/*.json      contentbestanden per editie
+edities/<nr>_<code>/foto's/  img1.jpg t/m img4.jpg
+artikelen/*.json    artikelen per editie plus archief.json
+assets/             logo, favicon, deelafbeelding, kantoorlogo, deeliconen
+dist/hypnwkr/       bouwresultaat, wordt meegecommit zodat Pages het serveert
+```
+
+## Twee implementaties, één uitkomst
+
+`index.html` (JavaScript) en `build.py` (Python) bouwen allebei de nieuwsbrief-HTML.
+Ze moeten dezelfde uitkomst geven. **Wijzig je de opbouw in de een, pas de ander
+dan in dezelfde commit aan.** Dat geldt voor `deel_regel`/`deelRegel`,
+`kantoor_balk`/`kantoorBalk`, `kantoor_footer`/`kantoorFooter`,
+`register_regels`/`registerRegels`, `teaser_html`/`teaserHtml`, `body`, en de
+kleurberekening `palet`.
+
+## Kleuren
+
+Hoofdkleur en accentkleur komen per kantoor uit het formulier of uit het logo.
+Daaruit volgen: koppen in de hoofdkleur, introblok in het accent op 82% wit,
+knop en scheidingslijn in het accent, links in de hoofdkleur automatisch
+verdonkerd tot minstens 4,5:1 contrast op wit, knoptekst wit of donkerblauw
+naar gelang het accent. De huisstijl zelf is diepblauw `#003664`,
+donkerblauw `#002b4e` en goud `#ddb743`, verdeeld volgens 60-30-10.
+
+De oorspronkelijke linkkleuren `#2ba6cb` en `#3aaee0` halen maar 2,83:1 en 2,53:1
+op wit en zijn daarom vervangen. Voer ze niet opnieuw in.
+
+## Bouwen en controleren
+
+```bash
+python3 build.py edities/117_fun.json --mailchimp
+python3 build.py --all --mailchimp
+```
+
+De build waarschuwt bij ontbrekende artikellinks, ontbrekend AFM- of KvK-nummer,
+ontbrekende afmeldlink of disclaimer, en bij garantie- en superlatiefwoorden
+("gegarandeerd", "goedkoopste", "beste rente", "risicoloos"). Dat is signalering,
+geen goedkeuring — de redactionele AFM-toets blijft mensenwerk.
+
+Na een wijziging in een pagina: controleer de JavaScript met
+`node --check` op het uitgepakte script, en `python3 -c "import ast; ast.parse(open('build.py').read())"`.
+
+## Werkwijze nieuwe editie
+
+1. Word-bestand met de artikelen importeren via `bibliotheek.html`, of handmatig
+   een JSON kopiëren van de vorige editie.
+2. Editienummer, drieletterige code, intro en de vier artikelen invullen.
+3. Foto's in `edities/<nr>_<code>/foto's/` als img1 t/m img4
+   (hoofdartikel 200×133, teasers 212×141).
+4. `python3 build.py edities/<nr>_<code>.json --mailchimp`
+5. `edities/overzicht.json` bijwerken zodat de editie op `edities.html` verschijnt.
+6. Committen en pushen; GitHub Pages publiceert automatisch.
+
+## Word-import
+
+Artikelkoppen hebben in de aangeleverde documenten de alineastijl **Intense Quote**.
+De eerste gewone alinea erna is de lead, vetgedrukte alinea's zijn tussenkoppen,
+List Paragraph-alinea's zijn opsommingen. Die mapping zit in `bibliotheek.html`
+via Mammoth styleMap.
+
+## Open punten
+
+- De foto's en intro's van de edities 102 tot en met 113 zijn gereconstrueerd,
+  niet origineel. De originelen staan op hypotheken-update.nl.
+- In `artikelen/archief.json` staan 63 van de circa 397 artikelen die de zoeker
+  van de site oplevert.
+- De editienummering 102 tot en met 113 is afgeleid door terug te tellen vanaf de
+  bekende nummers 114, 115 en 116. Controleer dit tegen de eigen administratie.
+- Een willekeurige keuze uit een eigen fotobank zit er nog niet in.
